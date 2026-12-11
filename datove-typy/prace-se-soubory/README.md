@@ -2,18 +2,6 @@
 
 Programy, které si nic nepamatují, se po ukončení vrátí do výchozího stavu. Aby si uchovaly nastavení, uživatelská data nebo výsledky výpočtů, ukládají je do **souborů**. Platforma .NET nabízí pro práci se soubory a složkami bohatou sadu tříd ve jmenném prostoru `System.IO`. V této kapitole se nejprve podíváme, co jsou jmenné prostory, a potom na třídy `File`, `Directory`, `Path`, `FileInfo` a `DirectoryInfo`, kterými pracujeme se souborovým systémem: vytváříme, mažeme, kopírujeme a přesouváme soubory a čteme a zapisujeme textové soubory. Dále si ukážeme práci s proudy dat (`Stream` a `FileStream`), čtení a zápis pomocí `StreamReader` a `StreamWriter`, správné uvolňování prostředků příkazem `using` a ošetření chyb při práci se soubory. Příklady jsou psány pro Windows a odlišnosti pro Linux a macOS jsou zmíněny tam, kde se vyskytují.
 
-## Jmenné prostory (namespace)
-
-**Jmenný prostor** (_namespace_) je způsob, jak seskupit související typy a vyhnout se kolizím jmen. Třída `File` se nachází ve jmenném prostoru `System.IO`, takže její plný název je `System.IO.File`. Aby se nemuselo psát vždy celé, uvedeme na začátku souboru příkaz `using`:
-
-```csharp
-using System.IO;
-
-string text = File.ReadAllText("data.txt");   // místo System.IO.File.ReadAllText
-```
-
-V moderních projektech je `System.IO` k dispozici automaticky díky _implicit usings_. Vlastní kód také organizujeme do jmenných prostorů (`namespace MojeAplikace;`), jak jsme viděli v kapitole o jazyce C#.
-
 ## Jmenný prostor System.IO
 
 Jmenný prostor **`System.IO`** obsahuje typy pro vstup a výstup: práci se soubory a složkami, proudy dat a čtení a zápis textu i binárních dat. Typy lze rozdělit na dvě skupiny. Statické třídy `File`, `Directory` a `Path` nabízejí pohodlné jednorázové operace. Třídy `FileStream`, `StreamReader` a `StreamWriter` poskytují jemnější ovládání a zpracování po částech.

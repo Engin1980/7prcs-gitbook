@@ -260,6 +260,20 @@ Console.WriteLine($"Za rok vám bude {vek + 1}.");
 
 Pokud uživatel nezadá platné číslo, vyvolá `int.Parse` výjimku. Bezpečnější převod ukážeme v rozšiřující části kapitoly o datových typech.
 
+## Jmenné prostory (namespace)
+
+**Jmenný prostor** (_namespace_) je způsob, jak seskupit související typy a vyhnout se kolizím jmen. Třída `File` se nachází ve jmenném prostoru `System.IO`, takže její plný název je `System.IO.File`. Aby se nemuselo psát vždy celé, uvedeme na začátku souboru příkaz `using`:
+
+```csharp
+using System.IO;
+
+string text = File.ReadAllText("data.txt");   // místo System.IO.File.ReadAllText
+```
+
+V moderních projektech je `System.IO` k dispozici automaticky díky _implicit usings_. Vlastní kód také organizujeme do jmenných prostorů (`namespace MojeAplikace;`), jak jsme viděli v kapitole o jazyce C#.
+
+todoai: tady jsem přesunul jmenné prostory; projdi tenhle oddíl a vhodně uprav/rozšiř, abys vysvětlil, co jsou jmenné prostory v C#, k čemu jsou dobré a jak se používají.
+
 ## Komentáře v C#
 
 **Komentář** je text, který kompilátor ignoruje a který slouží lidem, kteří kód čtou. Jednořádkový komentář začíná `//` a pokračuje do konce řádku, víceřádkový je uzavřen mezi `/*` a `*/`. Komentujeme, **proč** kód něco dělá, ne **co** dělá; to by mělo být zřejmé z kódu samotného. Dobré názvy proměnných a metod jsou lepší než komentář.
