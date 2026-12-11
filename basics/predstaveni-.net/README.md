@@ -6,7 +6,7 @@ Při tvorbě aplikací nestačí znát jen programovací jazyk. Potřebujeme tak
 
 Platforma .NET vznikla na přelomu tisíciletí ve společnosti Microsoft. První verze **.NET Framework** vyšla v roce 2002 a měla být odpovědí na rostoucí význam webových aplikací a na konkurenci platformy Java. Přinesla společné běhové prostředí, rozsáhlou knihovnu tříd a nový jazyk C#. Po dlouhou dobu byla určena pouze pro operační systém Windows.
 
-Postupem času se ukázalo, že vázanost na Windows je omezením. Svět se přesunul k serverům s Linuxem, kontejnerům, cloudu a mobilním zařízením. Microsoft proto kolem roku 2016 představil **.NET Core**, nově napsanou, otevřenou (*open source*) a multiplatformní variantu, která běží na Windows, Linuxu i macOS. Od verze 5 se tato větev jmenuje jednoduše **.NET** a stala se hlavní linií vývoje. Původní .NET Framework zůstává jen jako starší platforma, která se udržuje kvůli existujícím aplikacím, ale už se výrazně nerozvíjí. Vývoj shrnuje následující schéma.
+Postupem času se ukázalo, že vázanost na Windows je omezením. Svět se přesunul k serverům s Linuxem, kontejnerům, cloudu a mobilním zařízením. Microsoft proto kolem roku 2016 představil **.NET Core**, nově napsanou, otevřenou (_open source_) a multiplatformní variantu, která běží na Windows, Linuxu i macOS. Od verze 5 se tato větev jmenuje jednoduše **.NET** a stala se hlavní linií vývoje. Původní .NET Framework zůstává jen jako starší platforma, která se udržuje kvůli existujícím aplikacím, ale už se výrazně nerozvíjí. Vývoj shrnuje následující schéma.
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ Pro nový projekt je správnou volbou vždy moderní .NET. .NET Framework se pou
 
 ### Verze .NET a jejich vzájemná kompatibilita
 
-Moderní .NET vydává novou hlavní verzi pravidelně jednou za rok, obvykle v listopadu. Verze se dělí na dva druhy. Verze s dlouhodobou podporou (**LTS**, *Long Term Support*) mají podporu zhruba tři roky a hodí se pro produkční nasazení. Verze s krátkou podporou (**STS**, *Standard Term Support*) jsou podporovány kratší dobu a slouží jako rychlejší cesta k novým funkcím. Aktuální přehled vydání a konce podpory najdete na stránce [dotnet.microsoft.com/platform/support/policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core).
+Moderní .NET vydává novou hlavní verzi pravidelně jednou za rok, obvykle v listopadu. Verze se dělí na dva druhy. Verze s dlouhodobou podporou (**LTS**, _Long Term Support_) mají podporu zhruba tři roky a hodí se pro produkční nasazení. Verze s krátkou podporou (**STS**, _Standard Term Support_) jsou podporovány kratší dobu a slouží jako rychlejší cesta k novým funkcím. Aktuální přehled vydání a konce podpory najdete na stránce [dotnet.microsoft.com/platform/support/policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core).
 
 Aplikace vytvořená pro starší verzi zpravidla funguje i po přechodu na novější verzi s minimálními úpravami, protože se Microsoft snaží zachovat zpětnou kompatibilitu. Naopak aplikace vytvořená pro novější verzi na starším běhovém prostředí běžet nemusí, protože může používat funkce, které tam ještě neexistují. Jednotlivé verze lze navíc nainstalovat vedle sebe a každá aplikace používá tu, pro kterou byla určena.
 
@@ -38,7 +38,7 @@ Aplikace vytvořená pro starší verzi zpravidla funguje i po přechodu na nov�
 
 ## Architektura platformy .NET
 
-Architektura .NET je vrstvená. Nejníže leží operační systém, nad ním **běhové prostředí** (*runtime*), které spouští a řídí naše programy. Nad běhovým prostředím stojí **knihovna základních tříd** s hotovými typy pro běžné úlohy. Nejvýše pak leží aplikační modely, například pro konzolové, webové nebo desktopové aplikace, a samotný kód programátora. Všechny jazyky platformy .NET sdílejí stejné běhové prostředí i knihovny, a proto spolu mohou snadno spolupracovat.
+Architektura .NET je vrstvená. Nejníže leží operační systém, nad ním **běhové prostředí** (_runtime_), které spouští a řídí naše programy. Nad běhovým prostředím stojí **knihovna základních tříd** s hotovými typy pro běžné úlohy. Nejvýše pak leží aplikační modely, například pro konzolové, webové nebo desktopové aplikace, a samotný kód programátora. Všechny jazyky platformy .NET sdílejí stejné běhové prostředí i knihovny, a proto spolu mohou snadno spolupracovat.
 
 ```mermaid
 flowchart TB
@@ -52,15 +52,15 @@ TODO: obrázek – Prompt: "Flat vector infographic of the layered .NET architec
 
 ## Common Language Runtime (CLR)
 
-**Common Language Runtime** (CLR) je běhové prostředí platformy .NET, tedy „motor“, který spouští naše programy. Stará se o načtení programu, jeho překlad do strojových instrukcí, správu paměti, zpracování výjimek a kontrolu bezpečnosti typů. Díky tomu, že se o tyto činnosti stará CLR, nemusí je programátor řešit sám. Kód, který běží pod správou CLR, se označuje jako **spravovaný kód** (*managed code*). Protože CLR existuje pro různé operační systémy, může stejný program běžet na Windows, Linuxu i macOS.
+**Common Language Runtime** (CLR) je běhové prostředí platformy .NET, tedy „motor“, který spouští naše programy. Stará se o načtení programu, jeho překlad do strojových instrukcí, správu paměti, zpracování výjimek a kontrolu bezpečnosti typů. Díky tomu, že se o tyto činnosti stará CLR, nemusí je programátor řešit sám. Kód, který běží pod správou CLR, se označuje jako **spravovaný kód** (_managed code_). Protože CLR existuje pro různé operační systémy, může stejný program běžet na Windows, Linuxu i macOS.
 
 ## Common Intermediate Language (CIL / IL)
 
-Kompilátor C# nepřekládá zdrojový kód přímo do strojového kódu konkrétního procesoru. Místo toho vytvoří **Common Intermediate Language** (CIL, zkráceně IL), tedy mezijazyk nezávislý na platformě. Podobá se *bytecode* z Javy. Výsledek se uloží do souboru s příponou `.dll` (knihovna) nebo `.exe` (spustitelný program), který kromě IL obsahuje i popis typů, tzv. *metadata*. Protože všechny jazyky .NET překládají do stejného IL, mohou spolu snadno spolupracovat, například knihovna napsaná v C# může být použita z programu ve F#.
+Kompilátor C# nepřekládá zdrojový kód přímo do strojového kódu konkrétního procesoru. Místo toho vytvoří **Common Intermediate Language** (CIL, zkráceně IL), tedy mezijazyk nezávislý na platformě. Podobá se _bytecode_ z Javy. Výsledek se uloží do souboru s příponou `.dll` (knihovna) nebo `.exe` (spustitelný program), který kromě IL obsahuje i popis typů, tzv. _metadata_. Protože všechny jazyky .NET překládají do stejného IL, mohou spolu snadno spolupracovat, například knihovna napsaná v C# může být použita z programu ve F#.
 
 ## Just-In-Time kompilace (JIT)
 
-Procesor IL nerozumí, proto je nutné jej před provedením přeložit na strojový kód. Tento překlad provádí **JIT kompilátor** (*Just-In-Time*) uvnitř CLR, a to až za běhu programu. Každá metoda se přeloží při svém prvním zavolání a výsledek se uchová, takže při dalších voláních už se nepřekládá znovu. Výhodou je, že se kód přeloží pro skutečný procesor, na kterém běží, a lze použít jeho případné speciální možnosti. Cenou je mírně pomalejší start aplikace. Celý postup od zdrojového kódu po spuštění ukazuje následující schéma.
+Procesor IL nerozumí, proto je nutné jej před provedením přeložit na strojový kód. Tento překlad provádí **JIT kompilátor** (_Just-In-Time_) uvnitř CLR, a to až za běhu programu. Každá metoda se přeloží při svém prvním zavolání a výsledek se uchová, takže při dalších voláních už se nepřekládá znovu. Výhodou je, že se kód přeloží pro skutečný procesor, na kterém běží, a lze použít jeho případné speciální možnosti. Cenou je mírně pomalejší start aplikace. Celý postup od zdrojového kódu po spuštění ukazuje následující schéma.
 
 ```mermaid
 flowchart LR
@@ -77,11 +77,15 @@ GC uvolňuje pouze paměť. Jiné prostředky, například otevřené soubory ne
 
 ## Základní komponenty platformy .NET
 
-Platforma .NET se skládá z několika částí, které spolu spolupracují. Základem je již zmíněné běhové prostředí CLR a knihovna základních tříd, která poskytuje typy pro texty, kolekce, práci se soubory, sítí a mnoho dalšího. K tomu patří **kompilátory** jazyků, které překládají zdrojový kód do IL, a **.NET SDK** (*Software Development Kit*), tedy sada nástrojů pro vývoj včetně příkazu `dotnet`. Doplňují je správce balíčků **NuGet**, ze kterého lze stahovat knihovny třetích stran, a aplikační frameworky pro konkrétní typy aplikací, například ASP.NET Core pro web. Podrobněji se na tyto části podíváme v rozšiřující části.
+Platforma .NET se skládá z několika částí, které spolu spolupracují. Základem je již zmíněné běhové prostředí CLR a knihovna základních tříd, která poskytuje typy pro texty, kolekce, práci se soubory, sítí a mnoho dalšího. K tomu patří **kompilátory** jazyků, které překládají zdrojový kód do IL, a **.NET SDK** (_Software Development Kit_), tedy sada nástrojů pro vývoj včetně příkazu `dotnet`. Doplňují je správce balíčků **NuGet**, ze kterého lze stahovat knihovny třetích stran, a aplikační frameworky pro konkrétní typy aplikací, například ASP.NET Core pro web. Podrobněji se na tyto části podíváme v rozšiřující části.
 
 ## Programovací jazyky podporované platformou .NET
 
 .NET není vázán na jeden jazyk. Oficiálně jej podporují tři jazyky. **C#** je hlavní, nejrozšířenější a nejrychleji se vyvíjející jazyk. **F#** je funkcionální jazyk vhodný pro matematické a datově orientované úlohy. **Visual Basic** je starší jazyk, který se udržuje, ale nové funkce už téměř nezískává. Kromě nich existují jazyky třetích stran. Všechny jazyky se překládají do stejného IL a sdílejí stejné knihovny.
+
+TODOAI: doplň a uprav; dohledej si jazyk C++/CLI a doplň jej. Oprav VisualBasic na VisualBasic.NET a doplň info hint, že VisualBasic a VisualBasic.NET je odlišný jazyk; obdobně pro C++ vs C++/CLI.
+
+TODOAI: Obecně ty jazyky víc popiš - ke každému dej alespoň jeden odstavec, kde popíšeš, proč by ten jazyk měl být v .NET zajímavý a jaké má vlastnosti
 
 ## C# jako hlavní programovací jazyk platformy
 
@@ -93,7 +97,7 @@ Aby byl obrázek úplný, ukažme si nejjednodušší program v C#, který vypí
 Console.WriteLine("Ahoj, světe");
 ```
 
-Program se skládá z jediného příkazu. Třída `Console` pochází z knihovny základních tříd a její metoda `WriteLine` vypíše text a přejde na nový řádek. Tato zkrácená forma se nazývá *top-level statements* a vysvětlíme ji v kapitole o jazyce C#.
+Program se skládá z jediného příkazu. Třída `Console` pochází z knihovny základních tříd a její metoda `WriteLine` vypíše text a přejde na nový řádek. Tato zkrácená forma se nazývá _top-level statements_ a vysvětlíme ji v kapitole o jazyce C#.
 
 ## Vývojové možnosti platformy .NET
 

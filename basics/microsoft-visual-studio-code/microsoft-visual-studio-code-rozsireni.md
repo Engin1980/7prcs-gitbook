@@ -1,12 +1,14 @@
-# Microsoft Visual Studio/Code - Extended
+# Microsoft Visual Studio/Code - rozšíření
 
 > Rozšiřující část je nepovinná a slouží pouze jako další informační zdroj pro studenty.
 
-Tato část navazuje na [základní část](README.md) a není nezbytným minimem. Ukážeme si, jak nám vývojové prostředí pomáhá při psaní kódu (IntelliSense a refaktoring), jak lze totéž, co děláme ve Visual Studiu, provést z příkazové řádky pomocí nástroje `dotnet`, jak vypadá soubor projektu `.csproj` a jak se do projektu přidávají cizí knihovny pomocí NuGetu.
+Tato část navazuje na [základní část](./) a není nezbytným minimem. Ukážeme si, jak nám vývojové prostředí pomáhá při psaní kódu (IntelliSense a refaktoring), jak lze totéž, co děláme ve Visual Studiu, provést z příkazové řádky pomocí nástroje `dotnet`, jak vypadá soubor projektu `.csproj` a jak se do projektu přidávají cizí knihovny pomocí NuGetu.
 
 ## IntelliSense
 
 **IntelliSense** je souhrn funkcí editoru, které usnadňují psaní kódu. Při psaní nabízí seznam dostupných členů objektu, doplňuje názvy po stisku `Tab` nebo `Enter`, zobrazuje parametry metody a po najetí myší ukazuje dokumentaci. Seznam nabídky vyvoláme ručně zkratkou `Ctrl+Space`. Pokud například za `Console.` zapíšeme začátek `Wr`, editor nabídne `Write` i `WriteLine`. IntelliSense šetří čas, snižuje počet překlepů a pomáhá objevovat možnosti knihoven, aniž bychom museli otevírat dokumentaci. Funguje ve Visual Studiu i ve Visual Studio Code s rozšířením C# Dev Kit.
+
+TODO: obrázek
 
 ## Refaktoring a nástroje pro úpravu kódu
 
@@ -16,9 +18,11 @@ Tato část navazuje na [základní část](README.md) a není nezbytným minime
 Zkratky se mohou lišit podle zvoleného schématu kláves a edice prostředí. Všechny příkazy najdeme také v nabídce `Edit > Refactor` nebo v kontextové nabídce kódu.
 {% endhint %}
 
+TODOAI: najdi nějaký tutorial na webu a přidej sem link na něj do info hint.
+
 ## Práce s .NET CLI
 
-**.NET CLI** (*Command Line Interface*) je nástroj příkazové řádky `dotnet`, který je součástí .NET SDK. Umožňuje provést vše, co děláme v prostředí, bez grafického rozhraní. Je nezbytný při práci ve Visual Studio Code, na serverech a v automatizovaných postupech. Nejčastější příkazy ukazuje následující ukázka:
+**.NET CLI** (_Command Line Interface_) je nástroj příkazové řádky `dotnet`, který je součástí .NET SDK. Umožňuje provést vše, co děláme v prostředí, bez grafického rozhraní. Je nezbytný při práci ve Visual Studio Code, na serverech a v automatizovaných postupech. Nejčastější příkazy ukazuje následující ukázka:
 
 ```powershell
 dotnet new console -n PrvniProgram
@@ -28,6 +32,8 @@ dotnet run
 ```
 
 První příkaz vytvoří nový konzolový projekt ve složce `PrvniProgram`, druhý se do složky přesune, třetí projekt sestaví a poslední jej sestaví (pokud je třeba) a spustí. Seznam dostupných šablon zobrazí `dotnet new list`, nápovědu k libovolnému příkazu `dotnet <příkaz> --help` a nainstalovanou verzi SDK `dotnet --version`. Řešení vytvoříme příkazem `dotnet new sln` a projekt do něj přidáme příkazem `dotnet sln add`. Příkazy jsou na Windows, Linuxu i macOS stejné.
+
+TODOAI: najdi tutorial a přidej na něj sem link přes info hint
 
 ## Struktura projektového souboru .csproj
 
@@ -52,7 +58,7 @@ Atribut `Sdk` určuje sadu nástrojů použitou pro sestavení. Vlastnost `Outpu
 
 ## Správa závislostí projektu, NuGet
 
-Většinu knihoven, které potřebujeme nad rámec standardní knihovny .NET, získáváme ze správce balíčků **NuGet**. **Balíček** (*package*) je knihovna zabalená spolu s popisem verze a svých vlastních závislostí. Ve Visual Studiu jej přidáme pravým tlačítkem na projekt a volbou `Manage NuGet Packages`, kde balíček vyhledáme a nainstalujeme. Z příkazové řádky použijeme:
+Většinu knihoven, které potřebujeme nad rámec standardní knihovny .NET, získáváme ze správce balíčků **NuGet**. **Balíček** (_package_) je knihovna zabalená spolu s popisem verze a svých vlastních závislostí. Ve Visual Studiu jej přidáme pravým tlačítkem na projekt a volbou `Manage NuGet Packages`, kde balíček vyhledáme a nainstalujeme. Z příkazové řádky použijeme:
 
 ```powershell
 dotnet add package Newtonsoft.Json

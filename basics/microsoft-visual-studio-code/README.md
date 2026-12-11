@@ -1,10 +1,10 @@
 # Microsoft Visual Studio/Code
 
-Programovat lze i v obyčejném textovém editoru a program přeložit v příkazové řádce, ale pro větší projekty je to pracné. Proto programátoři používají **vývojová prostředí** (*IDE*, *Integrated Development Environment*), která spojují editor kódu, kompilátor, ladění a správu projektu v jedné aplikaci. Pro platformu .NET se nejčastěji používají dva nástroje od společnosti Microsoft: plnohodnotné **Visual Studio** a lehčí **Visual Studio Code**. V této kapitole si oba nástroje představíme, porovnáme je a vysvětlíme, kdy který zvolit. Ukážeme si instalaci Visual Studio Code a seznámíme se s pracovním prostředím, s pojmy řešení a projekt a s průzkumníkem řešení. Vytvoříme první projekt, sestavíme jej a spustíme a nakonec si ukážeme, jak číst a opravovat chyby při kompilaci.
+Programovat lze i v obyčejném textovém editoru a program přeložit v příkazové řádce, ale pro větší projekty je to pracné. Proto programátoři používají **vývojová prostředí** (_IDE_, _Integrated Development Environment_), která spojují editor kódu, kompilátor, ladění a správu projektu v jedné aplikaci. Pro platformu .NET se nejčastěji používají dva nástroje od společnosti Microsoft: plnohodnotné **Visual Studio** a lehčí **Visual Studio Code**. V této kapitole si oba nástroje představíme, porovnáme je a vysvětlíme, kdy který zvolit. Ukážeme si instalaci Visual Studio Code a seznámíme se s pracovním prostředím, s pojmy řešení a projekt a s průzkumníkem řešení. Vytvoříme první projekt, sestavíme jej a spustíme a nakonec si ukážeme, jak číst a opravovat chyby při kompilaci.
 
 ## Představení vývojového prostředí Microsoft Visual Studio
 
-**Microsoft Visual Studio** (zkráceně MSVS nebo VS) je rozsáhlé vývojové prostředí pro Windows. Obsahuje editor s nápovědou při psaní kódu, kompilátor, **ladicí program** (*debugger*), návrháře grafických rozhraní, správu verzí, nástroje pro testování a mnoho dalšího. Je primárním nástrojem pro desktopové aplikace WinForms a WPF a poskytuje nejpohodlnější práci s velkými řešeními o více projektech. Cenou za množství funkcí je velikost instalace a vyšší nároky na počítač.
+**Microsoft Visual Studio** (zkráceně MSVS nebo VS) je rozsáhlé vývojové prostředí pro Windows. Obsahuje editor s nápovědou při psaní kódu, kompilátor, **ladicí program** (_debugger_), návrháře grafických rozhraní, správu verzí, nástroje pro testování a mnoho dalšího. Je primárním nástrojem pro desktopové aplikace WinForms a WPF a poskytuje nejpohodlnější práci s velkými řešeními o více projektech. Cenou za množství funkcí je velikost instalace a vyšší nároky na počítač.
 
 ## Edice Visual Studia
 
@@ -12,17 +12,17 @@ Visual Studio existuje ve třech edicích. **Community** je zdarma pro studenty,
 
 ## Visual Studio vs. Visual Studio Code
 
-Názvy jsou si podobné, ale jde o dva zcela odlišné produkty. **Visual Studio Code** (VS Code) je lehký, rychlý editor kódu, který běží na Windows, Linuxu i macOS. Sám o sobě podporuje jen základní úpravy textu, ostatní funkce se do něj přidávají pomocí **rozšíření** (*extensions*). Pro práci s C# se používá rozšíření C# Dev Kit. Visual Studio je naopak kompletní prostředí, které potřebné funkce obsahuje hned po instalaci.
+Názvy jsou si podobné, ale jde o dva zcela odlišné produkty. **Visual Studio Code** (VS Code) je lehký, rychlý editor kódu, který běží na Windows, Linuxu i macOS. Sám o sobě podporuje jen základní úpravy textu, ostatní funkce se do něj přidávají pomocí **rozšíření** (_extensions_). Pro práci s C# se používá rozšíření C# Dev Kit. Visual Studio je naopak kompletní prostředí, které potřebné funkce obsahuje hned po instalaci.
 
 Pro výuku v tomto kurzu doporučujeme Visual Studio, protože je pro začátečníky pohodlnější a obsahuje návrháře potřebné pro WinForms a WPF. VS Code je vhodná volba, pokud pracujeme na Linuxu nebo macOS, potřebujeme menší nástroj, nebo upravujeme kód jen občas. Srovnání shrnuje následující tabulka.
 
-| Vlastnost | Visual Studio | Visual Studio Code |
-| --- | --- | --- |
-| Typ | Plnohodnotné IDE | Editor kódu s rozšířeními |
-| Platformy | Windows | Windows, Linux, macOS |
-| Velikost a rychlost | Rozsáhlé, pomalejší start | Lehké, rychlé |
-| Návrháře WinForms a WPF | Ano | Ne |
-| Cena | Community zdarma | Zdarma |
+| Vlastnost               | Visual Studio             | Visual Studio Code        |
+| ----------------------- | ------------------------- | ------------------------- |
+| Typ                     | Plnohodnotné IDE          | Editor kódu s rozšířeními |
+| Platformy               | Windows                   | Windows, Linux, macOS     |
+| Velikost a rychlost     | Rozsáhlé, pomalejší start | Lehké, rychlé             |
+| Návrháře WinForms a WPF | Ano                       | Ne                        |
+| Cena                    | Community zdarma          | Zdarma                    |
 
 ## Instalace a konfigurace Visual Studia
 
@@ -52,9 +52,11 @@ Na Linuxu použijeme balíček pro naši distribuci ze stránky [code.visualstud
 
 Instalaci ověříme po restartu terminálu příkazem `code --version`.
 
+TODOAI: Doplň, že do VS Code je pak vhodné dodat externí doplňky, aby se v něm dalo vývíjet v ne + odkaz na ty doplňky. Zkus najít a přide jako hint link na nějaký tutorial, jak vývíjet v .NET v VS Code.
+
 ## Pracovní prostředí a jeho základní části
 
-Po spuštění Visual Studia a otevření projektu uvidíme okno rozdělené na několik částí. Uprostřed je **editor kódu**, ve kterém píšeme program. Na pravé straně je **průzkumník řešení** (*Solution Explorer*), který zobrazuje soubory projektu. Dole se nachází okno **Seznam chyb** (*Error List*), které vypisuje chyby a varování, a okno **Výstup** (*Output*), do kterého se zapisuje průběh sestavení. V horní části je nabídka a panel nástrojů s tlačítkem pro spuštění aplikace. Okna lze přesouvat, skrývat a obnovit pomocí nabídky `View`.
+Po spuštění Visual Studia a otevření projektu uvidíme okno rozdělené na několik částí. Uprostřed je **editor kódu**, ve kterém píšeme program. Na pravé straně je **průzkumník řešení** (_Solution Explorer_), který zobrazuje soubory projektu. Dole se nachází okno **Seznam chyb** (_Error List_), které vypisuje chyby a varování, a okno **Výstup** (_Output_), do kterého se zapisuje průběh sestavení. V horní části je nabídka a panel nástrojů s tlačítkem pro spuštění aplikace. Okna lze přesouvat, skrývat a obnovit pomocí nabídky `View`.
 
 TODO: obrázek – Prompt: "Screenshot of Microsoft Visual Studio main window with an open C# console project, dark theme, with red rectangles and Czech labels 'Editor kódu' for the central editor, 'Průzkumník řešení' for the right panel, 'Seznam chyb' for the bottom panel and 'Tlačítko Spustit' for the green start button in the toolbar."
 
@@ -62,7 +64,7 @@ Visual Studio Code vypadá podobně, ale je jednodušší. Vlevo je svislý pane
 
 ## Řešení (Solution) a projekty (Project)
 
-Ve Visual Studiu se kód organizuje do dvou úrovní. **Projekt** (*project*) je jeden celek, který se přeloží do jednoho výstupu, například programu `.exe` nebo knihovny `.dll`. Obsahuje zdrojové soubory a soubor s nastavením, tzv. `.csproj`. **Řešení** (*solution*) je kontejner, který sdružuje jeden nebo více projektů, které k sobě patří. Například řešení webové aplikace může obsahovat projekt s webem, projekt s knihovnou obchodní logiky a projekt s testy. Řešení má vlastní soubor s příponou `.sln` (novější verze nástrojů používají také `.slnx`), který určuje, které projekty do něj patří.
+Ve Visual Studiu se kód organizuje do dvou úrovní. **Projekt** (_project_) je jeden celek, který se přeloží do jednoho výstupu, například programu `.exe` nebo knihovny `.dll`. Obsahuje zdrojové soubory a soubor s nastavením, tzv. `.csproj`. **Řešení** (_solution_) je kontejner, který sdružuje jeden nebo více projektů, které k sobě patří. Například řešení webové aplikace může obsahovat projekt s webem, projekt s knihovnou obchodní logiky a projekt s testy. Řešení má vlastní soubor s příponou `.sln` (novější verze nástrojů používají také `.slnx`), který určuje, které projekty do něj patří.
 
 ```mermaid
 flowchart TB
@@ -76,15 +78,17 @@ flowchart TB
 
 Pro první programy bude naše řešení obsahovat vždy jediný projekt. Vícero projektů budeme používat až později, například v praktických úlohách.
 
+TODOAI: Doplň info hint že .csproj je pro C# a různé projekty mají různou příponu podle svého hlavního jazyka.
+
 ## Práce s průzkumníkem řešení (Solution Explorer)
 
-**Průzkumník řešení** (*Solution Explorer*) je panel, který zobrazuje strukturu řešení jako strom: na vrcholu řešení, pod ním projekty a v nich jednotlivé soubory a složky. Dvojklikem na soubor jej otevřeme v editoru. Pravým tlačítkem na projekt nebo složku zobrazíme nabídku, ze které můžeme přidat nový soubor (`Add > New Item`), novou třídu (`Add > Class`) nebo složku, soubor přejmenovat či smazat. Přejmenování souboru nabídne i přejmenování třídy, kterou obsahuje, což doporučujeme potvrdit. Pokud panel omylem zavřeme, otevřeme jej přes `View > Solution Explorer`.
+**Průzkumník řešení** (_Solution Explorer_) je panel, který zobrazuje strukturu řešení jako strom: na vrcholu řešení, pod ním projekty a v nich jednotlivé soubory a složky. Dvojklikem na soubor jej otevřeme v editoru. Pravým tlačítkem na projekt nebo složku zobrazíme nabídku, ze které můžeme přidat nový soubor (`Add > New Item`), novou třídu (`Add > Class`) nebo složku, soubor přejmenovat či smazat. Přejmenování souboru nabídne i přejmenování třídy, kterou obsahuje, což doporučujeme potvrdit. Pokud panel omylem zavřeme, otevřeme jej přes `View > Solution Explorer`.
 
 Důležitá je položka **Dependencies** (závislosti), která ukazuje knihovny a balíčky, které projekt používá. Správě závislostí se věnuje rozšiřující část.
 
 ## Vytvoření projektu a výběr šablony
 
-Nový projekt vytvoříme ve Visual Studiu volbou `File > New > Project`, případně tlačítkem `Create a new project` na úvodní obrazovce. Zobrazí se seznam **šablon** (*templates*), tedy předpřipravených koster projektů pro různé typy aplikací. Pro naše první programy zvolíme šablonu **Console App** pro jazyk C#. Pozor, existují i šablony se stejným názvem pro .NET Framework; my vybíráme tu, která je označena jako moderní .NET. Dále zadáme název projektu a umístění na disku a v posledním kroku zvolíme verzi .NET.
+Nový projekt vytvoříme ve Visual Studiu volbou `File > New > Project`, případně tlačítkem `Create a new project` na úvodní obrazovce. Zobrazí se seznam **šablon** (_templates_), tedy předpřipravených koster projektů pro různé typy aplikací. Pro naše první programy zvolíme šablonu **Console App** pro jazyk C#. Pozor, existují i šablony se stejným názvem pro .NET Framework; my vybíráme tu, která je označena jako moderní .NET. Dále zadáme název projektu a umístění na disku a v posledním kroku zvolíme verzi .NET.
 
 {% hint style="info" %}
 Pro název projektu a řešení používáme názvy bez mezer a diakritiky, například `PrvniProgram`. Název se totiž používá pro jmenný prostor, složku i výsledný soubor.
@@ -104,7 +108,7 @@ Program vypíše text do konzole a skončí. Tuto zjednodušenou formu zápisu s
 
 ## Sestavení (Build) a spuštění aplikace
 
-Zdrojový kód musí být před spuštěním přeložen. Tomuto procesu, který zahrnuje překlad kódu kompilátorem a vytvoření výsledných souborů, říkáme **sestavení** (*build*). Provedeme jej příkazem `Build > Build Solution` nebo zkratkou `Ctrl+Shift+B`. Výsledek je uložen ve složce `bin` v adresáři projektu a o průběhu se dozvíme z okna Výstup.
+Zdrojový kód musí být před spuštěním přeložen. Tomuto procesu, který zahrnuje překlad kódu kompilátorem a vytvoření výsledných souborů, říkáme **sestavení** (_build_). Provedeme jej příkazem `Build > Build Solution` nebo zkratkou `Ctrl+Shift+B`. Výsledek je uložen ve složce `bin` v adresáři projektu a o průběhu se dozvíme z okna Výstup.
 
 Aplikaci spustíme zelenou šipkou v panelu nástrojů. Visual Studio nabízí dva způsoby spuštění. Klávesa `F5` spustí program s připojeným **ladicím programem**, který umožňuje program zastavit v zadaném místě a prohlížet hodnoty proměnných. Zkratka `Ctrl+F5` spustí program bez ladění, což je rychlejší. Před spuštěním se projekt vždy automaticky sestaví, pokud došlo ke změně. Konzolové okno se po skončení programu při spuštění pomocí `F5` může hned zavřít. V takovém případě použijeme `Ctrl+F5`, které okno ponechá otevřené.
 
@@ -123,7 +127,7 @@ flowchart LR
 
 ## Chyby při kompilaci a jejich řešení
 
-Pokud kód porušuje pravidla jazyka, kompilátor jej odmítne přeložit a vypíše **chybu kompilace** (*compile error*). Taková chyba se projeví v okně Seznam chyb a nesprávný kód je v editoru podtržen červenou vlnovkou. Každá chyba má **kód** (například `CS0103`), popis, soubor a číslo řádku. Dvojklikem na chybu se přesuneme na příslušné místo. Zkusme si to na následujícím programu, ve kterém jsme se překlepli v názvu metody:
+Pokud kód porušuje pravidla jazyka, kompilátor jej odmítne přeložit a vypíše **chybu kompilace** (_compile error_). Taková chyba se projeví v okně Seznam chyb a nesprávný kód je v editoru podtržen červenou vlnovkou. Každá chyba má **kód** (například `CS0103`), popis, soubor a číslo řádku. Dvojklikem na chybu se přesuneme na příslušné místo. Zkusme si to na následujícím programu, ve kterém jsme se překlepli v názvu metody:
 
 ```csharp
 Console.WritLine("Ahoj");
