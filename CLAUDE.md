@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A GitBook-synced Czech-language study course (studijní opora) on C# / .NET 10. It is pure Markdown content: there is no build, lint, or test tooling. Content is published by GitBook from `master`.
+A GitBook-synced Czech-language study course (studijní opora) on C# / .NET 10. The course text is pure Markdown and is published by GitBook from `master`. `examples/` holds a runnable .NET project with the code samples from the chapters (see below); there is no lint or test tooling.
 
 ## Structure
 
@@ -17,6 +17,15 @@ A GitBook-synced Czech-language study course (studijní opora) on C# / .NET 10. 
   - `instructions.md` – the authoritative writing rules (tone, structure, code samples, GitBook syntax, Mermaid diagrams, image placeholders, checklist). **Read it before writing or editing chapter content.**
   - `content-notest.md` – the chapter outline (základní / rozšiřující pojmy per chapter); each outline point must become its own `##` section in the same order.
   - `example.md` – the reference for style.
+
+## Code examples (`examples/`)
+
+`examples/Priklady.sln` contains one console project, `examples/Priklady/`, with one file per ` ```csharp ` block from the chapters: `KapNN/PrikladMM.cs`, namespace `KapNN.PrikladMM`, entry point `Priklad.Spustit()`. Chapter numbers follow `.instructions/content-notest.md` (there is no chapter 18). The numbering of examples follows the order of the blocks in the chapter (basic part first, then the extended part), and the header comment of each file names the source section.
+
+- `dotnet build examples/Priklady.sln` must report 0 errors.
+- `dotnet run --project examples/Priklady` lists all examples, `dotnet run --project examples/Priklady -- 5 3` runs chapter 5, example 3. Never run all of them automatically: some read from the keyboard. The runner switches to a temporary working directory so file examples do not touch the repo.
+- The examples mirror the chapter snippets. When you change a snippet in a chapter, update the corresponding example file, and vice versa. Examples that continue an earlier snippet reuse its types with a `using KapNN.PrikladMM;` line or a small prologue at the start of `Spustit()`; a few shared types live in `KapNN/Spolecne.cs`.
+- Do not add `.md` files under `examples/`.
 
 ## Key content rules (details in `.instructions/instructions.md`)
 

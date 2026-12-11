@@ -1,0 +1,29 @@
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Operátor is not“
+// Zdroj: techniky/specificke-konstrukce-c/README.md
+using System.Globalization;
+using System.Text;
+using System.Diagnostics;
+using System.Text.Json;
+using System.Runtime.CompilerServices;
+
+namespace Kap14.Priklad21;
+
+public static class Priklad
+{
+    public const string Popis = "Operátor is not (README.md)";
+
+    public static async Task Spustit()
+    {
+        var osoba = new { Jmeno = "Eva" };
+        object o = 5;
+
+        if (osoba is not null)
+        {
+            Console.WriteLine(osoba.Jmeno);
+        }
+        if (o is not string)
+        {
+            Console.WriteLine("Není to text.");
+        }
+    }
+}

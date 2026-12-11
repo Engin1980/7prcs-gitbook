@@ -252,7 +252,7 @@ Dotaz vybere dvacetileté studenty, seřadí je podle průměru vzestupně a vr�
 ```csharp
 Console.WriteLine(studenti.Count());                        // 4
 Console.WriteLine(studenti.Count(s => s.Vek > 20));         // 2
-Console.WriteLine(studenti.Average(s => s.Prumer));         // 1,55
+Console.WriteLine(studenti.Average(s => s.Prumer));         // 1,55 (přesně 1,5499999999999998, double je přibližný)
 Console.WriteLine(studenti.Max(s => s.Vek));                // 22
 Console.WriteLine(studenti.Sum(s => s.Vek));                // 83
 ```
