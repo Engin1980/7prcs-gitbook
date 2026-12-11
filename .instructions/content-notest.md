@@ -170,7 +170,7 @@ Poznámka: Cílem je nevysvětlovat, co je OOP (to znají studenti z jiných kur
 -- Změna velikosti písmen
 -- Odstraňování bílých znaků
 -- Rozdělování a spojování řetězců
-- Interpolace řetězců
+- Interpolace řetězců, Raw string literals, verbatim string literals
 - Formátování řetězců
 - Escape sekvence
 - Neměnnost (immutability) typu String, StringBuilder
@@ -308,6 +308,7 @@ Poznámka: Cílem zde není vysvětlit, co jsou výjimky. Studenti to znají z k
 -- Operátor null-forgiving (!)
 - Operátor nameof
 - Operátor typeof a GetType()
+- Přetěžování operátorů, operátory implicitního a explicitního typování
 - Klíčové slovo var a implicitní typování
 - Extension Methods – rozšiřující metody
 - In, out a ref parametry, Params collections
@@ -317,7 +318,6 @@ Poznámka: Cílem zde není vysvětlit, co jsou výjimky. Studenti to znají z k
 - Pattern matching – porovnávání podle vzorů
 - is a switch expressions
 - is not operátor
-- Přetěžování operátorů
 - Generické typy a metody (stručné vysvětlení)
 -- Omezení generických typů (where)
 -- Variance generických typů (in, out)
