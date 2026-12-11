@@ -4,7 +4,7 @@ Programy, které si nic nepamatují, se po ukončení vrátí do výchozího sta
 
 ## Jmenné prostory (namespace)
 
-**Jmenný prostor** (*namespace*) je způsob, jak seskupit související typy a vyhnout se kolizím jmen. Třída `File` se nachází ve jmenném prostoru `System.IO`, takže její plný název je `System.IO.File`. Aby se nemuselo psát vždy celé, uvedeme na začátku souboru příkaz `using`:
+**Jmenný prostor** (_namespace_) je způsob, jak seskupit související typy a vyhnout se kolizím jmen. Třída `File` se nachází ve jmenném prostoru `System.IO`, takže její plný název je `System.IO.File`. Aby se nemuselo psát vždy celé, uvedeme na začátku souboru příkaz `using`:
 
 ```csharp
 using System.IO;
@@ -12,7 +12,7 @@ using System.IO;
 string text = File.ReadAllText("data.txt");   // místo System.IO.File.ReadAllText
 ```
 
-V moderních projektech je `System.IO` k dispozici automaticky díky *implicit usings*. Vlastní kód také organizujeme do jmenných prostorů (`namespace MojeAplikace;`), jak jsme viděli v kapitole o jazyce C#.
+V moderních projektech je `System.IO` k dispozici automaticky díky _implicit usings_. Vlastní kód také organizujeme do jmenných prostorů (`namespace MojeAplikace;`), jak jsme viděli v kapitole o jazyce C#.
 
 ## Jmenný prostor System.IO
 
@@ -52,7 +52,7 @@ Druhý parametr metody `GetFiles` je vzor názvu. Pro prohledání i podsložek 
 
 ### Třída Path
 
-Statická třída **`Path`** pracuje s **cestami** jako s textem: spojuje je, rozděluje a získává jejich části. Nesahá na disk, takže soubor nemusí existovat. Cesty nikdy nesestavujeme ručním spojováním textu, protože oddělovače se na různých systémech liší (`\` na Windows, `/` jinde).
+Statická třída **`Path`** pracuje s **cestami** jako s textem: spojuje je, rozděluje a získává jejich části. Nesahá na disk, takže soubor/složka nemusí existovat. Cesty nikdy nesestavujeme ručním spojováním textu, protože oddělovače se na různých systémech liší (`\` na Windows, `/` jinde).
 
 ```csharp
 string cesta = Path.Combine("data", "zaznamy", "log.txt");
@@ -112,7 +112,9 @@ File.Copy("pozdrav.txt", "zaloha.txt", overwrite: true);
 File.Move("zaloha.txt", Path.Combine("data", "zaloha.txt"));
 ```
 
+{% hint style="info" %}
 Přejmenování souboru je ve skutečnosti přesun na stejné místo s jiným názvem.
+{% endhint %}
 
 ### Čtení a zápis textových souborů
 
@@ -135,7 +137,9 @@ Metody `ReadAll...` načtou celý soubor do paměti. Pro velmi rozsáhlé soubor
 
 ### Třídy Stream a FileStream
 
-**`Stream`** (proud) je abstrakce posloupnosti bajtů, ze které lze číst nebo do které lze zapisovat, bez ohledu na to, kde se data skutečně nacházejí. Soubor, síť nebo paměť jsou různé podoby téhož pojmu. **`FileStream`** je proud, který pracuje se souborem na disku. Otevíráme jej s určením režimu a přístupu.
+**`Stream`** (proud) je abstrakce posloupnosti bajtů, ze které lze číst nebo do které lze zapisovat, bez ohledu na to, kde se data skutečně nacházejí. Soubor, síť nebo paměť jsou různé podoby téhož pojmu.
+
+**`FileStream`** je proud, který pracuje se souborem na disku. Otevíráme jej s určením režimu a přístupu.
 
 ```csharp
 using var proud = new FileStream("data.bin", FileMode.Create, FileAccess.Write);
@@ -144,6 +148,10 @@ proud.Write(data, 0, data.Length);
 ```
 
 Režim `FileMode.Create` soubor vytvoří nebo přepíše, `Open` otevře existující, `Append` přidává na konec. Práce s bajty je nízkoúrovňová. Pro text je pohodlnější používat třídy `StreamReader` a `StreamWriter`.
+
+{% hint style="info" %}
+Otevření souboru znamená na úrovni operačního systému zabrání prostředku, který má být následně uvolněn. C# se o toto uvolnění umí postarat automaticky, pokud při deklaraci použijeme klíčové slovo `using`. Blíže bude vysvětleno níže.
+{% endhint %}
 
 ### Třídy StreamReader a StreamWriter
 
@@ -170,7 +178,12 @@ Metoda `ReadLine` vrací další řádek, a pokud je konec souboru, vrací `null
 
 ### Otevírání a zavírání souborů
 
-Otevřený soubor je prostředek operačního systému: může být zamčený pro ostatní programy a data se do něj nemusí zapsat, dokud proud nezavřeme nebo nevyprázdníme. Soubor je proto nutné **vždy zavřít**. Zapomenutí způsobí, že soubor zůstane zamčený a zapsaná data se mohou ztratit. Zavření zajišťuje metoda `Close` nebo `Dispose`, nejlépe automaticky pomocí `using`.
+Otevřený soubor je prostředek operačního systému: může být zamčený pro ostatní programy a data se do něj nemusí zapsat, dokud proud nezavřeme nebo nevyprázdníme. Soubor je proto nutné **vždy zavřít**. Zapomenutí způsobí, že:
+
+* soubor zůstane zamčený a nikdo jiný jej nemůže otevřít (ani pro čtení)
+* zapsaná data se mohou ztratit - před zápisem se data drží kvůli výkonnosti v paměti a pokud program spadne, tak se data do souboru vůbec neuloží.&#x20;
+
+Zavření zajišťuje metoda `Close` nebo `Dispose`, nejlépe automaticky pomocí `using`.
 
 ### Správné uvolňování prostředků pomocí using
 
@@ -186,11 +199,13 @@ using var cteni = new StreamReader("a.txt");   // uzavře se na konci metody
 Console.WriteLine(cteni.ReadToEnd());
 ```
 
+{% hint style="warning" %}
 Platí jednoduché pravidlo: kdykoli vytváříte objekt typu `Stream`, `StreamReader`, `StreamWriter`, `HttpClient` nebo jiný, který implementuje `IDisposable`, použijte `using`.
+{% endhint %}
 
 ### Zpracování výjimek při práci se soubory
 
-Práce se soubory je náchylná na chyby, protože se spoléhá na vnější svět: soubor nemusí existovat, může být používán jiným programem nebo k němu nemáme oprávnění. Nejčastějšími výjimkami jsou `FileNotFoundException`, `DirectoryNotFoundException`, `UnauthorizedAccessException` a obecná `IOException`. Zachycujeme je blokem `try`/`catch`, jak jsme se učili v kapitole o výjimkách.
+Práce se soubory je náchylná na chyby, protože se spoléhá na vnější svět: soubor nemusí existovat, může být používán jiným programem nebo k němu nemáme oprávnění. Nejčastějšími výjimkami jsou `FileNotFoundException`, `DirectoryNotFoundException`, `UnauthorizedAccessException` a obecná `IOException`. Zachycujeme je blokem `try`/`catch`, jak jsme se učili v kapitole o výjimkách - [vyjimky](../../techniky/vyjimky/ "mention")
 
 ```csharp
 try
@@ -212,7 +227,7 @@ catch (IOException ex)
 }
 ```
 
-Specifičtější výjimky píšeme před obecnější `IOException`. U jednoduchých kontrol, například zda soubor existuje, lze použít `File.Exists`, ale ani tato kontrola nezaručí, že bude soubor při následném otevření stále dostupný, a proto výjimky ošetřujeme vždy.
+Specifičtější výjimky píšeme před obecnější `IOException`. U jednoduchých kontrol, například zda soubor existuje, lze použít `File.Exists`, ale ani tato kontrola nezaručí, že bude soubor při následném otevření stále dostupný (či zda k němu vůbec máme přístup), a proto výjimky ošetřujeme vždy.
 
 {% hint style="info" %}
 Při zadávání relativních cest (`"data.txt"`) se soubor hledá vzhledem k **pracovnímu adresáři** programu, který se při spuštění z Visual Studia obvykle liší od složky se zdrojovým kódem (`bin/Debug/...`). Pokud soubor nenajdete, zkontrolujte, kde se program spustil, například pomocí `Directory.GetCurrentDirectory()`.

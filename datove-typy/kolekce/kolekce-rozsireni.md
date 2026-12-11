@@ -1,12 +1,12 @@
-# Kolekce - Extended
+# Kolekce - rozšíření
 
 > Rozšiřující část je nepovinná a slouží pouze jako další informační zdroj pro studenty.
 
-Tato část navazuje na [základní část](README.md) a není nezbytným minimem. Ukážeme si moderní zápis kolekcí, rozdíl mezi `IEnumerable` a `IQueryable`, odložené vyhodnocení LINQ dotazů a další užitečné operace, například seskupování, spojování a ploché mapování. Ukázky používají `studenti` ze základní části a předpokládají `using System.Linq;`.
+Tato část navazuje na [základní část](./) a není nezbytným minimem. Ukážeme si moderní zápis kolekcí, rozdíl mezi `IEnumerable` a `IQueryable`, odložené vyhodnocení LINQ dotazů a další užitečné operace, například seskupování, spojování a ploché mapování. Ukázky používají `studenti` ze základní části a předpokládají `using System.Linq;`.
 
 ## Inicializace kolekcí a collection expressions
 
-**Kolekční výrazy** (*collection expressions*) jsou jednotný zápis pomocí hranatých závorek, který funguje pro pole, seznamy i další kolekce. Operátor rozšíření `..` vloží do nové kolekce všechny prvky jiné kolekce.
+**Kolekční výrazy** (_collection expressions_) jsou jednotný zápis pomocí hranatých závorek, který funguje pro pole, seznamy i další kolekce. Operátor rozšíření `..` vloží do nové kolekce všechny prvky jiné kolekce.
 
 ```csharp
 int[] a = [1, 2, 3];
@@ -18,13 +18,17 @@ Console.WriteLine(string.Join(",", spojene));
 
 Pokud je typ znám z kontextu (levá strana), zápis je velmi stručný. Prázdnou kolekci zapíšeme jako `[]`.
 
-## Rozhraní IEnumerable\<T\>, IQueryable\<T\> a jejich rozdíly
+## IEnumerable\<T> vs  IQueryable\<T>
 
-**`IEnumerable<T>`** představuje posloupnost, která se zpracovává **v paměti** v programu. Metody LINQ přijímají lambda výrazy jako delegáty a provádějí je přímo. **`IQueryable<T>`** představuje dotaz, jehož zpracování se předává externímu zdroji, nejčastěji databázi. Lambda výrazy se v takovém případě nepřekládají na spustitelný kód, ale na stromy výrazů, ze kterých knihovna (například Entity Framework) sestaví dotaz SQL. Díky tomu databáze vrací jen potřebné řádky a nepřenáší celou tabulku. Zápis dotazů je u obou stejný, a proto je důležité vědět, o který typ jde.
+**`IEnumerable<T>`** představuje posloupnost, která se zpracovává **v paměti** v programu. Metody LINQ přijímají lambda výrazy jako delegáty a provádějí je přímo.&#x20;
 
-## Deferred execution
+**`IQueryable<T>`** představuje dotaz, jehož zpracování se předává externímu zdroji, nejčastěji databázi. Lambda výrazy se v takovém případě nepřekládají na spustitelný kód, ale na stromy výrazů, ze kterých knihovna (například Entity Framework) sestaví dotaz SQL. Díky tomu databáze vrací jen potřebné řádky a nepřenáší celou tabulku.&#x20;
 
-LINQ dotazy se standardně **nevyhodnocují v okamžiku zápisu**, ale až když výsledek skutečně potřebujeme, tedy při procházení nebo volání metody jako `ToList`. Tomu se říká **odložené vyhodnocení** (*deferred execution*). Dotaz je jen předpis a vykoná se pokaždé znovu.
+Zápis dotazů je u obou stejný, a proto je důležité vědět, o který typ jde.
+
+### Deferred execution
+
+LINQ dotazy se standardně **nevyhodnocují v okamžiku zápisu**, ale až když výsledek skutečně potřebujeme, tedy při procházení nebo volání metody jako `ToList`. Tomu se říká **odložené vyhodnocení** (_deferred execution_). Dotaz je jen předpis a vykoná se pokaždé znovu.
 
 ```csharp
 var cisla = new List<int> { 1, 2, 3 };
@@ -36,7 +40,7 @@ Console.WriteLine(string.Join(",", vetsi));   // 2,3,10, dotaz se vyhodnotil až
 
 Výsledek obsahuje i prvek přidaný po zápisu dotazu, protože dotaz se spustil teprve při výpisu. Pokud je dotaz náročný a výsledek potřebujeme opakovaně, je lepší jej uložit.
 
-## Okamžité vyhodnocení LINQ dotazů
+### Okamžité vyhodnocení LINQ dotazů
 
 Metody **`ToList`**, **`ToArray`**, **`ToDictionary`** a agregační metody (`Count`, `Sum`…) dotaz vyhodnotí **ihned** a vrátí hotový výsledek. Takový výsledek se už při změně zdroje nemění.
 
@@ -48,7 +52,9 @@ Console.WriteLine(snimek.Count);                 // beze změny
 
 Okamžité vyhodnocení použijeme, když potřebujeme zafixovat stav, nebo abychom se vyhnuli opakovanému provádění náročného dotazu.
 
-## GroupBy a Join
+## Další zajímavé LINQ operace
+
+### GroupBy a Join
 
 Metoda **`GroupBy`** rozdělí prvky do skupin podle klíče. Každá skupina má vlastnost `Key` a lze ji procházet.
 
@@ -77,7 +83,7 @@ var spojeni = studenti.Join(
 Console.WriteLine(string.Join("; ", spojeni));   // Eva: Matematika; Jan: Fyzika
 ```
 
-## Any, All a Contains
+### Any, All a Contains
 
 Metody **`Any`** (existuje alespoň jeden), **`All`** (splňují všechny) a **`Contains`** (obsahuje prvek) vrací `bool` a hodí se pro kontroly bez ručního cyklu.
 
@@ -89,7 +95,7 @@ Console.WriteLine(studenti.Any());                       // True, kolekce není 
 
 Zápis `Any()` je pro kontrolu neprázdné kolekce lepší než `Count() > 0`, protože se ukončí po prvním nalezeném prvku.
 
-## SelectMany
+### SelectMany
 
 **`SelectMany`** projde každý prvek, získá z něj kolekci a výsledky „zploští“ do jedné posloupnosti. Použijeme ji u vnořených kolekcí.
 
@@ -106,7 +112,7 @@ Console.WriteLine(string.Join(", ", vsichni));   // Eva, Jan, Petr
 
 Kdybychom použili `Select`, dostali bychom seznam seznamů, zatímco `SelectMany` vrací jednu plochou posloupnost.
 
-## Distinct a DistinctBy
+### Distinct a DistinctBy
 
 **`Distinct`** odstraní duplicitní prvky. **`DistinctBy`** je odstraní podle zadaného klíče a ponechá první prvek s daným klíčem.
 
@@ -118,7 +124,7 @@ var jedenZKazdeho = studenti.DistinctBy(s => s.Vek);
 Console.WriteLine(jedenZKazdeho.Count());                     // 3
 ```
 
-## ThenBy a vícenásobné řazení
+### ThenBy a vícenásobné řazení
 
 Prvním kritériem řazení je `OrderBy`, další kritéria přidává **`ThenBy`** (a `ThenByDescending`). Pokud bychom místo toho opět použili `OrderBy`, předchozí řazení by se přepsalo.
 
@@ -147,7 +153,11 @@ Anonymní typy jsou neměnné a platí jen v rámci metody. Pro data předávan�
 
 ## Výkonnostní aspekty LINQ
 
-LINQ je pohodlný, ale má režii: vytváří pomocné objekty a deleguje volání lambda výrazů. Pro většinu aplikací je rozdíl zanedbatelný a čitelnost má přednost. Je vhodné vědět o několika pastech. Dotaz s odloženým vyhodnocením se při každém procházení provede znovu, takže jej nad velkou kolekcí neprocházíme opakovaně. Metoda `Count()` bez podmínky projde u některých kolekcí všechny prvky (u seznamů je rychlá) a `Any()` je často lepší. Kolekce `HashSet` nebo `Dictionary` jsou pro vyhledávání výrazně rychlejší než opakované prohledávání seznamu. Při podezření na pomalý kód nejprve měříme, teprve potom optimalizujeme.
+LINQ je pohodlný, ale má režii: vytváří pomocné objekty a deleguje volání lambda výrazů. Pro většinu aplikací je rozdíl zanedbatelný a čitelnost má přednost. Je vhodné vědět o několika pastech:
+
+* Dotaz s odloženým vyhodnocením se při každém procházení provede znovu, takže jej nad velkou kolekcí neprocházíme opakovaně. Pokud tedy například chceme zjistit počet organizací v databzi a pak druhým příkazem jejich názvy, může se jedna zbytečně o dva interni SQL dotazy do databáze, což bude pomalé.
+* Metoda `Count()` bez podmínky projde u některých kolekcí všechny prvky (u seznamů je rychlá) a `Any()` je často lepší.&#x20;
+* Kolekce `HashSet` nebo `Dictionary` jsou pro vyhledávání výrazně rychlejší než opakované prohledávání seznamu pomocí `First()` či `Where()`. Při podezření na pomalý kód nejprve měříme, teprve potom optimalizujeme.
 
 ## Shrnutí
 

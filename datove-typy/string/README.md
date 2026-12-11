@@ -1,10 +1,10 @@
 # String
 
-Text patří k nejčastěji zpracovávaným datům: jména, adresy, zprávy, soubory nebo vstup od uživatele. V C# slouží k jeho uložení datový typ **`string`**. Je to referenční typ se zvláštním chováním, které je dobré dobře znát. V této kapitole si ukážeme, čím se `string` vyznačuje, jak se deklarují a zapisují textové literály a jaké operace s řetězci provádíme: spojování, porovnávání, vyhledávání, získávání podřetězců, změnu velikosti písmen, odstraňování bílých znaků a dělení a spojování. Dále se podíváme na moderní zápisy řetězců (interpolace, *raw* a *verbatim* literály), formátování, escape sekvence a nakonec na to, že řetězce jsou neměnné, a jak s tím souvisí třída `StringBuilder`.
+Text patří k nejčastěji zpracovávaným datům: jména, adresy, zprávy, soubory nebo vstup od uživatele. V C# slouží k jeho uložení datový typ **`string`**. Je to referenční typ se zvláštním chováním, které je dobré dobře znát. V této kapitole si ukážeme, čím se `string` vyznačuje, jak se deklarují a zapisují textové literály a jaké operace s řetězci provádíme: spojování, porovnávání, vyhledávání, získávání podřetězců, změnu velikosti písmen, odstraňování bílých znaků a dělení a spojování. Dále se podíváme na moderní zápisy řetězců (interpolace, _raw_ a _verbatim_ literály), formátování, escape sekvence a nakonec na to, že řetězce jsou neměnné, a jak s tím souvisí třída `StringBuilder`.
 
 ## Charakteristika datového typu String
 
-Typ **`string`** (alias pro `System.String`) představuje posloupnost znaků v kódování UTF-16. Je to **referenční typ**, ale chová se v řadě ohledů jako hodnotový: operátor `==` porovnává obsah, nikoli odkazy, a hlavně je **neměnný** (*immutable*), jak si ukážeme na konci kapitoly. Délka textu se zjistí vlastností `Length` a k jednotlivým znakům se přistupuje indexem od nuly.
+Typ **`string`** (alias pro `System.String`) představuje posloupnost znaků v kódování UTF-16. Je to **referenční typ**, ale chová se v řadě ohledů jako hodnotový: operátor `==` porovnává obsah, nikoli odkazy, a hlavně je **neměnný** (_immutable_), jak si ukážeme na konci kapitoly. Délka textu se zjistí vlastností `Length` a k jednotlivým znakům se přistupuje indexem od nuly — stejně jako u pole (array).
 
 ```csharp
 string text = "Ahoj";
@@ -13,7 +13,7 @@ Console.WriteLine(text[0]);       // A
 Console.WriteLine(text[^1]);      // j, poslední znak
 ```
 
-Jednotlivý znak je typu `char`, zatímco celý text je `string`. Zápis `text[^1]` využívá operátor indexu od konce, který si podrobněji vysvětlíme v kapitole o specifických konstrukcích.
+Jednotlivý znak je typu `char`, zatímco celý text je `string`. Zápis `text[^1]` využívá operátor indexu od konce, který si podrobněji vysvětlíme v kapitole o specifických konstrukcích [specificke-konstrukce-c](../../techniky/specificke-konstrukce-c/ "mention").
 
 ## Deklarace a inicializace řetězců
 
@@ -33,7 +33,7 @@ Metoda `IsNullOrWhiteSpace` navíc považuje za prázdný i text složený jen z
 
 ## Literály řetězců
 
-**Literál** je text zapsaný přímo v kódu. Základní podobou jsou dvojité uvozovky: `"text"`. Znak, tedy `char`, zapisujeme do jednoduchých uvozovek: `'a'`. Zvláštní znaky v běžném literálu zapisujeme pomocí escape sekvencí, kterým se věnujeme dále. Více řádků je možné zapsat pomocí *verbatim* nebo *raw* literálů.
+**Literál** je text zapsaný přímo v kódu. Základní podobou jsou dvojité uvozovky: `"text"`. Znak, tedy `char`, zapisujeme do jednoduchých uvozovek: `'a'`. Zvláštní znaky v běžném literálu zapisujeme pomocí escape sekvencí, kterým se věnujeme dále. Více řádků je možné zapsat pomocí _verbatim_ nebo _raw_ literálů.
 
 ## Operace s řetězci
 
@@ -128,11 +128,15 @@ int vek = 30;
 Console.WriteLine($"{jmeno} má {vek} let, za rok {vek + 1}.");
 ```
 
-**Verbatim řetězec** (`@"..."`) bere zpětná lomítka doslova a může zahrnovat více řádků. Hodí se pro cesty k souborům. **Raw string literal** (`"""..."""`) umožňuje zapsat libovolný text včetně uvozovek bez escape sekvencí a odsazení se podle uzavírací trojice uvozovek ořízne.
+**Verbatim řetězec** (`@"..."`) bere zpětná lomítka doslova a může zahrnovat více řádků. Hodí se pro cesty k souborům.&#x20;
 
 ```csharp
 string cesta = @"C:\Data\soubor.txt";
+```
 
+**Raw string literal** (`"""..."""`) umožňuje zapsat libovolný text včetně uvozovek bez escape sekvencí a odsazení se podle uzavírací trojice uvozovek ořízne.
+
+```csharp
 string json = """
     {
         "jmeno": "Eva",
@@ -159,6 +163,13 @@ Console.WriteLine($"[{"Eva",-8}]");    // [Eva     ] (zarovnání doleva)
 
 Výstup závisí na kultuře počítače: v české se používá desetinná čárka, v anglické tečka. Další formátovací řetězce probíráme v rozšiřující části.
 
+todoai: přidej jednoduchou tabulku ukazující základní formátovací znaky při formátování řetězců z čísel.&#x20;
+
+{% hint style="info" %}
+Další formátovací řetězce lze nalézt na [#formatovaci-retezce](string-rozsireni.md#formatovaci-retezce "mention"). Change hint settings\
+Pro úplný přehled viz https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings
+{% endhint %}
+
 ## Escape sekvence
 
 **Escape sekvence** je dvojice znaků začínající zpětným lomítkem, která zastupuje znak, který jinak nelze zapsat. Nejčastější z nich jsou `\n` (nový řádek), `\t` (tabulátor), `\"` (uvozovka), `\\` (zpětné lomítko) a `\u0041` (znak Unicode podle kódu).
@@ -181,7 +192,7 @@ s.ToUpper();                 // výsledek se zahodí, s zůstává "ahoj"
 s = s.ToUpper();             // správně, s je teď "AHOJ"
 ```
 
-Neměnnost má i důsledek pro výkon. Při opakovaném spojování řetězců v cyklu se pokaždé vytváří nový objekt, což je pomalé a zatěžuje paměť. Pro tyto případy slouží třída **`StringBuilder`**, která uchovává text ve změnitelném bufferu.
+Neměnnost má i důsledek pro výkon. Při opakovaném spojování řetězců v cyklu se pokaždé vytváří nový objekt, což je pomalé a zatěžuje paměť. Pro tyto případy slouží třída **`StringBuilder`**, která uchovává text ve změnitelném bufferu. V takové proměnné pak lze string uvnitř upravovat.
 
 ```csharp
 using System.Text;

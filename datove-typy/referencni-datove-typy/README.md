@@ -4,7 +4,7 @@ Většina programů v C# pracuje s objekty: studenty, účty, objednávkami nebo
 
 ## Referenční datové typy
 
-**Referenční typ** (*reference type*) je typ, jehož proměnná uchovává odkaz na objekt umístěný na haldě. Patří sem třídy (`class`), rozhraní, delegáty, pole a také `string`. Samotný objekt vzniká operátorem `new` a o uvolnění jeho paměti se stará Garbage Collector, jakmile na něj neukazuje žádný odkaz. Rozdíl oproti hodnotovým typům jsme naznačili v kapitole o datových typech a shrnuje jej následující schéma.
+**Referenční typ** (_reference type_) je typ, jehož proměnná uchovává odkaz na objekt umístěný na haldě. Patří sem třídy (`class`), rozhraní, delegáty, pole a také `string`. Samotný objekt vzniká operátorem `new` a o uvolnění jeho paměti se stará Garbage Collector, jakmile na něj neukazuje žádný odkaz. Rozdíl oproti hodnotovým typům jsme naznačili v kapitole o datových typech a shrnuje jej následující schéma.
 
 ```mermaid
 flowchart LR
@@ -19,7 +19,7 @@ flowchart LR
     B --> C
 ```
 
-## Třída (class), objekt a instance
+## Třída, objekt a instance
 
 **Třída** je předpis, který popisuje, jaká data (pole, vlastnosti) a jaké chování (metody) budou mít objekty daného typu. **Objekt** neboli **instance třídy** je konkrétní realizace tohoto předpisu vytvořená za běhu programu. Z jedné třídy lze vytvořit libovolný počet instancí a každá má vlastní data. Principy tříd známe z Javy, proto si ukážeme jen zápis v C#.
 
@@ -125,6 +125,10 @@ Jde o kontrolu při překladu, běhové chování se nemění. Znamená to, že 
 
 {% hint style="info" %}
 Nepleťme si `int?` a `string?`. Pro hodnotové typy (`int?`) jde o skutečný jiný typ `Nullable<int>`, pro referenční typy (`string?`) jde jen o anotaci pro kompilátor.
+{% endhint %}
+
+{% hint style="info" %}
+Kompilátor nullovatelné referenční typy hlídá jen na úrovni varování - warning. Kód tedy půjde zkompilovat. Přesto doporučujeme se těmto zbytečným warningům vyhýbat a kód psát čistě.
 {% endhint %}
 
 ## Shrnutí

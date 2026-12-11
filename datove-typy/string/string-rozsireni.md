@@ -1,8 +1,8 @@
-# String - Extended
+# String - rozšíření
 
 > Rozšiřující část je nepovinná a slouží pouze jako další informační zdroj pro studenty.
 
-Tato část navazuje na [základní část](README.md) a není nezbytným minimem. Ukážeme si, jak řídit způsob porovnávání řetězců, jak se na něj dívá kultura, a jak podrobněji formátovat text a čísla. Ukázky předpokládají, že je na začátku souboru uvedeno `using System.Globalization;`.
+Tato část navazuje na [základní část](./) a není nezbytným minimem. Ukážeme si, jak řídit způsob porovnávání řetězců, jak se na něj dívá kultura, a jak podrobněji formátovat text a čísla. Ukázky předpokládají, že je na začátku souboru uvedeno `using System.Globalization;`.
 
 ## StringComparison
 
@@ -33,6 +33,10 @@ Console.WriteLine(string.Join(", ", slova));   // cena, dům, hora, chata
 
 První řazení se řídí číselnými hodnotami znaků, druhé českou abecedou, ve které se „chata“ řadí až za „hora“. Aby byla aplikace předvídatelná, musíme vždy vědět, které z porovnání potřebujeme.
 
+{% hint style="info" %}
+Česká kultura se zapisuje jako `cs-CZ`. Typická americká (USA) se zapisuje jako `en-US`. Další lze dohledat na internetu.
+{% endhint %}
+
 ## Formátovací řetězce
 
 Vedle jednoduchých formátů z hlavní části existují **vlastní formátovací řetězce**, které umožňují přesně určit podobu čísla pomocí zástupných znaků: `0` je povinná číslice, `#` volitelná a `.` desetinný oddělovač. Pro standardní formáty slouží písmena `C` (měna), `D` (celé číslo), `E` (vědecký zápis), `F` (pevný počet desetinných míst), `N` (tisíce) a `P` (procenta).
@@ -47,33 +51,6 @@ Console.WriteLine(string.Format("{0} + {1} = {2}", 1, 2, 3));   // 1 + 2 = 3
 ```
 
 Metoda `string.Format` je starším ekvivalentem interpolace, kde se pořadí hodnot určuje čísly zástupných míst. Interpolace je dnes čitelnější, ale `Format` se hodí, pokud je šablona textu uložena zvlášť, například v souboru s překlady.
-
-## Verbatim string literals
-
-**Verbatim literál** `@"..."` ignoruje escape sekvence a může obsahovat zalomení řádku. Uvozovku v něm zapíšeme zdvojením (`""`). Hodí se pro cesty k souborům, regulární výrazy a víceřádkové texty.
-
-```csharp
-string cesta = @"C:\Users\Eva\Dokumenty";
-string citat = @"Řekla: ""Ahoj""";
-Console.WriteLine(citat);   // Řekla: "Ahoj"
-```
-
-## Raw string literals
-
-**Raw literál** je ohraničen alespoň třemi uvozovkami a nevyžaduje žádné escape sekvence ani zdvojení. Pokud potřebujeme uvnitř vložit sekvenci tří uvozovek, použijeme na hranicích čtyři. Odsazení se řídí pozicí uzavírací trojice uvozovek, takže jej není nutné ve výsledném textu ručně odstraňovat. Při kombinaci s interpolací určuje počet znaků `$` počet složených závorek potřebných k otevření výrazu.
-
-```csharp
-string jmeno = "Eva";
-string json = $$"""
-    {
-        "jmeno": "{{jmeno}}",
-        "aktivni": true
-    }
-    """;
-Console.WriteLine(json);
-```
-
-Dvojité `$$` znamená, že výraz se vkládá dvojicí složených závorek `{{ }}`, zatímco jednoduché složené závorky jsou běžný text. Právě to se hodí u JSON.
 
 ## CultureInfo a lokalizace textu
 

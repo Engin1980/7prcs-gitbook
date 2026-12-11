@@ -4,7 +4,7 @@ Rozdíl mezi hodnotovými a referenčními typy patří k nejdůležitějším m
 
 ## Hodnotové datové typy
 
-**Hodnotový typ** (*value type*) uchovává přímo svá data. Patří mezi ně všechny číselné typy (`int`, `double`, `decimal`…), `bool`, `char`, výčty `enum` a struktury `struct`. Základní vlastnost je, že proměnná hodnotového typu **obsahuje hodnotu samotnou**, a nikoli odkaz na ni. Proto se při přiřazení nebo předání do metody hodnota kopíruje. Změna kopie původní proměnnou neovlivní.
+**Hodnotový typ** (_value type_) uchovává přímo svá data. Patří mezi ně všechny číselné typy (`int`, `double`, `decimal`…), `bool`, `char`, výčty `enum` a struktury `struct`. Základní vlastnost je, že proměnná hodnotového typu **obsahuje hodnotu samotnou**, a nikoli odkaz na ni. Proto se při přiřazení nebo předání do metody hodnota kopíruje. Změna kopie původní proměnnou neovlivní.
 
 ```csharp
 int a = 5;
@@ -15,9 +15,75 @@ Console.WriteLine($"{a}, {b}");   // 5, 10
 
 Takový typ se také nikdy nemůže odkazovat sám na sebe a proměnná hodnotového typu nemůže mít hodnotu `null`, pokud ji k tomu výslovně nepřipravíme (viz dále).
 
+todoai: dopiš, jaké je základní členění hodnotových typů v C# - vyjdi z následující tabulky. Dej na konec odkaz, že to je přebráno z [https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/types#83-value-type](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/types#83-value-types).
+
+```antlr
+value_type
+    : non_nullable_value_type
+    | nullable_value_type
+    ;
+
+non_nullable_value_type
+    : struct_type
+    | enum_type
+    ;
+
+struct_type
+    : type_name
+    | simple_type
+    | tuple_type
+    ;
+
+simple_type
+    : numeric_type
+    | 'bool'
+    ;
+
+numeric_type
+    : integral_type
+    | floating_point_type
+    | 'decimal'
+    ;
+
+integral_type
+    : 'sbyte'
+    | 'byte'
+    | 'short'
+    | 'ushort'
+    | 'int'
+    | 'uint'
+    | 'nint'
+    | 'nuint'
+    | 'long'
+    | 'ulong'
+    | 'char'
+    ;
+
+floating_point_type
+    : 'float'
+    | 'double'
+    ;
+
+tuple_type
+    : '(' tuple_type_element (',' tuple_type_element)+ ')'
+    ;
+    
+tuple_type_element
+    : type identifier?
+    ;
+    
+enum_type
+    : type_name
+    ;
+
+nullable_value_type
+    : non_nullable_value_type nullable_type_annotation
+    ;
+```
+
 ## Princip ukládání hodnotových typů
 
-Za běhu programu se paměť dělí na dvě hlavní oblasti. **Zásobník** (*stack*) je rychlá paměť, do které se ukládají lokální proměnné a parametry metod. Zaniká automaticky s ukončením metody. **Halda** (*heap*) je paměť pro objekty vytvořené operátorem `new`, o jejíž uvolnění se stará Garbage Collector. Lokální proměnná hodnotového typu leží obvykle přímo na zásobníku, zatímco u referenčního typu leží na zásobníku jen odkaz a objekt samotný je na haldě.
+Za běhu programu se paměť dělí na dvě hlavní oblasti. **Zásobník** (_stack_) je rychlá paměť, do které se ukládají lokální proměnné a parametry metod. Zaniká automaticky s ukončením metody. **Halda** (_heap_) je paměť pro objekty vytvořené operátorem `new`, o jejíž uvolnění se stará Garbage Collector. Lokální proměnná hodnotového typu leží obvykle přímo na zásobníku, zatímco u referenčního typu leží na zásobníku jen odkaz a objekt samotný je na haldě.
 
 ```mermaid
 flowchart LR
@@ -48,15 +114,17 @@ vek = 25;
 Console.WriteLine(vek.HasValue);   // True
 Console.WriteLine(vek.Value);      // 25
 
-int hodnota = vek ?? 0;            // 25, při null by se použila 0
+int hodnota = vek ?? 0;            // 25, při null by se použila 0, coalesce
 bool? souhlas = null;              // tři stavy: true, false, null
 ```
 
-Vlastnost `HasValue` říká, zda hodnota existuje, a `Value` ji vrací. Pokud `Value` čteme u prázdné hodnoty, dojde k výjimce `InvalidOperationException`. Bezpečnější je operátor `??`, který při chybějící hodnotě použije zadanou výchozí. Další operátory pro práci s `null` si ukážeme v kapitole o specifických konstrukcích.
+Vlastnost `HasValue` říká, zda hodnota existuje, a `Value` ji vrací. Pokud `Value` čteme u prázdné hodnoty, dojde k výjimce `InvalidOperationException`. Bezpečnější je operátor `??`, který při chybějící hodnotě použije zadanou výchozí.&#x20;
 
-## Struktury (struct)
+{% hint style="info" %}
+Při práci s null hodnotami se v C# často používají speciální techniky. Budou představeny v [#null-handling](../../techniky/specificke-konstrukce-c/#null-handling "mention").
+{% endhint %}
 
-### Deklarace a vytváření struktur
+## Struktury
 
 **Struktura** je uživatelsky definovaný hodnotový typ, který se deklaruje klíčovým slovem `struct`. Používá se pro malé, jednoduché datové celky, které logicky představují jednu hodnotu, například bod, barvu nebo rozměr. Jazyk má řadu vestavěných struktur, například `DateTime`, `TimeSpan` nebo `Guid`. Na rozdíl od třídy je struktura kopírována při každém přiřazení.
 
@@ -77,9 +145,13 @@ Console.WriteLine(b.X);   // 100
 
 Struktura `Bod` má dvě pole. Přiřazením `Bod b = a` vznikla nezávislá kopie, takže změna `b.X` se v `a` neprojeví. Kdyby `Bod` byla třída, ukazovaly by `a` i `b` na týž objekt a obě proměnné by obsahovaly hodnotu 100. Instanci struktury lze vytvořit i bez `new`, ale pak musíme před použitím nastavit všechna její pole.
 
+{% hint style="info" %}
+Z pohledu programátora se syntakticky se strukturou pracuje stejně jako s třídou (vytváření proměnných, klíčové slovo `new`, práce s instancemi). Pokud potřebujete nejdříve osvěžit povědomí o třídách, viz [#trida-objekt-a-instance](../referencni-datove-typy/#trida-objekt-a-instance "mention")
+{% endhint %}
+
 ### Členové struktur
 
-Struktura může obsahovat stejné druhy členů jako třída: pole, vlastnosti, metody, konstruktory, operátory a konstanty. Nemůže však dědit od jiné struktury nebo třídy (implementovat rozhraní ale smí) a ostatní typy od ní nemohou dědit. Dále nelze u polí uvést inicializátor, pokud nemá struktura konstruktor (v novějších verzích jazyka již toto omezení neplatí).
+Struktura může obsahovat stejné druhy členů jako třída: pole, vlastnosti, metody, konstruktory, operátory a konstanty. **Nemůže** však dědit od jiné struktury nebo třídy (implementovat rozhraní ale smí) a ostatní typy od ní nemohou dědit. Dále nelze u polí uvést inicializátor, pokud nemá struktura konstruktor (v novějších verzích jazyka již toto omezení neplatí).
 
 ```csharp
 struct Bod

@@ -2,7 +2,7 @@
 
 Programy téměř vždy pracují s více hodnotami najednou: seznamem studentů, položkami objednávky nebo naměřenými teplotami. K jejich uložení slouží **kolekce**, tedy datové struktury, které uchovávají skupinu prvků a nabízejí operace pro jejich přidávání, vyhledávání a procházení. V kapitole si představíme pole a nejdůležitější kolekce knihovny .NET: seznam `List<T>`, množinu `HashSet<T>`, frontu `Queue<T>`, zásobník `Stack<T>` a slovník `Dictionary<TKey, TValue>`. Řekneme si, jak se vybírá vhodná kolekce, jak se s nimi pracuje a jaké společné rozhraní využívají. Na závěr se seznámíme s **LINQ**, tedy dotazovacím jazykem integrovaným do C#, který umožňuje prvky kolekcí stručně filtrovat, třídit a sumarizovat.
 
-## Kolekce v C#
+## Kolekce v C\#
 
 **Kolekce** je objekt, který obsahuje více prvků a umožňuje s nimi pracovat jako s celkem. Různé kolekce se liší tím, jak prvky organizují, a tím i tím, které operace jsou rychlé. Seznam umožňuje přístup podle pořadí, množina zaručuje jedinečnost prvků, slovník vyhledává podle klíče. Správný výběr kolekce často rozhoduje o čitelnosti a rychlosti programu. Kolekce ve jmenném prostoru `System.Collections.Generic` jsou **generické**, takže při jejich vytvoření určíme typ prvků a kompilátor jej hlídá.
 
@@ -46,7 +46,14 @@ Console.WriteLine(zubate[1].Length);   // 3
 
 Obdélníkové pole má pevný tvar, zubaté umožňuje různě dlouhé řádky.
 
-## Dynamická kolekce List\<T\>
+## Dynamická kolekce List\<T>
+
+{% hint style="info" %}
+Kolekce se v C# používají dnes výhradně genericky, tedy s neurčeným typem `<T>`. Programátor pak za běhu určí, co bude konkrétní typ, který se do kolekce bude ukládat a kompilátor tímto typem nahradí všechny odkazy na `T`.\
+Představte si tedy pod `T` vždy nějaký konkrétní typ, například `String`, či `int`.
+
+Více viz [#genericke-a-negenericke-kolekce](./#genericke-a-negenericke-kolekce "mention").
+{% endhint %}
 
 **`List<T>`** je seznam s proměnnou velikostí, který se nejčastěji používá místo pole. Vnitřně využívá pole a při potřebě je automaticky zvětšuje. Přístup podle indexu je rychlý, vkládání na konec také, vkládání doprostřed nebo mazání uprostřed vyžaduje přesun dalších prvků.
 
@@ -63,7 +70,7 @@ Console.WriteLine(jmena.Contains("Eva")); // True
 
 Počet prvků vrací vlastnost `Count` (u pole je to `Length`). Dále existují metody `RemoveAt`, `IndexOf`, `Sort`, `Reverse` a `Clear`.
 
-## Kolekce HashSet\<T\>
+## Kolekce HashSet\<T>
 
 **`HashSet<T>`** je **množina**, tedy kolekce bez duplicit a bez určeného pořadí. Přidání, odebrání a zjištění, zda prvek existuje, jsou velmi rychlé. Hodí se k odstranění duplicit nebo k ověřování příslušnosti.
 
@@ -80,9 +87,9 @@ Console.WriteLine(string.Join(",", mesta));  // Brno
 
 Množina nabízí i množinové operace: `UnionWith` (sjednocení), `IntersectWith` (průnik) a `ExceptWith` (rozdíl). Aby fungovala u vlastních typů, musí tyto typy správně implementovat rovnost.
 
-## Kolekce Queue\<T\> a Stack\<T\>
+## Kolekce Queue\<T> a Stack\<T>
 
-**`Queue<T>`** je **fronta** (*FIFO*, *first in, first out*), kde se prvek přidává na konec a odebírá ze začátku, stejně jako při čekání na pokladně. **`Stack<T>`** je **zásobník** (*LIFO*, *last in, first out*), kde se prvek přidává i odebírá na jednom konci, jako při skládání talířů.
+**`Queue<T>`** je **fronta** (_FIFO_, _first in, first out_), kde se prvek přidává na konec a odebírá ze začátku, stejně jako při čekání na pokladně. **`Stack<T>`** je **zásobník** (_LIFO_, _last in, first out_), kde se prvek přidává i odebírá na jednom konci, jako při skládání talířů.
 
 ```csharp
 var fronta = new Queue<string>();
@@ -100,9 +107,13 @@ Console.WriteLine(zasobnik.Peek());    // a
 
 Metoda `Peek` vrátí prvek bez odebrání. Odebrání z prázdné kolekce vyvolá výjimku `InvalidOperationException`; bezpečné jsou metody `TryDequeue` a `TryPop`. Zásobník využívá například funkce „zpět“ v editorech, fronta zpracování úloh v pořadí příchodu.
 
-## Kolekce Dictionary\<TKey, TValue\>
+## Kolekce Dictionary\<TKey, TValue>
 
 **`Dictionary<TKey, TValue>`** je **slovník**, který ukládá dvojice klíč–hodnota a umožňuje velmi rychle najít hodnotu podle klíče. Klíče musí být jedinečné.
+
+{% hint style="info" %}
+Slovníky obsahují dva generické parametry - prvním generickým parametrem je typ klíče, druhým je typ hodnoty. Typ `Dictionary<String, int>` tedy obsahuje jako klíče řetězce, kde ke každému řetězci je přiřazeno celé číslo. Typ `Dictionary<int, List<String>>` obsahuje jako klíče celá čísla; každému klíči je pak přiřazen list řetězců.
+{% endhint %}
 
 ```csharp
 var vek = new Dictionary<string, int>
@@ -125,7 +136,7 @@ foreach (KeyValuePair<string, int> dvojice in vek)
 }
 ```
 
-Čtení hodnoty podle neexistujícího klíče vyvolá `KeyNotFoundException`, proto je bezpečnější `TryGetValue`. Slovník nezaručuje pořadí prvků. Pro kontrolu existence klíče slouží `ContainsKey`.
+Čtení hodnoty podle neexistujícího klíče vyvolá `KeyNotFoundException`, proto je bezpečnější `TryGetValue`. Slovník nezaručuje pořadí prvků s ohledem na jejich vložení. Pro kontrolu existence klíče slouží `ContainsKey`.
 
 ```mermaid
 flowchart TB
@@ -147,6 +158,10 @@ var seznam = new List<int> { 1, 2, 3 };    // typově bezpečné
 // seznam.Add("text");                      // chyba kompilace
 ```
 
+{% hint style="danger" %}
+Negenerické kolekce zmiňujeme pro úplnost. Generické kolekce se používají od .NET 2.0 od roku 2005 a proto negenerické kolekce dnes již nepoužívejte.
+{% endhint %}
+
 ## Základní operace s kolekcemi
 
 ### Přidávání, odebírání a vyhledávání prvků
@@ -165,7 +180,11 @@ Lambda výraz `c => c > 10` je krátká funkce, která pro prvek `c` vrací, zda
 
 ### Procházení kolekcí pomocí foreach
 
-Cyklus `foreach` projde všechny prvky kolekce bez použití indexu. Funguje pro každou kolekci, která implementuje `IEnumerable`. Během procházení **nelze** kolekci měnit (přidávat ani odebírat prvky), jinak se vyvolá `InvalidOperationException`.
+Cyklus `foreach` projde všechny prvky kolekce bez použití indexu. Funguje pro každou kolekci, která implementuje `IEnumerable`.&#x20;
+
+{% hint style="warning" %}
+Během procházení **nelze** kolekci měnit (přidávat ani odebírat prvky), jinak se vyvolá `InvalidOperationException`.
+{% endhint %}
 
 ```csharp
 foreach (int c in cisla)
@@ -177,7 +196,11 @@ foreach (int c in cisla)
 
 Pokud potřebujeme prvky při procházení odebírat, použijeme `RemoveAll` nebo projdeme kopii kolekce.
 
-### Rozhraní IEnumerable\<T\> a ICollection\<T\>
+### Rozhraní IEnumerable\<T> a ICollection\<T>
+
+Typy patřící mezi kolekce se vyznačují podobným chováním a podobně nazvanými metodami. Je to proto, že staví na rozhraních, které postupně upřesňují jejich chování.
+
+todoai: udělej tu mermaid schéma ukazující vztahy mezi třídamy a rozhraními relevantními vúči kolekcím - tzn. vlastně class diagram s ukázáním dědičnosti a implementace od nadřazených typů. začleň všechny relevantní typy.
 
 Společné chování kolekcí je popsáno rozhraními. **`IEnumerable<T>`** je nejobecnější: znamená „lze projít prvek po prvku“, a umožňuje proto použít `foreach` a LINQ. **`ICollection<T>`** přidává `Count`, `Add`, `Remove` a `Contains`. Dále existují `IList<T>` s přístupem podle indexu a `IDictionary<TKey, TValue>`. Metody, které kolekci jen čtou, je dobré deklarovat s parametrem `IEnumerable<T>`, protože přijmou pole, seznam i množinu.
 
@@ -197,7 +220,7 @@ Jde o využití polymorfismu přes rozhraní, který jsme si představili v dř�
 
 ## Úvod do LINQ
 
-**LINQ** (*Language Integrated Query*) je sada metod a syntaxe pro dotazování nad kolekcemi. Místo ručních cyklů popíšeme, **co** chceme získat, a ne **jak** to provést. LINQ je dostupný přes `using System.Linq;` (v moderních projektech se připojuje automaticky) a funguje nad libovolnou kolekcí implementující `IEnumerable<T>`. Ukázky pracují s následujícími daty.
+**LINQ** (_Language Integrated Query_) je sada metod a syntaxe pro dotazování nad kolekcemi. Místo ručních cyklů popíšeme, **co** chceme získat, a ne **jak** to provést. LINQ je dostupný přes `using System.Linq;` (v moderních projektech se připojuje automaticky) a funguje nad libovolnou kolekcí implementující `IEnumerable<T>`. Ukázky pracují s následujícími daty.
 
 ```csharp
 var studenti = new List<Student>
@@ -210,6 +233,20 @@ var studenti = new List<Student>
 
 record Student(string Jmeno, int Vek, double Prumer);
 ```
+
+{% hint style="info" %}
+Dejte si pozor, ať máte opravdu importovaný jmenný prostor `System.Linq` (nebo jiný poskytující LINQ metody). V opačném případě vám níže uvedené metody nebudou fungovat.
+
+Zmiňujeme to, protože některé nástroje pro čištění kódu vám mohou nepoužívané příkazy `using` odstranit a s nimi i odkaz na tento jmenný prostor.
+{% endhint %}
+
+{% hint style="info" %}
+Tvrzení, že LINQ metody jsou spojené s jmenným prostorem `System.Linq` není úplně přesné. Některé další mechanismy (například dotazování se do databáze) mohou také tyto metody využívat a požadovaný jmenný prostor je jiný.
+
+Celá implementace je totiž založena na tzv. rozšiřujících metodách, které jsou popsány v [#extension-methods](../../techniky/specificke-konstrukce-c/#extension-methods "mention").
+
+Nám pro zjednodušení ale bude zatím stačit výše uvedený jmenný prostor, který umožňuje používat LINQ přístupy nad kolekcemi v paměti.
+{% endhint %}
 
 ### Syntaxe LINQ
 
@@ -252,7 +289,7 @@ Dotaz vybere dvacetileté studenty, seřadí je podle průměru vzestupně a vr�
 ```csharp
 Console.WriteLine(studenti.Count());                        // 4
 Console.WriteLine(studenti.Count(s => s.Vek > 20));         // 2
-Console.WriteLine(studenti.Average(s => s.Prumer));         // 1,55 (přesně 1,5499999999999998, double je přibližný)
+Console.WriteLine(studenti.Average(s => s.Prumer));         // 1,55 (zaokrouhleno)
 Console.WriteLine(studenti.Max(s => s.Vek));                // 22
 Console.WriteLine(studenti.Sum(s => s.Vek));                // 83
 ```
@@ -263,12 +300,14 @@ Metody přijímají výraz, který určuje, kterou hodnotu agregovat. `Min`, `Ma
 
 Metody `First`, `FirstOrDefault`, `Single` a `SingleOrDefault` vybírají jeden prvek. Rozdíl je v tom, jak reagují, pokud odpovídající prvek chybí, případně je jich víc.
 
-| Metoda | Žádný prvek | Jeden prvek | Více prvků |
-| --- | --- | --- | --- |
-| `First` | výjimka | prvek | první |
-| `FirstOrDefault` | výchozí hodnota (`null`) | prvek | první |
-| `Single` | výjimka | prvek | výjimka |
-| `SingleOrDefault` | výchozí hodnota | prvek | výjimka |
+todoai: do následující tabulky přidej Last a LastOrDefault.
+
+| Metoda            | Žádný prvek              | Jeden prvek | Více prvků |
+| ----------------- | ------------------------ | ----------- | ---------- |
+| `First`           | výjimka                  | prvek       | první      |
+| `FirstOrDefault`  | výchozí hodnota (`null`) | prvek       | první      |
+| `Single`          | výjimka                  | prvek       | výjimka    |
+| `SingleOrDefault` | výchozí hodnota          | prvek       | výjimka    |
 
 ```csharp
 var jan = studenti.FirstOrDefault(s => s.Jmeno == "Jan");

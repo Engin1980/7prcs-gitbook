@@ -2,11 +2,9 @@
 
 Často potřebujeme typ, který pouze nese data: souřadnice, adresu, výsledek výpočtu nebo zprávu předávanou mezi částmi programu. Se třídou bychom museli ručně psát konstruktor, vlastnosti, metodu `ToString` a také porovnávání podle obsahu. Právě to nám ušetří **záznamy** (`record`), které kompilátor vybaví všemi těmito členy automaticky. V této kapitole si ukážeme, jak se záznam deklaruje a vytváří, jak se liší od struktury a třídy, co jsou `record struct` a `record class`, jak vypadají poziční záznamy a jak vytvořit upravenou kopii pomocí výrazu `with`.
 
-## Záznamy (record)
+## Záznamy
 
-**Záznam** (*record*) je typ určený především k uchování dat s důrazem na neměnnost a **rovnost podle hodnot**. Kompilátor mu automaticky vygeneruje implementaci metod `Equals`, `GetHashCode`, `ToString`, operátory `==` a `!=` a podporu pro kopírování pomocí `with`. Díky tomu dva záznamy se stejným obsahem jsou rovny, ačkoli jde o různé objekty. To je rozdíl proti třídě, kde se standardně porovnávají reference.
-
-## Deklarace a vytváření záznamů
+**Záznam** (_record_) je typ určený především k uchování dat s důrazem na neměnnost a **rovnost podle hodnot**. Kompilátor mu automaticky vygeneruje implementaci metod `Equals`, `GetHashCode`, `ToString`, operátory `==` a `!=` a podporu pro kopírování pomocí `with`. Díky tomu dva záznamy se stejným obsahem jsou rovny, ačkoli jde o různé objekty. To je rozdíl proti třídě, kde se standardně porovnávají reference.
 
 Záznam deklarujeme klíčovým slovem `record`. Vlastnosti obvykle zapisujeme jako `init`, aby je šlo nastavit jen při vytváření.
 
@@ -25,11 +23,11 @@ Console.WriteLine(ReferenceEquals(a, b));  // False, jde o dva objekty
 Console.WriteLine(a);                      // Osoba { Jmeno = Eva, Vek = 30 }
 ```
 
-Operátor `==` srovnal obsah záznamů, a ne reference. Metoda `ToString` je již hotová a vypíše všechny vlastnosti, což se výborně hodí při ladění.
+Operátor `==` srovnává obsah záznamů, a ne reference. Metoda `ToString` je již hotová a vypíše všechny vlastnosti, což se výborně hodí při ladění.
 
-## Positional records
+### Positional records
 
-Nejstručnější zápis nabízí **poziční záznam** (*positional record*), ve kterém se vlastnosti uvedou přímo v závorce za názvem. Kompilátor z nich vytvoří vlastnosti `init`, konstruktor se stejným pořadím parametrů i metodu `Deconstruct`.
+Nejstručnější zápis nabízí **poziční záznam** (_positional record_), ve kterém se vlastnosti uvedou přímo v závorce za názvem. Kompilátor z nich vytvoří vlastnosti `init`, konstruktor se stejným pořadím parametrů i metodu `Deconstruct`.
 
 ```csharp
 public record Bod(int X, int Y);
@@ -43,6 +41,8 @@ Console.WriteLine(x + y);     // 7
 ```
 
 Jeden řádek tak nahradí desítky řádků kódu třídy. Pro krátké datové typy jde o výchozí volbu. Rozklad do proměnných (`var (x, y) = p;`) si podrobněji vysvětlíme v kapitole o specifických konstrukcích.
+
+Opakem jsou plně pojmenované záznamy, jejichž příklad je uveden na začátku kapitoly.
 
 ## Výrazy with
 
@@ -73,14 +73,14 @@ Vlastnosti pozičního `record struct` jsou ve výchozím stavu měnitelné, pro
 
 Všechny tři možnosti shrnuje následující tabulka.
 
-| Vlastnost | `class` | `struct` | `record` (class) | `record struct` |
-| --- | --- | --- | --- | --- |
-| Druh typu | referenční | hodnotový | referenční | hodnotový |
-| Porovnání `==` | podle reference | nutno definovat | podle hodnot | podle hodnot |
-| `ToString` | název typu | název typu | vypíše vlastnosti | vypíše vlastnosti |
-| Výraz `with` | ne | ne | ano | ano |
-| Dědičnost | ano | ne | ano | ne |
-| Typické použití | objekty s chováním a identitou | malé hodnoty | datové objekty | malé datové hodnoty |
+| Vlastnost       | `class`                        | `struct`        | `record` (class)  | `record struct`     |
+| --------------- | ------------------------------ | --------------- | ----------------- | ------------------- |
+| Druh typu       | referenční                     | hodnotový       | referenční        | hodnotový           |
+| Porovnání `==`  | podle reference                | nutno definovat | podle hodnot      | podle hodnot        |
+| `ToString`      | název typu                     | název typu      | vypíše vlastnosti | vypíše vlastnosti   |
+| Výraz `with`    | ne                             | ne              | ano               | ano                 |
+| Dědičnost       | ano                            | ne              | ano               | ne                  |
+| Typické použití | objekty s chováním a identitou | malé hodnoty    | datové objekty    | malé datové hodnoty |
 
 Praktické doporučení je takovéto. Pro objekty, které mají identitu a chování (účet, uživatel s měnícím se stavem), zvolíme třídu. Pro přenášení dat a hodnotové objekty zvolíme záznam. Struct nebo `record struct` použijeme jen pro malé a často vytvářené hodnoty, kde záleží na paměti a výkonu.
 

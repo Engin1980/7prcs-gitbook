@@ -1,12 +1,16 @@
-# Práce se soubory - Extended
+# Práce se soubory - rozšíření
 
 > Rozšiřující část je nepovinná a slouží pouze jako další informační zdroj pro studenty.
 
-Tato část navazuje na [základní část](README.md) a není nezbytným minimem. Ukážeme si další typy proudů, binární data, asynchronní práci se soubory, sledování změn ve složce, kódování textu, ukládání do JSON a zásady bezpečné práce. Ukázky předpokládají naimportované `System.IO`.
+Tato část navazuje na [základní část](./) a není nezbytným minimem. Ukážeme si další typy proudů, binární data, asynchronní práci se soubory, sledování změn ve složce, kódování textu, ukládání do JSON a zásady bezpečné práce. Ukázky předpokládají naimportované `System.IO`.
 
 ## Abstraktní třída Stream a její odvozené typy
 
-**`Stream`** je abstraktní základní třída všech proudů. Poskytuje společné metody `Read`, `Write`, `Seek` a `Flush` a vlastnosti `CanRead`, `CanWrite`, `CanSeek`, `Length` a `Position`. Konkrétní proudy se liší tím, kde se data nacházejí: `FileStream` (soubor), `MemoryStream` (paměť), `NetworkStream` (síť) nebo `GZipStream` (komprese). Díky polymorfismu lze psát metody, které přijmou libovolný `Stream`, a pracovat tak se všemi zdroji stejně.
+**`Stream`** je abstraktní základní třída všech proudů. Poskytuje společné metody `Read`, `Write`, `Seek` a `Flush` a vlastnosti `CanRead`, `CanWrite`, `CanSeek`, `Length` a `Position`. Konkrétní proudy se liší tím, kde se data nacházejí: `FileStream` (soubor), `MemoryStream` (paměť), `NetworkStream` (síť) nebo `GZipStream` (komprese).&#x20;
+
+todoai: udělej zde class diagram ukazující vazby mezi běžnými potomky třídy _Stream_.
+
+Díky polymorfismu lze psát metody, které přijmou libovolný `Stream`, a pracovat tak se všemi zdroji stejně.
 
 ```csharp
 static void ZapisPozdrav(Stream cil)
@@ -41,7 +45,7 @@ Po zápisu je pozice na konci, proto ji před čtením vracíme na začátek.
 
 ## BufferedStream
 
-**`BufferedStream`** přidává k jinému proudu vyrovnávací paměť (*buffer*), takže se data čtou a zapisují po větších blocích, ne po malých kouscích. Zrychlí tím operace s mnoha malými čteními, například po jednotlivých bajtech. `FileStream` a `StreamReader` už vlastní buffer mají, takže `BufferedStream` potřebujeme vzácně.
+**`BufferedStream`** přidává k jinému proudu vyrovnávací paměť (_buffer_), takže se data čtou a zapisují po větších blocích, ne po malých kouscích. Zrychlí tím operace s mnoha malými čteními, například po jednotlivých bajtech. `FileStream` a `StreamReader` už vlastní buffer mají, takže `BufferedStream` potřebujeme vzácně.
 
 ## BinaryReader a BinaryWriter
 
@@ -70,9 +74,9 @@ Při čtení musíme použít stejné typy ve stejném pořadí, jinak dostaneme
 
 ## Asynchronní operace se soubory
 
-Čtení a zápis souborů jsou operace, na které program čeká. V aplikacích s grafickým rozhraním nebo na serveru proto používáme asynchronní varianty s příponou `Async`, jak jsme se učili v kapitole o asynchronním programování.
+Čtení a zápis souborů jsou operace, na které program čeká. V aplikacích s grafickým rozhraním nebo na serveru proto používáme asynchronní varianty s příponou `Async`, jak bude představeno v kapitole o asynchronním programování [asynchronni-programovani](../../techniky/asynchronni-programovani/ "mention")
 
-## File.ReadAllTextAsync a File.WriteAllTextAsync
+### File.ReadAllTextAsync a File.WriteAllTextAsync
 
 ```csharp
 await File.WriteAllTextAsync("zprava.txt", "Ahoj z asynchronního kódu");
@@ -87,7 +91,7 @@ Existují také `ReadAllLinesAsync`, `AppendAllTextAsync` a `StreamWriter.WriteL
 
 ## FileSystemWatcher
 
-**`FileSystemWatcher`** sleduje změny v souborovém systému: vytvoření, změnu, přejmenování a smazání souborů v určené složce. Reaguje na ně pomocí **událostí**, které jsme poznali v kapitole o delegátech.
+**`FileSystemWatcher`** sleduje změny v souborovém systému: vytvoření, změnu, přejmenování a smazání souborů v určené složce. Reaguje na ně pomocí **událostí**, viz [delegati-a-udalosti](../../techniky/delegati-a-udalosti/ "mention")
 
 ```csharp
 using var sledovac = new FileSystemWatcher("data", "*.txt");
@@ -125,7 +129,7 @@ Console.WriteLine(File.GetLastWriteTime("pozdrav.txt"));
 
 ## Kódování znaků (Encoding, UTF-8)
 
-Text se v souboru ukládá jako bajty a **kódování** (*encoding*) určuje, jak se znaky převádějí na bajty. Výchozím a doporučeným kódováním v .NET je **UTF-8**, které pokryje všechny jazyky a je kompatibilní s ASCII. Starší soubory ve Windows mohou používat například `windows-1250`. Pokud soubor čteme ve špatném kódování, objeví se místo českých znaků nesmyslné symboly. Kódování uvedeme jako parametr.
+Text se v souboru ukládá jako bajty a **kódování** (_encoding_) určuje, jak se znaky převádějí na bajty. Výchozím a doporučeným kódováním v .NET je **UTF-8**, které pokryje všechny jazyky a je kompatibilní s ASCII. Starší soubory ve Windows mohou používat například `windows-1250`. Pokud soubor čteme ve špatném kódování, objeví se místo českých znaků nesmyslné symboly. Kódování uvedeme jako parametr.
 
 ```csharp
 using System.Text;
@@ -139,7 +143,7 @@ Console.WriteLine(text);
 
 **Serializace** je převod objektu na text nebo bajty, které lze uložit nebo přenést, **deserializace** je zpětný převod. Formát **JSON** je textový, čitelný a široce podporovaný.
 
-## System.Text.Json
+### System.Text.Json
 
 Knihovna **`System.Text.Json`** je standardní součástí .NET a nabízí třídu `JsonSerializer`.
 
@@ -170,9 +174,11 @@ Výsledek v souboru vypadá takto:
 
 Seznam objektů serializujeme stejně, ať jde o `List<Osoba>` nebo pole. Při deserializaci špatně utvořeného JSON vznikne `JsonException`, proto ji ošetříme.
 
+todoai: zvaž, zda existuje vhodná knihovna na serializaci do XMl a pokud ano, dej ji sem jako příklad vedle toho JSON
+
 ## Bezpečnost při práci se soubory
 
-Pokud cesta k souboru pochází od uživatele nebo z vnějšího zdroje, může obsahovat sekvence `..\`, které vedou mimo zamýšlenou složku (*path traversal*). Takový vstup nesmíme slepě použít. Cestu zkontrolujeme například porovnáním s povolenou složkou po převodu na absolutní cestu. Další zásady: soubory s uživatelskými daty neukládáme do složky programu, dočasné soubory vytváříme pomocí `Path.GetTempFileName()` a nezapisujeme do nich citlivé údaje bez ochrany.
+Pokud cesta k souboru pochází od uživatele nebo z vnějšího zdroje, může obsahovat sekvence `..\`, které vedou mimo zamýšlenou složku (_path traversal_). Takový vstup nesmíme slepě použít. Cestu zkontrolujeme například porovnáním s povolenou složkou po převodu na absolutní cestu. Další zásady: soubory s uživatelskými daty neukládáme do složky programu, dočasné soubory vytváříme pomocí `Path.GetTempFileName()` a nezapisujeme do nich citlivé údaje bez ochrany.
 
 ```csharp
 static string BezpecnaCesta(string zakladni, string pozadovana)

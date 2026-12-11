@@ -1,8 +1,8 @@
-# Hodnotové datové typy - Extended
+# Hodnotové datové typy - rozšíření
 
 > Rozšiřující část je nepovinná a slouží pouze jako další informační zdroj pro studenty.
 
-Tato část navazuje na [základní část](README.md) a není nezbytným minimem. Ukážeme si neměnné struktury (`readonly struct`), speciální `ref struct`, rovnost hodnot, kopírování hodnotových typů a jev zvaný boxing.
+Tato část navazuje na [základní část](./) a není nezbytným minimem. Ukážeme si neměnné struktury (`readonly struct`), speciální `ref struct`, rovnost hodnot, kopírování hodnotových typů a jev zvaný boxing.
 
 ## readonly struct
 
@@ -41,7 +41,7 @@ Console.WriteLine(cisla[1]);            // 20, Span nekopíruje data
 
 ## Value equality u struktur a záznamů
 
-Struktury mají standardně definovanou **rovnost hodnot**: metoda `Equals` porovná všechna pole. Výchozí implementace používá reflexi a je poměrně pomalá, proto se u struktur, které se často porovnávají, doporučuje implementovat rovnost vlastní. Jednodušší cestou je použít `record struct` (viz kapitola o záznamech), který rovnost včetně `GetHashCode` vygeneruje automaticky.
+Struktury mají standardně definovanou **rovnost hodnot**: metoda `Equals` porovná všechna pole. Výchozí implementace používá reflexi a je poměrně pomalá, proto se u struktur, které se často porovnávají, doporučuje implementovat rovnost vlastní. Jednodušší cestou je použít `record struct` (viz kapitola o záznamech [record.md](../record.md "mention")), který rovnost včetně `GetHashCode` vygeneruje automaticky.
 
 ```csharp
 var a = new Bod(1, 2);
@@ -52,9 +52,11 @@ Console.WriteLine(a.Equals(b));   // True, stejné hodnoty
 
 Operátor `==` pro vlastní strukturu automaticky k dispozici není, musíme jej definovat sami, nebo použít `record struct`.
 
+todoai: dopiš info hint o tom, co je reflexe + link na další informace na web.
+
 ## Kopírování hodnotových typů
 
-Při přiřazení se struktura zkopíruje **celá**. Obsahuje-li však pole referenčního typu, zkopíruje se jen **odkaz**, takže původní i kopie sdílejí tentýž vnitřní objekt. Jde o tzv. mělkou kopii (*shallow copy*).
+Při přiřazení se struktura zkopíruje **celá**. Obsahuje-li však pole referenčního typu, zkopíruje se jen **odkaz**, takže původní i kopie sdílejí tentýž vnitřní objekt. Jde o tzv. mělkou kopii (_shallow copy_).
 
 ```csharp
 struct Seznam
@@ -71,6 +73,8 @@ Console.WriteLine(a.Cisla[0]);   // 99, pole sdílejí obě struktury
 Struktura se zkopírovala, ale pole uvnitř je referenční typ, a proto zůstalo jedno společné. Tento jev je častým zdrojem chyb a další důvod, proč mají mít struktury jednoduchý obsah.
 
 ## Boxing hodnotových typů
+
+todoai: dopsat odstavec, že tím že C# je plně objektově orientovaný jazyk, je všechno objekt a do proměnné typu object lze přiřadit cokoliv.
 
 **Boxing** je převod hodnotového typu na referenční typ `object` (nebo na rozhraní). Hodnota se vloží do nově vytvořeného objektu na haldě. Opačný proces, **unboxing**, hodnotu z objektu opět vyjme a vyžaduje explicitní přetypování. Boxing zatěžuje paměť a Garbage Collector, a proto se mu v kódu, který je kritický na výkon, snažíme vyhnout.
 

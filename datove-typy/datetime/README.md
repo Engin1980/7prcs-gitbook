@@ -4,7 +4,7 @@ Datum a čas se objevují téměř ve všech aplikacích: termíny, evidence doc
 
 ## Datový typ DateTime
 
-**`DateTime`** je struktura (hodnotový typ), která uchovává konkrétní okamžik jako datum a čas, a to s přesností na desetinu mikrosekundy (jeden „tik“, *tick*). Podporuje roky 1 až 9999. Struktura je neměnná: jakákoli úprava vytvoří novou hodnotu, stejně jako u řetězců. Jednotlivé části zjistíme pomocí vlastností `Year`, `Month`, `Day`, `Hour`, `Minute`, `Second` a `DayOfWeek`.
+**`DateTime`** je struktura (hodnotový typ), která uchovává konkrétní okamžik jako datum a čas, a to s přesností na desetinu mikrosekundy (jeden „tik“, _tick_). Podporuje roky 1 až 9999. Struktura je neměnná: jakákoli úprava vytvoří novou hodnotu, stejně jako u řetězců. Jednotlivé části zjistíme pomocí vlastností `Year`, `Month`, `Day`, `Hour`, `Minute`, `Second` a `DayOfWeek`.
 
 ## Vytváření a inicializace hodnot DateTime
 
@@ -39,6 +39,8 @@ Vlastnost `TimeOfDay` vrací část dne jako `TimeSpan`, vlastnost `Date` vrací
 
 ## Základní operace s datem a časem
 
+### Porovnávání datumu a času
+
 Datum a čas porovnáváme běžnými operátory `<`, `>`, `==` a `!=`. Dva časy jsou stejné, pokud se shodují všechny tiky, a proto se při porovnání kalendářních dnů používá vlastnost `Date`, která odstraní časovou složku.
 
 ```csharp
@@ -52,7 +54,7 @@ Console.WriteLine(a == b);                // False
 
 První srovnání ukazuje, že `a` je dříve než `b`. Druhé porovnává pouze datum, a proto jsou obě hodnoty stejné.
 
-## Přičítání a odečítání časových intervalů
+### Přičítání a odečítání časových intervalů
 
 Struktura `DateTime` je neměnná, takže přičítání vrací **novou** hodnotu. K dispozici jsou metody `AddDays`, `AddMonths`, `AddYears`, `AddHours`, `AddMinutes` a další, které přijímají i záporné hodnoty. Metoda `AddMonths` správně ošetřuje různou délku měsíců.
 
@@ -120,16 +122,16 @@ Pokud je formát jasně určen, hodí se `ParseExact` s konkrétním vzorem. Té
 
 Nejčastější zástupné znaky vlastních formátů shrnuje následující tabulka.
 
-| Zástupný znak | Význam | Příklad |
-| --- | --- | --- |
-| `yyyy` | rok (4 číslice) | 2025 |
-| `MM` | měsíc (2 číslice) | 03 |
-| `MMMM` | název měsíce | březen |
-| `dd` | den v měsíci | 14 |
-| `dddd` | název dne | pátek |
-| `HH` | hodiny (24h) | 09 |
-| `mm` | minuty | 05 |
-| `ss` | sekundy | 00 |
+| Zástupný znak | Význam            | Příklad |
+| ------------- | ----------------- | ------- |
+| `yyyy`        | rok (4 číslice)   | 2025    |
+| `MM`          | měsíc (2 číslice) | 03      |
+| `MMMM`        | název měsíce      | březen  |
+| `dd`          | den v měsíci      | 14      |
+| `dddd`        | název dne         | pátek   |
+| `HH`          | hodiny (24h)      | 09      |
+| `mm`          | minuty            | 05      |
+| `ss`          | sekundy           | 00      |
 
 Do formátu lze vložit i vlastní text uzavřený do apostrofů, například `"'Dnes je' dddd"`.
 

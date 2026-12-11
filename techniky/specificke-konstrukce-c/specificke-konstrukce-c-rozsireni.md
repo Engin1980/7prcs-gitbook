@@ -1,8 +1,8 @@
-# Specifické konstrukce C# - Extended
+# Specifické konstrukce C# - rozšíření
 
 > Rozšiřující část je nepovinná a slouží pouze jako další informační zdroj pro studenty.
 
-Tato část navazuje na [základní část](README.md) a není nezbytným minimem. Jde o přehled dalších jazykových prvků, se kterými se v praxi často setkáte při čtení cizího kódu. Každý je představen stručně, aby bylo jasné, co dělá a kdy se hodí.
+Tato část navazuje na [základní část](./) a není nezbytným minimem. Jde o přehled dalších jazykových prvků, se kterými se v praxi často setkáte při čtení cizího kódu. Každý je představen stručně, aby bylo jasné, co dělá a kdy se hodí.
 
 ## Lokální funkce (Local Functions)
 
@@ -97,16 +97,19 @@ class Program { }
 
 ## Global using directives
 
-Příkaz `global using System.Text;` v libovolném souboru zpřístupní jmenný prostor v celém projektu. Šablony projektů používají *implicit usings*, které jsou jejich automatickou verzí.
+Příkaz `global using System.Text;` v libovolném souboru zpřístupní jmenný prostor v celém projektu. Šablony projektů používají _implicit usings_, které jsou jejich automatickou verzí.
 
 ## Using declarations
 
 **Deklarace using** bez bloku uvolní prostředek na konci aktuálního bloku, takže ušetří odsazení.
 
 ```csharp
-using var soubor = new StreamReader("data.txt");
-Console.WriteLine(soubor.ReadLine());
-// soubor se uvolní na konci metody
+{
+  using var soubor = new StreamReader("data.txt");
+  Console.WriteLine(soubor.ReadLine());
+  // soubor se uvolní na konci bloku
+}
+// zde již proměnná "soubor" neexistuje a připojený soubor je korektně uzavřen
 ```
 
 ## Alias directives
@@ -157,7 +160,7 @@ x = 42;
 Console.WriteLine(x + 1);      // 43
 ```
 
-## Discard operator (_)
+## Discard operator (\_)
 
 **Zahazovací proměnná** `_` slouží k ignorování hodnoty, kterou nepotřebujeme, například výstupního parametru nebo části rozkladu.
 

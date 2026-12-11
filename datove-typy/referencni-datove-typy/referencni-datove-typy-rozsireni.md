@@ -1,12 +1,12 @@
-# Referenční datové typy - Extended
+# Referenční datové typy - rozšíření
 
 > Rozšiřující část je nepovinná a slouží pouze jako další informační zdroj pro studenty.
 
-Tato část navazuje na [základní část](README.md) a není nezbytným minimem. Podíváme se na automatické a init-only vlastnosti, vnořené třídy, chybu `NullReferenceException` a kompozici objektů.
+Tato část navazuje na [základní část](./) a není nezbytným minimem. Podíváme se na automatické a init-only vlastnosti, vnořené třídy, chybu `NullReferenceException` a kompozici objektů.
 
 ## Automatické vlastnosti
 
-**Automatická vlastnost** (*auto-implemented property*) je vlastnost, u které kompilátor sám vytvoří skryté pole, a proto nemusíme psát těla `get` a `set`. Hodí se všude tam, kde vlastnost pouze ukládá hodnotu. Můžeme jí určit výchozí hodnotu a omezit přístup k jednotlivým částem.
+**Automatická vlastnost** (_auto-implemented property_) je vlastnost, u které kompilátor sám vytvoří skryté pole, a proto nemusíme psát těla `get` a `set`. Hodí se všude tam, kde vlastnost pouze ukládá hodnotu. Můžeme jí určit výchozí hodnotu a omezit přístup k jednotlivým částem.
 
 ```csharp
 class Produkt
@@ -41,6 +41,8 @@ var a = new Adresa { Ulice = "Hlavní 1", Mesto = "Ostrava" };
 ```
 
 Chyba kompilace u druhého zápisu nás ochrání před nechtěnou změnou. K nastavení povinných hodnot lze navíc použít klíčové slovo `required`, které vynutí jejich zadání při vytváření objektu.
+
+TODOAI: přidej příklad s required
 
 ## Vnořené třídy
 

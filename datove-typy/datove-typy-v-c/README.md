@@ -8,7 +8,10 @@ Typ určuje, kolik paměti hodnota zabere, jak se interpretuje a které operace 
 
 ## Hodnotové a referenční typy
 
-Typy se v C# dělí do dvou základních skupin, které se liší tím, jak uchovávají data. **Hodnotové typy** (_value types_) obsahují přímo vlastní hodnotu. Patří mezi ně číselné typy, `bool`, `char`, výčty `enum` a struktury `struct`. Při přiřazení se hodnota **zkopíruje**, takže obě proměnné jsou nezávislé. **Referenční typy** (_reference types_) uchovávají pouze **odkaz** na objekt umístěný jinde v paměti. Patří sem třídy, pole, rozhraní, delegáty a `string`. Při přiřazení se zkopíruje jen odkaz, takže obě proměnné ukazují na tentýž objekt.
+Typy se v C# dělí do dvou základních skupin, které se liší tím, jak uchovávají data.&#x20;
+
+* **Hodnotové typy** (_value types_) obsahují přímo vlastní hodnotu. Patří mezi ně číselné typy, `bool`, `char`, výčty `enum` a struktury `struct`. Při přiřazení se hodnota **zkopíruje**, takže obě proměnné jsou nezávislé.&#x20;
+* **Referenční typy** (_reference types_) uchovávají pouze **odkaz** na objekt umístěný jinde v paměti. Patří sem třídy, pole, rozhraní, delegáty a `string`. Při přiřazení se zkopíruje jen odkaz, takže obě proměnné ukazují na tentýž objekt.
 
 ```csharp
 int a = 5;
@@ -37,6 +40,14 @@ flowchart LR
         D["pole2 (odkaz)"] --> O
     end
 ```
+
+{% hint style="info" %}
+Pozor, že při programování v IDE nemusíme na první pohled poznat, zda pracujeme s hodnotovým nebo referenčním typem, pokud typ neznáme a nepodíváme se na jeho deklaraci.
+
+Tato mýlka může pak mít zásadní dopady na chování aplikace.
+
+Doporučujeme v nastavení VS změnit barvu, kterou se název typu zobrazuje v editoru kódu, abychom jako programátoři na první pohled věděli, zda pracujeme s hodnotovým nebo referenčním typem.
+{% endhint %}
 
 ## Deklarace a inicializace proměnných
 
@@ -219,7 +230,7 @@ TODOAI: toto podrobně rozveď. Ukaž, jak vypadá klasická vlastnost s úplný
 
 **Metoda** je pojmenovaný blok kódu, který může přijímat parametry a vracet hodnotu. Je to stejný pojem jako v jiných jazycích. Metoda `Vloz` v příkladu nic nevrací (`void`) a upraví stav objektu.&#x20;
 
-TODOAI: Přidej příklad.
+TODOAI: Přidej příklad na metodu zapsanou normálně a metodu používající tentýž kód zapsanou pomocí lambdy.
 
 {% hint style="info" %}
 U metod se velmi často používá k  zápisu tzv. lambda výrazů. Poznáte je podle operátoru `=>`. Blíže bude tato oblast vysvětlena v [#lambda-vyrazy-a-anonymni-funkce](../../techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md#lambda-vyrazy-a-anonymni-funkce "mention").
