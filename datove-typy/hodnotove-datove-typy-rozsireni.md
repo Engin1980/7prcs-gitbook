@@ -1,0 +1,2 @@
+# Hodnotové datové typy - rozšíření
+
