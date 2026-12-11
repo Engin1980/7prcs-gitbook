@@ -1,8 +1,8 @@
-# Datové typy v C# - Extended
+# Datové typy v C# - rozšíření
 
 > Rozšiřující část je nepovinná a slouží pouze jako další informační zdroj pro studenty.
 
-Tato část navazuje na [základní část](README.md) a není nezbytným minimem. Ukážeme si bezpečnější způsoby převodu textu na čísla, hlídání přetečení, neměnné typy, bitové operátory a příznakové výčty a rozdíl mezi porovnáním hodnot a porovnáním referencí.
+Tato část navazuje na [základní část](./) a není nezbytným minimem. Ukážeme si bezpečnější způsoby převodu textu na čísla, hlídání přetečení, neměnné typy, bitové operátory a příznakové výčty a rozdíl mezi porovnáním hodnot a porovnáním referencí.
 
 ## Konverze pomocí Convert a Parse (Convert, Parse)
 
@@ -37,6 +37,10 @@ else
 
 Proměnná `vek` je deklarována přímo v hlavičce volání. Pokud převod selže, obsahuje hodnotu `0` a my na to reagujeme větví `else`. Výjimkám se budeme věnovat v samostatné kapitole, ale u vstupů od uživatele je `TryParse` vhodnější volbou, protože neplatný vstup je očekávaný případ, nikoli výjimečná chyba.
 
+{% hint style="info" %}
+Metoda `TryParse` je postavena na výstupním parametru. Tato problematika je vysvětlena v [specificke-konstrukce-c](../../techniky/specificke-konstrukce-c/ "mention").
+{% endhint %}
+
 ## Checked a unchecked konverze (checked, unchecked)
 
 Jak jsme viděli v základní části, přetečení celočíselného typu se standardně neohlásí. Blok nebo výraz označený **`checked`** způsobí, že přetečení vyvolá výjimku `OverflowException`. Opačné chování zajišťuje `unchecked`.
@@ -58,7 +62,7 @@ Kontrolu lze zapnout pro celý projekt vlastností `CheckForOverflowUnderflow` v
 
 ## Immutable datové typy
 
-**Neměnný** (*immutable*) typ je takový, jehož objekt se po vytvoření nezmění. Jakákoli „změna“ vytvoří nový objekt. Příkladem je `string` nebo `DateTime`. Neměnnost zjednodušuje uvažování o programu, protože hodnotu nikdo nemůže nečekaně upravit, a umožňuje bezpečné sdílení objektu mezi více místy programu. Vlastní neměnný typ vytvoříme tak, že všechna pole označíme `readonly` a vlastnosti necháme jen pro čtení, případně `init`.
+**Neměnný** (_immutable_) typ je takový, jehož objekt se po vytvoření nezmění. Jakákoli „změna“ vytvoří nový objekt. Příkladem je `string` nebo `DateTime`. Neměnnost zjednodušuje uvažování o programu, protože hodnotu nikdo nemůže nečekaně upravit, a umožňuje bezpečné sdílení objektu mezi více místy programu. Vlastní neměnný typ vytvoříme tak, že všechna pole označíme `readonly` a vlastnosti necháme jen pro čtení, případně `init`.
 
 ```csharp
 class Bod
@@ -76,7 +80,7 @@ class Bod
 }
 ```
 
-Metoda `PosunoutX` nezmění původní bod, ale vrátí nový. K neměnným typům se vrátíme u záznamů (`record`).
+Metoda `PosunoutX` nezmění původní bod, ale vrátí nový. K neměnným typům se vrátíme u záznamů (`record`) [record.md](../record.md "mention").
 
 ## Bitové operátory
 
@@ -114,15 +118,20 @@ p &= ~Prava.Zapis;                            // odebrání příznaku
 Console.WriteLine(p);                         // Cteni
 ```
 
-Příznak přidáme operátorem `|`, odebereme operátorem `& ~` a ověříme metodou `HasFlag`. Díky atributu `[Flags]` výpis kombinace zobrazí všechny názvy.
+Příznak přidáme operátorem `|`, odebereme operátorem `& ~` a ověříme metodou `HasFlag`. Díky atributu `[Flags]` výpis kombinace (například při výstupu na konzoli) zobrazí všechny názvy.
 
 ## Životní cyklus objektu, správa paměti a Garbage Collector
 
-Objekty referenčních typů vznikají operátorem `new` a o jejich uvolnění se stará Garbage Collector, jak jsme popsali v kapitole [Představení .NET](../../basics/predstaveni-.net/README.md). Hodnotové typy deklarované jako lokální proměnné zanikají s koncem bloku, ve kterém jsou deklarovány.
+Objekty referenčních typů vznikají operátorem `new` a o jejich uvolnění se stará Garbage Collector, jak jsme popsali v kapitole [Představení .NET](../../basics/predstaveni-.net/). Hodnotové typy deklarované jako lokální proměnné zanikají s koncem bloku, ve kterém jsou deklarovány.
 
 ## Value equality a reference equality
 
-Při porovnání objektů rozlišujeme dva pojmy. **Rovnost hodnot** (*value equality*) znamená, že objekty obsahují stejná data. **Rovnost referencí** (*reference equality*) znamená, že jde o tentýž objekt v paměti. U hodnotových typů porovnávání pomocí `==` srovnává hodnoty. U tříd se standardně srovnávají reference, pokud typ neurčí jinak, takže dva různé objekty se shodnými daty nejsou rovny. Typ `string` je výjimkou, protože má operátor `==` předefinovaný tak, že porovnává obsah.
+Při porovnání objektů rozlišujeme dva pojmy.&#x20;
+
+* **Rovnost hodnot** (_value equality_) znamená, že objekty obsahují stejná data.&#x20;
+* **Rovnost referencí** (_reference equality_) znamená, že jde o tentýž objekt v paměti.&#x20;
+
+U hodnotových typů porovnávání pomocí `==` srovnává hodnoty. U tříd se standardně srovnávají reference, pokud typ neurčí jinak, takže dva různé objekty se shodnými daty nejsou rovny. Typ `string` je výjimkou, protože má operátor `==` předefinovaný tak, že porovnává obsah.
 
 ```csharp
 class Osoba { public string Jmeno { get; set; } = ""; }
@@ -137,7 +146,7 @@ Console.WriteLine(ReferenceEquals(o1, o2));    // False
 Console.WriteLine(o1.Equals(o2));              // False, výchozí Equals srovnává reference
 ```
 
-Aby třída porovnávala podle obsahu, musíme v ní přepsat metodu `Equals` (a spolu s ní `GetHashCode`) nebo použít záznam `record`, který rovnost hodnot zajišťuje automaticky. Více o tom v kapitole o záznamech.
+Aby třída porovnávala podle obsahu, musíme v ní přepsat metodu `Equals` (a spolu s ní `GetHashCode`) nebo použít záznam `record`, který rovnost hodnot zajišťuje automaticky. Více o tom v kapitole o záznamech [record.md](../record.md "mention").
 
 ## Shrnutí
 
