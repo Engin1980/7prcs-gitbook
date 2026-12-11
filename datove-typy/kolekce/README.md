@@ -200,7 +200,61 @@ Pokud potřebujeme prvky při procházení odebírat, použijeme `RemoveAll` neb
 
 Typy patřící mezi kolekce se vyznačují podobným chováním a podobně nazvanými metodami. Je to proto, že staví na rozhraních, které postupně upřesňují jejich chování.
 
-todoai: udělej tu mermaid schéma ukazující vztahy mezi třídamy a rozhraními relevantními vúči kolekcím - tzn. vlastně class diagram s ukázáním dědičnosti a implementace od nadřazených typů. začleň všechny relevantní typy.
+Vztahy mezi nejdůležitějšími rozhraními a třídami kolekcí ukazuje následující diagram. Šipka s plným trojúhelníkem znamená, že rozhraní dědí od nadřazeného rozhraní, šipka s přerušovanou čarou, že třída rozhraní implementuje.
+
+```mermaid
+classDiagram
+    direction TB
+    class IEnumerable~T~ {
+        <<interface>>
+    }
+    class ICollection~T~ {
+        <<interface>>
+    }
+    class IList~T~ {
+        <<interface>>
+    }
+    class ISet~T~ {
+        <<interface>>
+    }
+    class IDictionary~TKey,TValue~ {
+        <<interface>>
+    }
+    class IReadOnlyCollection~T~ {
+        <<interface>>
+    }
+    class IReadOnlyList~T~ {
+        <<interface>>
+    }
+    class IReadOnlyDictionary~TKey,TValue~ {
+        <<interface>>
+    }
+
+    IEnumerable~T~ <|-- ICollection~T~
+    ICollection~T~ <|-- IList~T~
+    ICollection~T~ <|-- ISet~T~
+    ICollection~T~ <|-- IDictionary~TKey,TValue~
+    IEnumerable~T~ <|-- IReadOnlyCollection~T~
+    IReadOnlyCollection~T~ <|-- IReadOnlyList~T~
+    IReadOnlyCollection~T~ <|-- IReadOnlyDictionary~TKey,TValue~
+
+    IList~T~ <|.. List~T~
+    IReadOnlyList~T~ <|.. List~T~
+    IList~T~ <|.. Array
+    IReadOnlyList~T~ <|.. Array
+    ISet~T~ <|.. HashSet~T~
+    ISet~T~ <|.. SortedSet~T~
+    ICollection~T~ <|.. LinkedList~T~
+    IDictionary~TKey,TValue~ <|.. Dictionary~TKey,TValue~
+    IReadOnlyDictionary~TKey,TValue~ <|.. Dictionary~TKey,TValue~
+    IDictionary~TKey,TValue~ <|.. SortedDictionary~TKey,TValue~
+    IReadOnlyCollection~T~ <|.. Queue~T~
+    IReadOnlyCollection~T~ <|.. Stack~T~
+    IEnumerable~T~ <|.. Queue~T~
+    IEnumerable~T~ <|.. Stack~T~
+```
+
+Z diagramu je vidět, že `IEnumerable<T>` je kořenem celé hierarchie, takže cokoli, co je kolekcí, lze projít. Rozhraní `ICollection<T>` přidává úpravy a velikost, `IList<T>` indexy, `ISet<T>` operace nad množinami a `IDictionary<TKey, TValue>` přístup podle klíče. Rozhraní s předponou `IReadOnly` jsou varianty jen pro čtení. Fronta `Queue<T>` a zásobník `Stack<T>` neimplementují `ICollection<T>`, a proto nemají metody `Add` ani `Remove`, ale mají vlastní metody `Enqueue`, `Dequeue`, `Push` a `Pop`. Pole implementuje obecná rozhraní až při běhu programu, což diagram zjednodušuje.
 
 Společné chování kolekcí je popsáno rozhraními. **`IEnumerable<T>`** je nejobecnější: znamená „lze projít prvek po prvku“, a umožňuje proto použít `foreach` a LINQ. **`ICollection<T>`** přidává `Count`, `Add`, `Remove` a `Contains`. Dále existují `IList<T>` s přístupem podle indexu a `IDictionary<TKey, TValue>`. Metody, které kolekci jen čtou, je dobré deklarovat s parametrem `IEnumerable<T>`, protože přijmou pole, seznam i množinu.
 
@@ -288,15 +342,56 @@ Dotaz vybere dvacetileté studenty, seřadí je podle průměru vzestupně a vr�
 
 #### Where
 
-todoai vysvěli lépe co je where a jak se používá; jaká lambda do něj vstupuje (predikát) a co se vrací
+Metoda **`Where`** **filtruje** kolekci: ponechá jen prvky, které splňují zadanou podmínku. Jako parametr přijímá lambda výraz typu **predikát**, tedy funkci, která dostane jeden prvek kolekce a vrátí `bool`. `Where` tuto funkci zavolá pro každý prvek a do výsledku zařadí ty, pro které funkce vrátila `true`. Vrací nový `IEnumerable<T>` stejného typu prvků, přičemž původní kolekce se nemění a výsledek může být prázdný nebo naopak obsahovat všechny prvky.
+
+```csharp
+var mladi = studenti.Where(s => s.Vek <= 20);   // predikát: Student -> bool
+
+foreach (var s in mladi)
+{
+    Console.WriteLine(s.Jmeno);   // Eva, Anna
+}
+```
+
+Lambda `s => s.Vek <= 20` čteme „student `s` vyhovuje, pokud je jeho věk nejvýše 20“. Podmínky lze skládat logickými operátory, například `s => s.Vek <= 20 && s.Prumer < 1.2`.
 
 #### OrderBy
 
-todoai: vysvětli lépe, jak se používá řazení (ale nevysvětluj ThenBy), jaká lambda do něj vstupuje (selector) a co se vrací
+Metoda **`OrderBy`** **seřadí** prvky vzestupně podle zvolené hodnoty. Jako parametr přijímá lambda výraz typu **selector** (*key selector*), tedy funkci, která z prvku vybere hodnotu, podle níž se řadí, například číslo nebo text. Vrací nový seřazený `IEnumerable<T>` se stejnými prvky, přičemž původní kolekce zůstává beze změny. Pro sestupné řazení použijeme `OrderByDescending`.
+
+```csharp
+var podlePrumeru = studenti.OrderBy(s => s.Prumer);              // od nejlepšího
+var podleVekuSestupne = studenti.OrderByDescending(s => s.Vek);   // od nejstaršího
+
+Console.WriteLine(string.Join(", ", podlePrumeru.Select(s => s.Jmeno)));   // Anna, Eva, Petr, Jan
+```
+
+Lambda `s => s.Prumer` neříká, jak se prvky porovnávají, jen **podle čeho**. Samotné porovnání provede metoda sama podle typu vybrané hodnoty (číslo číselně, text abecedně).
 
 #### Select
 
-todoai: vysvětli lépe, jak se používá výběr z objektu; jaká lambda do něj vstupuje (selector) a co se vrací. zmiň, že se dá vrátit i nový anonymní typ z vybraných vlastností který je pak typově bezpečný a ukaž, jak se to dělá.
+Metoda **`Select`** **transformuje** prvky: z každého prvku vytvoří jinou hodnotu. Jako parametr přijímá lambda výraz typu **selector**, tedy funkci, která z jednoho prvku vrátí hodnotu libovolného typu. Výsledkem je `IEnumerable<TVysledek>`, který má stejný počet prvků jako vstup, ale jiného typu. Nejčastěji se používá k výběru jedné vlastnosti nebo k výpočtu.
+
+```csharp
+var jmena = studenti.Select(s => s.Jmeno);          // IEnumerable<string>
+var rokyDoSta = studenti.Select(s => 100 - s.Vek);   // IEnumerable<int>
+
+Console.WriteLine(string.Join(", ", jmena));   // Eva, Jan, Petr, Anna
+```
+
+Pokud potřebujeme vybrat více vlastností najednou, můžeme vrátit **anonymní typ**, což je objekt bez názvu typu, který vytvoříme výrazem `new { ... }`. Kompilátor typ odvodí a je plně typově bezpečný: IDE nabízí jeho vlastnosti a překlep v názvu vlastnosti zachytí kompilátor. Názvy vlastností se odvodí z použitých výrazů, případně je zadáme sami.
+
+```csharp
+var vypis = studenti.Select(s => new { s.Jmeno, Hodnoceni = s.Prumer < 1.5 ? "výborný" : "dobrý" });
+
+foreach (var v in vypis)
+{
+    Console.WriteLine($"{v.Jmeno}: {v.Hodnoceni}");   // Eva: výborný, Jan: dobrý, ...
+}
+// Console.WriteLine(v.Vek);   // chyba kompilace, anonymní typ tuto vlastnost nemá
+```
+
+Anonymní typ se hodí pro mezivýsledek uvnitř metody. Protože nemá název, nemůžeme jej použít jako návratový typ metody. Pro data, která chceme předávat dál, použijeme pojmenovaný typ nebo `record`.
 
 ### Agregační operace
 
@@ -305,7 +400,7 @@ todoai: vysvětli lépe, jak se používá výběr z objektu; jaká lambda do n�
 ```csharp
 Console.WriteLine(studenti.Count());                        // 4
 Console.WriteLine(studenti.Count(s => s.Vek > 20));         // 2
-Console.WriteLine(studenti.Average(s => s.Prumer));         // 1,55 (zaokrouhleno)
+Console.WriteLine(studenti.Average(s => s.Prumer));         // 1,55 (přesně 1,5499999999999998, double je přibližný)
 Console.WriteLine(studenti.Max(s => s.Vek));                // 22
 Console.WriteLine(studenti.Sum(s => s.Vek));                // 83
 ```
@@ -314,14 +409,14 @@ Metody přijímají výraz, který určuje, kterou hodnotu agregovat. `Min`, `Ma
 
 ### Výběr prvků
 
-Metody `First`, `FirstOrDefault`, `Single` a `SingleOrDefault` vybírají jeden prvek. Rozdíl je v tom, jak reagují, pokud odpovídající prvek chybí, případně je jich víc.
-
-todoai: do následující tabulky přidej Last a LastOrDefault.
+Metody `First`, `FirstOrDefault`, `Last`, `LastOrDefault`, `Single` a `SingleOrDefault` vybírají jeden prvek. `First` a `Last` vybírají první, resp. poslední prvek, `Single` očekává právě jeden. Rozdíl je v tom, jak reagují, pokud odpovídající prvek chybí, případně je jich víc.
 
 | Metoda            | Žádný prvek              | Jeden prvek | Více prvků |
 | ----------------- | ------------------------ | ----------- | ---------- |
 | `First`           | výjimka                  | prvek       | první      |
 | `FirstOrDefault`  | výchozí hodnota (`null`) | prvek       | první      |
+| `Last`            | výjimka                  | prvek       | poslední   |
+| `LastOrDefault`   | výchozí hodnota (`null`) | prvek       | poslední   |
 | `Single`          | výjimka                  | prvek       | výjimka    |
 | `SingleOrDefault` | výchozí hodnota          | prvek       | výjimka    |
 

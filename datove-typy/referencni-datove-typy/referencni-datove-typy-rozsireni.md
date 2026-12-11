@@ -42,7 +42,19 @@ var a = new Adresa { Ulice = "Hlavní 1", Mesto = "Ostrava" };
 
 Chyba kompilace u druhého zápisu nás ochrání před nechtěnou změnou. K nastavení povinných hodnot lze navíc použít klíčové slovo `required`, které vynutí jejich zadání při vytváření objektu.
 
-TODOAI: přidej příklad s required
+```csharp
+class Zakaznik
+{
+    public required string Jmeno { get; init; }     // povinné při vytváření
+    public required string Email { get; init; }
+    public string? Telefon { get; init; }           // nepovinné
+}
+
+var ok = new Zakaznik { Jmeno = "Eva", Email = "eva@example.com" };
+// var chyba = new Zakaznik { Jmeno = "Petr" };   // chyba kompilace, chybí Email
+```
+
+Vlastnosti označené `required` musíme při vytvoření objektu nastavit, jinak kompilátor nahlásí chybu. Nepovinná vlastnost `Telefon` zůstane prázdná. Společně s `init` tak získáme objekt, který je po vytvoření úplný a dále se nemění.
 
 ## Vnořené třídy
 

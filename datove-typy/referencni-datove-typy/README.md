@@ -19,7 +19,18 @@ flowchart LR
     B --> C
 ```
 
-todoai: dopiš, jaké je základní členění referenčních typů v C# - vyjdi z následující tabulky. Dej na konec odkaz, že to je přebráno z [https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/types#82-reference-types](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/types#82-reference-types)
+Referenční typy se dělí podobně jako hodnotové. Rozlišujeme typy, které nemohou být `null`, a jejich nullable varianty, které označujeme otazníkem (`string?`). Mezi referenční typy patří **třídy** (včetně vestavěných `object` a `string`), **rozhraní** (*interfaces*), **pole** (*arrays*), **delegáty** a typ `dynamic`. Třídy známe z dřívějších kapitol, rozhraním se věnuje samostatná kapitola, pole a delegáty ukážeme dále. Všechny tyto typy mají společné, že proměnná obsahuje jen odkaz na objekt na haldě. Schéma doplňuje přesný zápis v gramatice jazyka.
+
+```mermaid
+flowchart TB
+    R["Referenční typy"] --> N["Bez null"]
+    R --> NN["Nullable (např. string?)"]
+    N --> C["Třídy (včetně object a string)"]
+    N --> I["Rozhraní"]
+    N --> A["Pole"]
+    N --> D["Delegáty"]
+    N --> Y["dynamic"]
+```
 
 ```antlr
 reference_type
@@ -80,6 +91,8 @@ nullable_type_annotation
     : '?'
     ;
 ```
+
+Členění je převzato ze [specifikace jazyka C#](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/types#82-reference-types).
 
 ## Třída, objekt a instance
 

@@ -81,11 +81,21 @@ Platforma .NET se skládá z několika částí, které spolu spolupracují. Zá
 
 ## Programovací jazyky podporované platformou .NET
 
-.NET není vázán na jeden jazyk. Oficiálně jej podporují tři jazyky. **C#** je hlavní, nejrozšířenější a nejrychleji se vyvíjející jazyk. **F#** je funkcionální jazyk vhodný pro matematické a datově orientované úlohy. **Visual Basic** je starší jazyk, který se udržuje, ale nové funkce už téměř nezískává. Kromě nich existují jazyky třetích stran. Všechny jazyky se překládají do stejného IL a sdílejí stejné knihovny.
+.NET není vázán na jeden jazyk. Oficiálně jej podporují tři jazyky: C#, F# a Visual Basic .NET. Čtvrtým, jen na Windows dostupným jazykem je C++/CLI. Kromě nich existují jazyky třetích stran. Všechny jazyky se překládají do stejného IL a sdílejí stejné knihovny, takže například knihovnu napsanou v F# lze použít v programu v C#. Jednotlivé jazyky si nyní představíme podrobněji.
 
-TODOAI: doplň a uprav; dohledej si jazyk C++/CLI a doplň jej. Oprav VisualBasic na VisualBasic.NET a doplň info hint, že VisualBasic a VisualBasic.NET je odlišný jazyk; obdobně pro C++ vs C++/CLI.
+**C#** je hlavní jazyk platformy, vyvíjí jej přímo Microsoft a nové vlastnosti platformy se objevují nejdříve v něm. Je objektově orientovaný, staticky typovaný a postupně převzal i prvky funkcionálního programování, například lambda výrazy, LINQ a porovnávání podle vzorů. Pro začátečníky je zajímavý tím, že má největší množství výukových materiálů, knihoven a nástrojů, a kdo se jej naučí, může tvořit weby, desktopové i mobilní aplikace, hry i služby v cloudu.
 
-TODOAI: Obecně ty jazyky víc popiš - ke každému dej alespoň jeden odstavec, kde popíšeš, proč by ten jazyk měl být v .NET zajímavý a jaké má vlastnosti
+**F#** je funkcionální jazyk, v němž se program skládá především z funkcí a neměnných dat, a ne z tříd a měnitelného stavu. Má silné odvozování typů, takže se typy píší jen zřídka, zápis je stručný a kompilátor často odhalí chyby, které by jiný jazyk propustil až do běhu. Hodí se pro matematické výpočty, zpracování dat, finančnictví a všude tam, kde je důležitá správnost. Lze jej bez problémů kombinovat s C# v jednom řešení.
+
+**Visual Basic .NET** (VB.NET) je objektově orientovaný jazyk s pojmy bližšími běžné angličtině, například `If … Then … End If`. Nabízí stejné možnosti jako C#, jen v jiné syntaxi, a dlouho byl oblíben mezi vývojáři, kteří přicházeli od jazyka Visual Basic. Microsoft jej nadále udržuje, ale nevyvíjí pro něj nové jazykové konstrukce, takže pro nové projekty se obvykle volí C#. Setkáme se s ním hlavně ve starších firemních aplikacích.
+
+**C++/CLI** umožňuje v jednom projektu spojit klasické C++ s typy a knihovnami .NET. Jeho hlavním využitím je **most mezi nativním kódem a .NET**, například když chceme zpřístupnit starou knihovnu v C++ aplikaci v C#, aniž bychom ji přepisovali. Pro běžné aplikace se nehodí a funguje jen na Windows.
+
+{% hint style="warning" %}
+Názvy se snadno zaměňují. **Visual Basic** (VB6), starší jazyk z doby před platformou .NET, a **Visual Basic .NET** jsou odlišné jazyky: VB.NET vznikl později jako objektový jazyk platformy .NET a se starým VB6 není kompatibilní. Podobně **C++** je klasický nativní jazyk, kdežto **C++/CLI** je jeho rozšíření určené pro platformu .NET, které se kompiluje do IL.
+{% endhint %}
+
+
 
 ## C# jako hlavní programovací jazyk platformy
 

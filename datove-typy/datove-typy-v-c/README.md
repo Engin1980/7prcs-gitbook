@@ -103,7 +103,9 @@ Typ **`bool`** nabývá hodnot `true` nebo `false` a používá se v podmínkác
 
 Typ **`char`** uchovává jeden znak v kódování UTF-16 (16 bitů). Literál zapisujeme do jednoduchých uvozovek (`'A'`), zatímco text (`string`) do dvojitých. Znak lze převést na číslo a naopak, takže `(int)'A'` je 65 a `(char)66` je `'B'`. Escape sekvence zapisujeme zpětným lomítkem, například `'\n'` je nový řádek.
 
-TODOAI: dopiš info hint o tom, co je to uNICODE + link na nějaké další info
+{% hint style="info" %}
+**Unicode** je mezinárodní standard, který přiřazuje každému znaku, písmenu i symbolu psacích systémů světa (včetně češtiny, azbuky, čínských znaků nebo emoji) jedinečné číslo, tzv. kódový bod. Kódování, například **UTF-16** použité v typu `char`, určuje, jak se tato čísla ukládají v paměti. Znaky, které se do 16 bitů nevejdou (například emoji), zabírají v `string` dva znaky `char`. Více informací najdete v [úvodu do kódování znaků](https://learn.microsoft.com/en-us/dotnet/standard/base-types/character-encoding-introduction) a na webu [unicode.org](https://home.unicode.org/).
+{% endhint %}
 
 ### Datový typ enum
 
@@ -126,7 +128,22 @@ Výčet je hodnotový typ, který deklarujeme na úrovni typu, ne uvnitř metody
 
 Standardně se hodnoty číslují od nuly, ale lze je určit ručně.
 
-TODOAI: Ukaž ten samý výpis, kde bude enum číslovaný.
+Pokud chceme číslování přizpůsobit, zapíšeme hodnotu za název. Další hodnoty bez zápisu pak pokračují od předchozí. Český týden začíná pondělím, proto je přirozené začít jedničkou:
+
+```csharp
+enum Den { Pondeli = 1, Utery, Streda, Ctvrtek, Patek, Sobota, Nedele }
+
+Den dnes = Den.Streda;
+Console.WriteLine(dnes);          // Streda
+Console.WriteLine((int)dnes);     // 3, Pondeli = 1, Utery = 2, Streda = 3
+
+Den zCisla = (Den)5;
+Console.WriteLine(zCisla);        // Patek
+```
+
+Název se vypisuje stále stejně, mění se jen číselná hodnota. Číslo `5` lze přetypovat zpět na `Den`, takže dostaneme `Patek`. Hodnoty nemusí jít po sobě ani být souvislé (`Maly = 10, Velky = 100`), jen musí být v rámci jednoho výčtu jednoznačné.
+
+Pokud chceme, můžeme každé položce enum přiřadit vlastní číslo; čísla by však v rámci enum typu měla být unikátní.
 
 ### Rozsah a přesnost datových typů
 
@@ -142,7 +159,7 @@ Způsob, jak si přetečení nechat ohlásit, je popsáno v [datove-typy-v-c-roz
 
 ### Implicitní a explicitní konverze datových typů
 
-TODOAI na začátek napiš, co je to "konverze".
+**Konverze** (*conversion*) je převod hodnoty z jednoho datového typu na jiný, například z `int` na `double` nebo z `double` na `int`. Potřebujeme ji, protože proměnná má pevný typ a výraz, ve kterém se typy míchají, musí mít jednoznačný výsledek. Konverze mohou být dvojího druhu, podle toho, zda při nich hrozí ztráta informace.
 
 **Implicitní konverze** proběhne automaticky, pokud nemůže dojít ke ztrátě informace, například z `int` na `long` nebo z `int` na `double`. **Explicitní konverze** (přetypování, _cast_) je nutná tam, kde by ztráta nastat mohla, a zapisujeme ji typem v závorkách. Při převodu na menší typ se může hodnota zkrátit nebo se ztratí desetinná část.
 
@@ -224,13 +241,72 @@ class Osoba
 
 Uvnitř `set` představuje `value` přiřazovanou hodnotu. Kód, který třídu používá, píše prostě `osoba.Vek = 20;` a validace proběhne automaticky.
 
-TODOAI: toto podrobně rozveď. Ukaž, jak vypadá klasická vlastnost s úplným get i set tělem. Pak ukaž, že to lze automaticky stáhnout, pokud field nepotřebujeme. Pak vysvětli a ukaž, že můžeme dělat vlastnosti jen pro čtení nebo jen pro zápis. Nakonec ukaž, jak lze dát get/set odlišnou viditelnost (public/private).
+Vlastnost v této podobě, s vlastním polem a úplným tělem `get` i `set`, je nejobecnější zápis. Pole `vek` je soukromé, takže jediná cesta k hodnotě vede přes vlastnost. `get` hodnotu vrací, `set` ji kontroluje a ukládá. Často ovšem žádnou kontrolu nepotřebujeme a vlastnost pouze zpřístupňuje uloženou hodnotu. Potom zápis zkrátíme na **automaticky implementovanou vlastnost**, u které kompilátor vytvoří skryté pole sám:
+
+```csharp
+class Osoba
+{
+    public string Jmeno { get; set; } = "";    // skryté pole vytvoří kompilátor
+    public int Vek { get; set; }
+}
+```
+
+Pokud nechceme, aby šla vlastnost zvenčí nastavit, vynecháme `set`. Vlastnost pak lze naplnit jen při deklaraci nebo v konstruktoru. Opačný případ, vlastnost jen pro zápis, se používá výjimečně: vynecháme `get` a čtení není možné. Vlastnost jen pro čtení může být také **vypočtená**, tedy bez vlastního pole:
+
+```csharp
+class Obdelnik
+{
+    public double Sirka { get; }                 // jen pro čtení
+    public double Vyska { get; }
+    public double Obsah => Sirka * Vyska;        // vypočtená, nemá pole
+
+    public double Heslo { set { /* uložíme hash */ } }   // jen pro zápis (výjimečné)
+
+    public Obdelnik(double sirka, double vyska)
+    {
+        Sirka = sirka;
+        Vyska = vyska;
+    }
+}
+```
+
+Přístup lze nastavit také odděleně pro `get` a `set`. Vlastnost je veřejná, ale hodnotu může měnit jen sama třída. Přístupový modifikátor u `get` nebo `set` musí být přísnější než modifikátor celé vlastnosti.
+
+```csharp
+class Pocitadlo
+{
+    public int Hodnota { get; private set; }    // čtení všude, zápis jen uvnitř třídy
+
+    public void Zvys() => Hodnota++;
+}
+
+var p = new Pocitadlo();
+p.Zvys();
+Console.WriteLine(p.Hodnota);   // 1
+// p.Hodnota = 5;               // chyba kompilace, set je private
+```
 
 ### Metody
 
 **Metoda** je pojmenovaný blok kódu, který může přijímat parametry a vracet hodnotu. Je to stejný pojem jako v jiných jazycích. Metoda `Vloz` v příkladu nic nevrací (`void`) a upraví stav objektu.&#x20;
 
-TODOAI: Přidej příklad na metodu zapsanou normálně a metodu používající tentýž kód zapsanou pomocí lambdy.
+Stejnou metodu můžeme zapsat dvěma způsoby. Klasický zápis má tělo ve složených závorkách. Pokud tělo tvoří jediný výraz, můžeme použít zkrácený zápis s operátorem `=>` (**člen s výrazovým tělem**), který vypadá jako lambda výraz:
+
+```csharp
+class Kalkulacka
+{
+    // klasický zápis
+    public int Soucet(int a, int b)
+    {
+        return a + b;
+    }
+
+    // stejná metoda zapsaná pomocí =>
+    public int SoucetKratce(int a, int b) => a + b;
+}
+```
+
+Obě metody dělají totéž a volají se stejně. Zkrácený zápis se hodí pro jednoduché metody, delší logiku s více příkazy ponecháme v klasickém zápisu.
 
 {% hint style="info" %}
 U metod se velmi často používá k  zápisu tzv. lambda výrazů. Poznáte je podle operátoru `=>`. Blíže bude tato oblast vysvětlena v [#lambda-vyrazy-a-anonymni-funkce](../../techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md#lambda-vyrazy-a-anonymni-funkce "mention").
@@ -262,7 +338,16 @@ Console.WriteLine(ucet);   // Eva: 1250 Kč
 
 **Modifikátory přístupu** určují, odkud je člen nebo typ dostupný. Člen označený `public` je dostupný odkudkoliv, `private` pouze uvnitř vlastní třídy, `protected` uvnitř třídy a jejích potomků a `internal` v rámci stejného projektu (sestavení). Pokud modifikátor neuvedeme, mají členy tříd výchozí přístup `private` a typy `internal`. Doporučuje se zveřejňovat jen to, co je nezbytné.
 
-TODOAI modifikátory ukaž s popisem v tabulce, kde budou sloupce říkající, zda jde modifikátor videět ve stejné třídě, v jiné třídě stejného projektu, v potomkovi, v libovolné jiné třídě.
+Dostupnost jednotlivých modifikátorů shrnuje následující tabulka.
+
+| Modifikátor | Ve stejné třídě | V jiné třídě stejného projektu | V potomkovi | V libovolné jiné třídě |
+| --- | --- | --- | --- | --- |
+| `public` | ano | ano | ano | ano |
+| `internal` | ano | ano | ano, ve stejném projektu | ne |
+| `protected` | ano | ne | ano | ne |
+| `private` | ano | ne | ne | ne |
+
+Potomek je třída odvozená dědičností, které se věnuje kapitola [Dědičnost](../../dedicnost-1.md). Existují také kombinace `protected internal` (dostupné v rámci projektu a v potomcích) a `private protected` (dostupné v potomcích jen ve stejném projektu).
 
 ### Konstantní a readonly členy
 
@@ -281,13 +366,47 @@ class Kruh
 }
 ```
 
-TODOAI: vysvětli podrobněji. Zmiň také, že static+readonly je něco jako const, ale dá se to použít, kdy konstantu použít nejde, protože konstanta chce konstatní hodnotu (kterou musí znát kompilátor), kdežto static+readonly lze naplnit i nekonstantní hodnotou určenou při inicializaci třídy.
+Konstanta se uloží přímo do přeloženého kódu na každé místo, kde ji používáme. Proto její hodnotu musí znát kompilátor a může být jen z jednoduchých typů, například číslo, `bool` nebo `string`. Pole `readonly` se naplní až za běhu, takže hodnotu můžeme vypočítat, přečíst z konfigurace nebo vytvořit pomocí `new`. Zápis jen v konstruktoru nebo při deklaraci znamená, že po vytvoření objektu už pole nelze přepsat.
+
+Kombinace **`static readonly`** se chová podobně jako `const` (hodnota je společná všem objektům a po inicializaci se nemění), ale hodnotu nemusí znát kompilátor. Hodí se tam, kde konstantu použít nelze, například pro objekt nebo hodnotu určenou za běhu. Inicializuje se jednou, při prvním použití třídy.
+
+```csharp
+class Nastaveni
+{
+    public const int MaxPokusu = 3;                              // hodnota známá při překladu
+    public static readonly DateTime Spusteni = DateTime.Now;     // hodnota určená za běhu
+    public static readonly string[] Dny = { "Po", "Út", "St" };  // objekt nelze dát do const
+}
+
+Console.WriteLine(Nastaveni.MaxPokusu);   // 3
+Console.WriteLine(Nastaveni.Spusteni);    // čas prvního použití třídy
+```
+
+{% hint style="warning" %}
+`readonly` chrání jen samotné pole před přepsáním. Pokud pole obsahuje objekt, například pole nebo seznam, jeho obsah lze dál měnit.
+{% endhint %}
 
 ## Statické a instanční členy
 
 **Instanční členy** patří konkrétnímu objektu a každý objekt má vlastní kopii. **Statické členy** (klíčové slovo `static`) patří samotnému typu a existují jediné pro celý program. Volají se přes název typu, nikoli přes proměnnou objektu.
 
-TODOAI: přidej krátkou ukázku ve zdrojovém kódu.
+```csharp
+class Student
+{
+    public string Jmeno = "";        // instanční člen: každý student má své jméno
+    public static int Pocet;         // statický člen: jediný pro celý program
+}
+
+var a = new Student { Jmeno = "Eva" };
+var b = new Student { Jmeno = "Petr" };
+Student.Pocet = 2;                   // přístup přes název typu
+
+Console.WriteLine(a.Jmeno);          // Eva
+Console.WriteLine(b.Jmeno);          // Petr
+Console.WriteLine(Student.Pocet);    // 2
+```
+
+Každý objekt má vlastní `Jmeno`, ale `Pocet` existuje jen jednou a čte se přes název třídy `Student`, ne přes proměnnou `a` nebo `b`.
 
 ### Statické metody, vlastnosti a pole
 

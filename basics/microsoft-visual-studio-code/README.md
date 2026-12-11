@@ -52,7 +52,11 @@ Na Linuxu použijeme balíček pro naši distribuci ze stránky [code.visualstud
 
 Instalaci ověříme po restartu terminálu příkazem `code --version`.
 
-TODOAI: Doplň, že do VS Code je pak vhodné dodat externí doplňky, aby se v něm dalo vývíjet v ne + odkaz na ty doplňky. Zkus najít a přide jako hint link na nějaký tutorial, jak vývíjet v .NET v VS Code.
+Samotné VS Code je jen univerzální editor kódu a pro vývoj v C# a .NET jej musíme doplnit **rozšířeními** (*extensions*). Základem je rozšíření **C# Dev Kit** od Microsoftu, které přidává průzkumník řešení, spouštění a ladění, práci s testy a chytré doplňování kódu. Nainstaluje s sebou i rozšíření **C#**, které poskytuje jazykovou podporu. Rozšíření najdeme v postranním panelu `Extensions` (`Ctrl+Shift+X`), kde je vyhledáme podle názvu a tlačítkem `Install` nainstalujeme. Podrobnosti jsou na stránkách rozšíření [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) a [C#](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp).
+
+{% hint style="info" %}
+Postup od instalace po první spuštěný program ve VS Code najdete v oficiálním návodu [Getting started with C# in VS Code](https://code.visualstudio.com/docs/csharp/get-started).
+{% endhint %}
 
 ## Pracovní prostředí a jeho základní části
 
@@ -78,7 +82,9 @@ flowchart TB
 
 Pro první programy bude naše řešení obsahovat vždy jediný projekt. Vícero projektů budeme používat až později, například v praktických úlohách.
 
-TODOAI: Doplň info hint že .csproj je pro C# a různé projekty mají různou příponu podle svého hlavního jazyka.
+{% hint style="info" %}
+Přípona `.csproj` označuje projekt v jazyce C#. Projekty v jiných jazycích mají příponu podle svého hlavního jazyka, například `.fsproj` pro F# nebo `.vbproj` pro Visual Basic. Řešení (`.sln`) může obsahovat i projekty různých jazyků najednou.
+{% endhint %}
 
 ## Práce s průzkumníkem řešení (Solution Explorer)
 

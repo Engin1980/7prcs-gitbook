@@ -15,7 +15,23 @@ Console.WriteLine($"{a}, {b}");   // 5, 10
 
 Takový typ se také nikdy nemůže odkazovat sám na sebe a proměnná hodnotového typu nemůže mít hodnotu `null`, pokud ji k tomu výslovně nepřipravíme (viz dále).
 
-todoai: dopiš, jaké je základní členění hodnotových typů v C# - vyjdi z následující tabulky. Dej na konec odkaz, že to je přebráno z [https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/types#83-value-type](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/types#83-value-types).
+Hodnotové typy se v jazyce C# dělí do několika skupin. Nejprve rozlišujeme typy, které nemohou být `null` (*non-nullable*), a jejich **nullable** varianty, které vzniknou připojením otazníku (`int?`). Mezi typy bez `null` patří **struktury** (`struct`) a **výčty** (`enum`). Struktury pak zahrnují **jednoduché typy** (*simple types*), kterými jsou číselné typy a `bool`, vlastní struktury deklarované klíčovým slovem `struct` a **n-tice** (*tuples*, například `(int, string)`). Číselné typy se dále dělí na celočíselné (`byte`, `int`, `long`, `char` a další), typy s plovoucí desetinnou čárkou (`float`, `double`) a `decimal`. Všimněte si, že i `int` nebo `bool` jsou ve skutečnosti struktury, jen vestavěné do jazyka. Členění ukazuje následující schéma a přesnější zápis v gramatice jazyka pod ním.
+
+```mermaid
+flowchart TB
+    V["Hodnotové typy"] --> N["Bez null"]
+    V --> NN["Nullable (např. int?)"]
+    N --> S["Struktury"]
+    N --> E["Výčty (enum)"]
+    S --> J["Jednoduché typy"]
+    S --> VS["Vlastní struct"]
+    S --> T["N-tice"]
+    J --> C["Číselné typy"]
+    J --> B["bool"]
+    C --> CI["Celočíselné + char"]
+    C --> CF["float, double"]
+    C --> D["decimal"]
+```
 
 ```antlr
 value_type
@@ -80,6 +96,8 @@ nullable_value_type
     : non_nullable_value_type nullable_type_annotation
     ;
 ```
+
+Členění je převzato ze [specifikace jazyka C#](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/types#83-value-types).
 
 ## Princip ukládání hodnotových typů
 

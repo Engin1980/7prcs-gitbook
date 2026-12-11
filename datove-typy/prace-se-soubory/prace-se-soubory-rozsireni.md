@@ -8,7 +8,31 @@ Tato část navazuje na [základní část](./) a není nezbytným minimem. Uká
 
 **`Stream`** je abstraktní základní třída všech proudů. Poskytuje společné metody `Read`, `Write`, `Seek` a `Flush` a vlastnosti `CanRead`, `CanWrite`, `CanSeek`, `Length` a `Position`. Konkrétní proudy se liší tím, kde se data nacházejí: `FileStream` (soubor), `MemoryStream` (paměť), `NetworkStream` (síť) nebo `GZipStream` (komprese).&#x20;
 
-todoai: udělej zde class diagram ukazující vazby mezi běžnými potomky třídy _Stream_.
+Vztahy mezi nejběžnějšími potomky třídy `Stream` ukazuje následující diagram. Proudy `GZipStream`, `DeflateStream`, `BrotliStream`, `CryptoStream` a `BufferedStream` nepracují s vlastním zdrojem dat, ale **obalují jiný proud**, do kterého komprimovaná, šifrovaná nebo bufferovaná data předávají.
+
+```mermaid
+classDiagram
+    direction TB
+    class Stream {
+        <<abstract>>
+        +Read()
+        +Write()
+        +Seek()
+        +Flush()
+    }
+    Stream <|-- FileStream
+    Stream <|-- MemoryStream
+    Stream <|-- NetworkStream
+    Stream <|-- PipeStream
+    Stream <|-- BufferedStream
+    Stream <|-- GZipStream
+    Stream <|-- DeflateStream
+    Stream <|-- BrotliStream
+    Stream <|-- CryptoStream
+    GZipStream o-- Stream : obaluje
+    BufferedStream o-- Stream : obaluje
+    CryptoStream o-- Stream : obaluje
+```
 
 Díky polymorfismu lze psát metody, které přijmou libovolný `Stream`, a pracovat tak se všemi zdroji stejně.
 
@@ -174,7 +198,41 @@ Výsledek v souboru vypadá takto:
 
 Seznam objektů serializujeme stejně, ať jde o `List<Osoba>` nebo pole. Při deserializaci špatně utvořeného JSON vznikne `JsonException`, proto ji ošetříme.
 
-todoai: zvaž, zda existuje vhodná knihovna na serializaci do XMl a pokud ano, dej ji sem jako příklad vedle toho JSON
+Pro formát **XML** nabízí .NET třídu `XmlSerializer` ze jmenného prostoru `System.Xml.Serialization`, která je součástí základní knihovny a nevyžaduje instalaci balíčku. Typ, který serializujeme, musí mít veřejný konstruktor bez parametrů a veřejné vlastnosti, takže poziční `record` jako v ukázce výše se nehodí.
+
+```csharp
+using System.Xml.Serialization;
+
+var clovek = new Clovek { Jmeno = "Eva", Vek = 30 };
+var serializer = new XmlSerializer(typeof(Clovek));
+
+using (var zapis = new StreamWriter("clovek.xml"))
+{
+    serializer.Serialize(zapis, clovek);
+}
+
+using var cteni = new StreamReader("clovek.xml");
+Clovek? nacteny = (Clovek?)serializer.Deserialize(cteni);
+Console.WriteLine(nacteny?.Jmeno);   // Eva
+
+public class Clovek
+{
+    public string Jmeno { get; set; } = "";
+    public int Vek { get; set; }
+}
+```
+
+Soubor `clovek.xml` pak obsahuje kořenový prvek s názvem typu (včetně deklarací jmenných prostorů, které `XmlSerializer` přidává sám) a pro každou vlastnost jeden vnořený prvek:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Clovek xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Jmeno>Eva</Jmeno>
+  <Vek>30</Vek>
+</Clovek>
+```
+
+Tvar XML můžeme ovlivnit atributy `XmlElement`, `XmlAttribute` nebo `XmlIgnore`. Oproti JSON je XML delší, ale používá se u starších systémů, konfiguračních souborů a ve výměně dat, kde je vyžadováno schéma. Pro nový projekt je zpravidla jednodušší JSON. Podrobnosti najdeme v [dokumentaci k serializaci XML](https://learn.microsoft.com/cs-cz/dotnet/standard/serialization/introducing-xml-serialization).
 
 ## Bezpečnost při práci se soubory
 

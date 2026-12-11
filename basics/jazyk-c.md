@@ -262,17 +262,62 @@ Pokud uživatel nezadá platné číslo, vyvolá `int.Parse` výjimku. Bezpečn�
 
 ## Jmenné prostory (namespace)
 
-**Jmenný prostor** (_namespace_) je způsob, jak seskupit související typy a vyhnout se kolizím jmen. Třída `File` se nachází ve jmenném prostoru `System.IO`, takže její plný název je `System.IO.File`. Aby se nemuselo psát vždy celé, uvedeme na začátku souboru příkaz `using`:
+**Jmenný prostor** (*namespace*) je pojmenovaná skupina souvisejících typů, tedy tříd, struktur, výčtů, rozhraní a delegátů. Slouží ke dvěma účelům. Zaprvé typy **logicky třídí**: knihovna .NET obsahuje tisíce typů a bez členění by se v nich nešlo vyznat, proto jsou typy pro práci se soubory ve jmenném prostoru `System.IO`, kolekce v `System.Collections.Generic` a práce s textem v `System.Text`. Zadruhé zabraňují **kolizím jmen**: dvě různé knihovny mohou obsahovat třídu `Timer` a jmenný prostor určí, kterou z nich myslíme. Plný název typu se skládá z názvu jmenného prostoru a názvu typu, například `System.IO.File`. Jmenné prostory mohou být zanořené a části názvu se oddělují tečkou (`System.Text.Json`), přičemž tečka je jen součástí názvu, nikoli vztahem mezi prostory.
+
+Používáme dva způsoby, jak typ ze jmenného prostoru použít. Buď napíšeme **plný název**, nebo uvedeme na začátku souboru direktivu `using`, po které můžeme psát jen krátký název typu.
 
 ```csharp
-using System.IO;
-
-string text = File.ReadAllText("data.txt");   // místo System.IO.File.ReadAllText
+// bez using: plný název typu
+string text1 = System.IO.File.ReadAllText("data.txt");
 ```
 
-V moderních projektech je `System.IO` k dispozici automaticky díky _implicit usings_. Vlastní kód také organizujeme do jmenných prostorů (`namespace MojeAplikace;`), jak jsme viděli v kapitole o jazyce C#.
+```csharp
+// s using na začátku souboru: krátký název
+using System.IO;
 
-todoai: tady jsem přesunul jmenné prostory; projdi tenhle oddíl a vhodně uprav/rozšiř, abys vysvětlil, co jsou jmenné prostory v C#, k čemu jsou dobré a jak se používají.
+string text2 = File.ReadAllText("data.txt");
+```
+
+Direktivy `using` se píší na začátek souboru, před ostatní kód. Direktiva `using` nic nenačítá ani nekopíruje, pouze říká kompilátoru, ve kterých jmenných prostorech má hledat typy, které v kódu zapisujeme jen krátkým jménem. Projekt přitom musí mít k příslušné knihovně přístup, jinak typ nenajdeme ani s `using`. Základní knihovna .NET je dostupná vždy a díky **implicit usings** (viz předchozí kapitola) se nejběžnější jmenné prostory přidávají automaticky.
+
+Vlastní kód také organizujeme do jmenných prostorů. Jmenný prostor deklarujeme klíčovým slovem `namespace`. Moderní zápis s **file-scoped** jmenným prostorem uvede název jedním řádkem se středníkem a platí pro celý soubor. Starší zápis používá složené závorky a prostor platí jen uvnitř nich.
+
+```csharp
+// moderní zápis: platí pro celý soubor
+namespace MojeAplikace.Model;
+
+class Student
+{
+    public string Jmeno { get; set; } = "";
+}
+```
+
+```csharp
+// starší zápis se složenými závorkami
+namespace MojeAplikace.Model
+{
+    class Student
+    {
+        public string Jmeno { get; set; } = "";
+    }
+}
+```
+
+Typ `Student` má nyní plný název `MojeAplikace.Model.Student`. Z jiného souboru ho použijeme buď s plným názvem, nebo přidáním `using MojeAplikace.Model;`. Podle konvence odpovídá název jmenného prostoru struktuře složek projektu a začíná názvem projektu nebo firmy. Kód ve stejném jmenném prostoru vidí typy navzájem bez `using`.
+
+Direktiva `using` má další dvě varianty, které se hodí při kolizích nebo pro zkrácení zápisu. **Alias** pojmenuje typ nebo jmenný prostor jiným jménem a **`using static`** zpřístupní statické členy třídy bez zadání jejího názvu.
+
+```csharp
+using Casovac = System.Timers.Timer;   // alias pro typ
+using static System.Math;               // statické členy bez názvu třídy
+
+var t = new Casovac(1000);
+Console.WriteLine(Sqrt(16));            // 4, místo Math.Sqrt(16)
+```
+
+{% hint style="info" %}
+Direktivy `using` můžeme zapsat jednou pro celý projekt jako **global using** (`global using System.Text;`), čímž se zbavíme opakování v každém souboru. K této možnosti a k dalším formám direktiv se vrátíme v kapitole o specifických konstrukcích jazyka C#. Podrobný popis najdete v [dokumentaci jmenných prostorů](https://learn.microsoft.com/cs-cz/dotnet/csharp/fundamentals/types/namespaces).
+{% endhint %}
 
 ## Komentáře v C#
 

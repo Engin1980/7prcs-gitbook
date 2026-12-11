@@ -18,7 +18,9 @@ TODO: obrázek
 Zkratky se mohou lišit podle zvoleného schématu kláves a edice prostředí. Všechny příkazy najdeme také v nabídce `Edit > Refactor` nebo v kontextové nabídce kódu.
 {% endhint %}
 
-TODOAI: najdi nějaký tutorial na webu a přidej sem link na něj do info hint.
+{% hint style="info" %}
+Další přehled refaktoringu a rychlých akcí najdeme v dokumentaci [Refactoring in Visual Studio](https://learn.microsoft.com/en-us/visualstudio/ide/refactoring-in-visual-studio).
+{% endhint %}
 
 ## Práce s .NET CLI
 
@@ -33,7 +35,9 @@ dotnet run
 
 První příkaz vytvoří nový konzolový projekt ve složce `PrvniProgram`, druhý se do složky přesune, třetí projekt sestaví a poslední jej sestaví (pokud je třeba) a spustí. Seznam dostupných šablon zobrazí `dotnet new list`, nápovědu k libovolnému příkazu `dotnet <příkaz> --help` a nainstalovanou verzi SDK `dotnet --version`. Řešení vytvoříme příkazem `dotnet new sln` a projekt do něj přidáme příkazem `dotnet sln add`. Příkazy jsou na Windows, Linuxu i macOS stejné.
 
-TODOAI: najdi tutorial a přidej na něj sem link přes info hint
+{% hint style="info" %}
+Podrobný přehled příkazů najdeme v dokumentaci [.NET CLI overview](https://learn.microsoft.com/en-us/dotnet/core/tools/) a první kroky v návodu [Create a .NET console application using Visual Studio Code](https://learn.microsoft.com/en-us/dotnet/core/tutorials/with-visual-studio-code).
+{% endhint %}
 
 ## Struktura projektového souboru .csproj
 

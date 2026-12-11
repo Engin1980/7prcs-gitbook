@@ -52,7 +52,9 @@ Console.WriteLine(a.Equals(b));   // True, stejné hodnoty
 
 Operátor `==` pro vlastní strukturu automaticky k dispozici není, musíme jej definovat sami, nebo použít `record struct`.
 
-todoai: dopiš info hint o tom, co je reflexe + link na další informace na web.
+{% hint style="info" %}
+**Reflexe** (*reflection*) je mechanismus, který umožňuje programu za běhu zjišťovat informace o typech, například jejich členy, a pracovat s nimi, aniž by je znal při překladu. Je flexibilní, ale pomalejší než běžný kód. Více najdete v [dokumentaci k reflexi](https://learn.microsoft.com/cs-cz/dotnet/csharp/advanced-topics/reflection-and-attributes/).
+{% endhint %}
 
 ## Kopírování hodnotových typů
 
@@ -74,7 +76,7 @@ Struktura se zkopírovala, ale pole uvnitř je referenční typ, a proto zůstal
 
 ## Boxing hodnotových typů
 
-todoai: dopsat odstavec, že tím že C# je plně objektově orientovaný jazyk, je všechno objekt a do proměnné typu object lze přiřadit cokoliv.
+Jazyk C# je plně objektově orientovaný, a proto je v něm všechno **objekt**. Všechny typy, hodnotové i referenční, jsou přímo či nepřímo odvozeny od typu `object` (`System.Object`), a do proměnné typu `object` lze tak přiřadit libovolnou hodnotu: číslo, text i instanci vlastní třídy. Právě to je důvod, proč existuje boxing. Hodnotový typ, který leží na zásobníku, se musí „zabalit“, aby se do proměnné typu `object` vešel jako objekt na haldě.
 
 **Boxing** je převod hodnotového typu na referenční typ `object` (nebo na rozhraní). Hodnota se vloží do nově vytvořeného objektu na haldě. Opačný proces, **unboxing**, hodnotu z objektu opět vyjme a vyžaduje explicitní přetypování. Boxing zatěžuje paměť a Garbage Collector, a proto se mu v kódu, který je kritický na výkon, snažíme vyhnout.
 

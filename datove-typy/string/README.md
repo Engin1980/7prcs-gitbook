@@ -163,7 +163,19 @@ Console.WriteLine($"[{"Eva",-8}]");    // [Eva     ] (zarovnání doleva)
 
 Výstup závisí na kultuře počítače: v české se používá desetinná čárka, v anglické tečka. Další formátovací řetězce probíráme v rozšiřující části.
 
-todoai: přidej jednoduchou tabulku ukazující základní formátovací znaky při formátování řetězců z čísel.&#x20;
+Nejčastější formátovací znaky pro čísla shrnuje následující tabulka. Ukázky vycházejí z hodnoty `1234.5678` (kde není uvedeno jinak) a z české kultury.
+
+| Znak | Význam | Příklad zápisu | Výsledek |
+| --- | --- | --- | --- |
+| `F` | pevný počet desetinných míst | `{cena:F2}` | `1234,57` |
+| `N` | číslo s oddělenými tisíci | `{cena:N2}` | `1 234,57` |
+| `C` | měna | `{cena:C}` | `1 234,57 Kč` |
+| `P` | procenta (hodnota 0,256 = 25,6 %) | `{0.256:P1}` | `25,6 %` |
+| `E` | vědecký (exponenciální) zápis | `{cena:E2}` | `1,23E+003` |
+| `D` | celé číslo doplněné nulami | `{42:D5}` | `00042` |
+| `X` | šestnáctkový zápis celého čísla | `{255:X}` | `FF` |
+
+Číslo za znakem určuje počet desetinných míst, u `D` počet číslic. Zástupné znaky se píší za dvojtečku v interpolovaném řetězci nebo ve tvaru `{0:F2}` u `string.Format`.
 
 {% hint style="info" %}
 Další formátovací řetězce lze nalézt na [#formatovaci-retezce](string-rozsireni.md#formatovaci-retezce "mention"). Change hint settings\
