@@ -344,6 +344,24 @@ Poznámka: Cílem zde není vysvětlit, co jsou výjimky. Studenti to znají z k
 - Checked a unchecked výrazy
 - Caller Information Attributes
 
+# 14+ Lambda výrazy
+
+**Základní pojmy**
+
+- Syntaxe lambda výrazů (=>), zápis parametrů a těla výrazu.
+- Jednoduché a vícepříkazové lambda výrazy.
+- Lambda výrazy bez parametrů, s jedním nebo více parametry.
+- Návratové hodnoty a odvození typů.
+- Předávání lambda výrazů jako parametrů metod.
+- Rozdíl mezi lambda výrazy a pojmenovanými metodami.
+- Zachytávání proměnných z okolního kontextu (closures).
+- Základní typy lambda výrazů - predikát (x=>bool), selector (x=>y), Func, Action.
+
+**Rozšiřující pojmy**
+- Rozdíl mezi expression lambdas a statement lambdas.
+- Typované a implicitně typované parametry.
+- Zachytávání lokálních proměnných, jejich životnost a případná úskalí.
+
 # 15. Kolekce, základní operace, rozšiřující metody a LINQ
 
 **Základní pojmy**

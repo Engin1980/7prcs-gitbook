@@ -20,7 +20,7 @@ A GitBook-synced Czech-language study course (studijní opora) on C# / .NET 10. 
 
 ## Code examples (`examples/`)
 
-`examples/Priklady.sln` contains one console project, `examples/Priklady/`, with one file per ` ```csharp ` block from the chapters: `KapNN/PrikladMM.cs`, namespace `KapNN.PrikladMM`, entry point `Priklad.Spustit()`. Chapter numbers follow `.instructions/content-notest.md` (there is no chapter 18). The numbering of examples follows the order of the blocks in the chapter (basic part first, then the extended part), and the header comment of each file names the source section.
+`examples/Priklady.sln` contains one console project, `examples/Priklady/`, with one file per ` ```csharp ` block from the chapters: `KapNN/PrikladMM.cs`, namespace `KapNN.PrikladMM`, entry point `Priklad.Spustit()`. Chapter numbers follow `.instructions/content-notest.md` (there is no chapter 18); there is no chapter 18, and the lambda chapter ("14+" in the outline) uses the folder `Kap20`. The numbering of examples follows the order of the blocks in the chapter (basic part first, then the extended part), and the header comment of each file names the source section.
 
 - `dotnet build examples/Priklady.sln` must report 0 errors.
 - `dotnet run --project examples/Priklady` lists all examples, `dotnet run --project examples/Priklady -- 5 3` runs chapter 5, example 3. Never run all of them automatically: some read from the keyboard. The runner switches to a temporary working directory so file examples do not touch the repo.
