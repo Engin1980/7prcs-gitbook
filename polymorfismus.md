@@ -1,6 +1,6 @@
 # Polymorfismus
 
-**Polymorfismus** (*polymorphism*, doslova „mnohotvarost“) je schopnost zacházet s objekty různých typů jednotným způsobem a nechat každý z nich reagovat podle vlastní podoby. Je to třetí pilíř objektově orientovaného programování, který s dědičností a rozhraními úzce souvisí. Principy znáte z jiných jazyků, a proto se podíváme zejména na to, jak se v C# projevuje. V kapitole si vysvětlíme princip polymorfismu a jeho dvě základní podoby, polymorfismus založený na dědičnosti a na rozhraních. Odlišíme přetěžování metod od přepisování, vysvětlíme virtuální volání a pozdní vazbu a ukážeme, jak bezpečně zjistit skutečný typ objektu pomocí `is` a `as` a jak přetypovávat. Závěrem stručně zmíníme polymorfismus v kolekcích, návrhové vzory a Liskovové princip substituce.
+**Polymorfismus** (_polymorphism_, doslova „mnohotvarost“) je schopnost zacházet s objekty různých typů jednotným způsobem a nechat každý z nich reagovat podle vlastní podoby. Je to třetí pilíř objektově orientovaného programování, který s dědičností a rozhraními úzce souvisí. Principy znáte z jiných jazyků, a proto se podíváme zejména na to, jak se v C# projevuje. V kapitole si vysvětlíme princip polymorfismu a jeho dvě základní podoby, polymorfismus založený na dědičnosti a na rozhraních. Odlišíme přetěžování metod od přepisování, vysvětlíme virtuální volání a pozdní vazbu a ukážeme, jak bezpečně zjistit skutečný typ objektu pomocí `is` a `as` a jak přetypovávat. Závěrem stručně zmíníme polymorfismus v kolekcích, návrhové vzory a Liskovové princip substituce.
 
 ## Princip polymorfismu
 
@@ -68,7 +68,7 @@ Metoda `Pokladna` ví jen o rozhraní. Nové platební metody lze přidávat bez
 
 ## Přetěžování metod
 
-**Přetěžování** (*overloading*) znamená, že v téže třídě existuje více metod stejného názvu, které se liší **parametry** (počtem nebo typy). Kompilátor vybere vhodnou variantu už při překladu podle argumentů volání. Samotný návratový typ k odlišení nestačí.
+**Přetěžování** (_overloading_) znamená, že v téže třídě existuje více metod stejného názvu, které se liší **parametry** (počtem nebo typy). Kompilátor vybere vhodnou variantu už při překladu podle argumentů volání. Samotný návratový typ k odlišení nestačí.
 
 ```csharp
 class Kalkulacka
@@ -88,25 +88,25 @@ Příkladem z knihovny je `Console.WriteLine`, která existuje v mnoha variantá
 
 ## Přepisování metod
 
-**Přepisování** (*overriding*) je změna chování zděděné virtuální metody v odvozené třídě pomocí klíčového slova `override`. Metoda má stejný název i parametry jako v předkovi. Zatímco přetěžování nabízí více variant téže operace v jedné třídě, přepisování nahrazuje chování zděděné z předka.
+**Přepisování** (_overriding_) je změna chování zděděné virtuální metody v odvozené třídě pomocí klíčového slova `override`. Metoda má stejný název i parametry jako v předkovi. Zatímco přetěžování nabízí více variant téže operace v jedné třídě, přepisování nahrazuje chování zděděné z předka.
 
 ## Rozdíl mezi overloading a overriding
 
 Oba pojmy se snadno pletou. Rozdíl shrnuje následující tabulka.
 
-| Vlastnost | Přetěžování (*overloading*) | Přepisování (*overriding*) |
-| --- | --- | --- |
-| Kde | v jedné třídě | v odvozené třídě |
-| Podpis metody | různé parametry | stejný podpis |
-| Klíčové slovo | žádné | `virtual` / `override` |
-| Výběr varianty | při překladu podle argumentů | za běhu podle skutečného typu objektu |
-| Souvislost s polymorfismem | ne | ano |
+| Vlastnost                  | Přetěžování (_overloading_)  | Přepisování (_overriding_)            |
+| -------------------------- | ---------------------------- | ------------------------------------- |
+| Kde                        | v jedné třídě                | v odvozené třídě                      |
+| Podpis metody              | různé parametry              | stejný podpis                         |
+| Klíčové slovo              | žádné                        | `virtual` / `override`                |
+| Výběr varianty             | při překladu podle argumentů | za běhu podle skutečného typu objektu |
+| Souvislost s polymorfismem | ne                           | ano                                   |
 
 Za polymorfismus v užším smyslu se považuje právě přepisování, protože výběr metody se děje až za běhu.
 
 ## Virtuální volání metod a pozdní vazba
 
-U virtuálních metod rozhoduje o tom, která verze se zavolá, **skutečný typ objektu**, nikoli deklarovaný typ proměnné. Běhové prostředí vyhledá správnou metodu v době volání pomocí tabulky virtuálních metod. Hovoříme o **virtuálním volání** a o **pozdní vazbě** (*late binding*), protože propojení volání s konkrétní implementací nastane až za běhu. Naproti tomu u přetížených metod a nevirtuálních metod proběhne **časná vazba** (*early binding*) už při překladu.
+U virtuálních metod rozhoduje o tom, která verze se zavolá, **skutečný typ objektu**, nikoli deklarovaný typ proměnné. Běhové prostředí vyhledá správnou metodu v době volání pomocí tabulky virtuálních metod. Hovoříme o **virtuálním volání** a o **pozdní vazbě** (_late binding_), protože propojení volání s konkrétní implementací nastane až za běhu. Naproti tomu u přetížených metod a nevirtuálních metod proběhne **časná vazba** (_early binding_) už při překladu.
 
 ```csharp
 class Zvire
@@ -151,7 +151,7 @@ Console.WriteLine(z is Zvire);   // True, pes je také zvíře
 Console.WriteLine(z is not null); // True
 ```
 
-Zápis `z is Pes pes` v jednom kroku zkontroluje typ a vytvoří proměnnou `pes`, kterou lze v následujícím bloku použít bez dalšího přetypování. Obecnější porovnání se vzory si ukážeme v kapitole o specifických konstrukcích.
+Zápis `z is Pes pes` v jednom kroku zkontroluje typ a vytvoří proměnnou `pes`, kterou lze v následujícím bloku použít bez dalšího přetypování. Obecnější porovnání se vzory si ukážeme v kapitole o specifických konstrukcích [#pattern-matching](techniky/specificke-konstrukce-c/#pattern-matching "mention").
 
 ## Přetypování pomocí as a explicitní konverze
 
@@ -179,7 +179,7 @@ Potřeba častého přetypovávání může být signálem špatného návrhu. V
 
 **Polymorfismus v kolekcích** znamená, že do kolekce typu předka nebo rozhraní lze vkládat objekty různých odvozených typů a zpracovávat je jednotně, jak jsme viděli u polí tvarů a seznamů osob. Polymorfismus je základem mnoha **návrhových vzorů** (strategie, továrna, pozorovatel), které se opírají o rozhraní a virtuální metody.
 
-**Liskovové princip substituce** (*Liskov Substitution Principle*, LSP) říká, že všude, kde použijeme předka, musí jít bez narušení správnosti programu použít i potomka. Dědičnost proto smí rozšiřovat chování, ale nesmí porušovat to, co předek slibuje. Klasický problém je třída `Ctverec` odvozená od `Obdelnik`, u které nastavení šířky nechtěně mění i výšku. Takový potomek předka nenahradí a LSP porušuje. Polymorfismus a návrh aplikací jsou proto spojeny: dobrý návrh stavíme na malých rozhraních a abstrakcích, na kterých závisí zbytek kódu, a konkrétní implementace lze měnit.
+**Liskovové princip substituce** (_Liskov Substitution Principle_, LSP) říká, že všude, kde použijeme předka, musí jít bez narušení správnosti programu použít i potomka. Dědičnost proto smí rozšiřovat chování, ale nesmí porušovat to, co předek slibuje. Klasický problém je třída `Ctverec` odvozená od `Obdelnik`, u které nastavení šířky nechtěně mění i výšku. Takový potomek předka nenahradí a LSP porušuje. Polymorfismus a návrh aplikací jsou proto spojeny: dobrý návrh stavíme na malých rozhraních a abstrakcích, na kterých závisí zbytek kódu, a konkrétní implementace lze měnit.
 
 ## Shrnutí
 

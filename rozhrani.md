@@ -1,6 +1,6 @@
 # Rozhraní
 
-Dědičnost jsme omezili na jednoho předka, ale často potřebujeme vyjádřit, že se dva nesouvisející typy umějí chovat stejně. Například třída `Auto` i třída `Letadlo` umějí „jet“, ale nemají společného předka, který by tuto schopnost definoval. K tomu slouží **rozhraní** (*interface*): čistý popis toho, co typ nabízí, bez toho, jak to dělá. V této kapitole si ukážeme, k čemu rozhraní slouží, jak se deklaruje a implementuje, jak se používá a jak lze jedním typem implementovat rozhraní více. Porovnáme je s abstraktní třídou a ukážeme, jak rozhraní umožňuje zacházet s různými objekty jednotně. Závěrečná část stručně přibližuje explicitní implementaci, výchozí implementace metod a dědičnost rozhraní.
+Dědičnost jsme omezili na jednoho předka, ale často potřebujeme vyjádřit, že se dva nesouvisející typy umějí chovat stejně. Například třída `Auto` i třída `Letadlo` umějí „jet“, ale nemají společného předka, který by tuto schopnost definoval. K tomu slouží **rozhraní** (_interface_): čistý popis toho, co typ nabízí, bez toho, jak to dělá. V této kapitole si ukážeme, k čemu rozhraní slouží, jak se deklaruje a implementuje, jak se používá a jak lze jedním typem implementovat rozhraní více. Porovnáme je s abstraktní třídou a ukážeme, jak rozhraní umožňuje zacházet s různými objekty jednotně. Závěrečná část stručně přibližuje explicitní implementaci, výchozí implementace metod a dědičnost rozhraní.
 
 ## Princip rozhraní
 
@@ -50,7 +50,7 @@ class Ucitel : IPojmenovany
 }
 ```
 
-Obě třídy splňují stejný kontrakt, ale každá ho implementuje po svém. Společného předka přitom nepotřebují.
+Obě třídy splňují stejný kontrakt, ale každá ho implementuje po svém. Společného předka (ve smyslu třídy) přitom nepotřebují.
 
 ## Použití rozhraní
 
@@ -95,17 +95,21 @@ class Dron : IPlaticiNaVysku, IVyrobce
 
 Třída `Dron` tak splňuje dva kontrakty najednou. Tím se v C# obchází nepřítomnost vícenásobné dědičnosti.
 
+{% hint style="info" %}
+Pokud chceme zároveň dědit i zároveň implementovat rozhraní, za dvojtečkou musí být nejdříve uvedena třída-předek, potom oddělené čárkami požadovaná rozhraní.
+{% endhint %}
+
 ## Rozdíl mezi rozhraním a abstraktní třídou
 
 Obě konstrukce popisují, co potomek musí nabídnout, ale liší se ve významu i možnostech.
 
-| Vlastnost | Rozhraní | Abstraktní třída |
-| --- | --- | --- |
-| Počet na typ | libovolný | nejvýše jedna |
-| Stav (pole) | nemá | může mít |
-| Konstruktor | nemá | může mít |
-| Implementace metod | zpravidla ne (viz výchozí implementace) | ano, i částečná |
-| Vyjadřuje | „umí to“ (schopnost) | „je to“ (společný základ) |
+| Vlastnost          | Rozhraní                                | Abstraktní třída          |
+| ------------------ | --------------------------------------- | ------------------------- |
+| Počet na typ       | libovolný                               | nejvýše jedna             |
+| Stav (pole)        | nemá                                    | může mít                  |
+| Konstruktor        | nemá                                    | může mít                  |
+| Implementace metod | zpravidla ne (viz výchozí implementace) | ano, i částečná           |
+| Vyjadřuje          | „umí to“ (schopnost)                    | „je to“ (společný základ) |
 
 Abstraktní třídu zvolíme, pokud potomci sdílejí společný kód a stav a tvoří přirozenou hierarchii. Rozhraní zvolíme, pokud chceme popsat schopnost, kterou mohou mít navzájem nepříbuzné typy, nebo pokud potřebujeme vícenásobnou implementaci.
 
@@ -131,7 +135,7 @@ Seznam obsahuje objekty různých tříd, ale všechny je lze projít stejným k
 
 ## Další možnosti
 
-Pokud třída implementuje dvě rozhraní se stejně pojmenovanou metodou, lze použít **explicitní implementaci**, ve které se člen zapíše s názvem rozhraní a dostupný je jen přes proměnnou typu rozhraní.
+Pokud třída implementuje dvě rozhraní se stejně pojmenovanou metodou, lze použít **explicitní implementaci**, ve které se člen zapíše s názvem rozhraní a **dostupný je jen přes proměnnou typu rozhraní**.
 
 ```csharp
 interface IA { void Vypis(); }
