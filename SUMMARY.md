@@ -1,8 +1,10 @@
 # Table of contents
 
+* [Intro](README.md)
+
 ## Basics
 
-* [Představení .NET](README.md)
+* [Představení .NET](<README (1).md>)
   * [Představení .NET - rozšíření](basics/predstaveni-.net/predstaveni-.net-rozsireni.md)
 * [Microsoft Visual Studio/Code](basics/microsoft-visual-studio-code/README.md)
   * [Microsoft Visual Studio/Code - rozšíření](basics/microsoft-visual-studio-code/microsoft-visual-studio-code-rozsireni.md)
