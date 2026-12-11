@@ -6,7 +6,7 @@ Pravidla jsou rozdělena na část **A (univerzální)**, která platí vždy, a
 
 ## Postup práce
 
-1. Vezmi osnovu kapitoly (seznam bodů) a zpracuj **každý bod** jako samostatný oddíl, ve stejném pořadí.
+1. Vezmi osnovu kapitoly (seznam bodů) a zpracuj **každý bod**. Bod můžeš zpracovat jako oddíl, nebo můžeš vhodně oddíly vnořovat do sebe pro lepší přehlednost. Pokud ti to přijde vhodné, můžeš související body vložit do jednoho oddílu nebo rozsáhlejší bod sestrojit jako několik oddílů či pododdílů.
 2. Pokud je zadání nejasné (rozsah, úroveň studentů, chybějící bod osnovy, volba nástroje), **nejdřív se doptej**, nehádej.
 3. Piš jen tu část, která byla zadána (např. jen základní, nebo jen rozšiřující část).
 4. Před úpravou repozitáře synchronizovaného s GitBookem proveď `git pull`. Commity `GITBOOK-N: ...` pocházejí z webového editoru a mohou měnit stránky i `SUMMARY.md`.
