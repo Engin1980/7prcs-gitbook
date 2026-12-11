@@ -29,8 +29,6 @@
 
 ## Dědičnost
 
-***
-
 * [Dědičnost](dedicnost-1.md)
 * [Rozhraní](rozhrani.md)
 * [Polymorfismus](polymorfismus.md)
