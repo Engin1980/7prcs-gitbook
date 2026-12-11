@@ -9,7 +9,7 @@ A GitBook-synced Czech-language study course (studijní opora) on C# / .NET 10. 
 ## Structure
 
 - `SUMMARY.md` is the GitBook table of contents (sections are `##`, pages are nested bullets). A page that is not listed here is not published.
-- `README.md` doubles as the first page, "Představení .NET" (it is the chapter's content, not a repo readme).
+- Root `README.md` is just the "Intro" page. Chapter 1 lives in `basics/predstaveni-.net/`.
 - Chapters live in `basics/`, `datove-typy/`, `techniky/`, `practical/`, plus a few top-level files (`dedicnost-1.md`, `rozhrani.md`, `polymorfismus.md`). Most topics are a folder with `README.md` (základní část) and `<topic>-rozsireni.md` (rozšiřující část, nested under it in `SUMMARY.md`).
 - All chapter files already exist and are registered in `SUMMARY.md`. Map the requested topic to the existing file and write into it; ask if unsure which file. Do not create new files unless asked.
 - `.gitbook/assets/` holds images.
