@@ -19,6 +19,68 @@ flowchart LR
     B --> C
 ```
 
+todoai: dopiš, jaké je základní členění referenčních typů v C# - vyjdi z následující tabulky. Dej na konec odkaz, že to je přebráno z [https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/types#82-reference-types](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/types#82-reference-types)
+
+```antlr
+reference_type
+    : non_nullable_reference_type
+    | nullable_reference_type
+    ;
+
+non_nullable_reference_type
+    : class_type
+    | interface_type
+    | array_type
+    | delegate_type
+    | 'dynamic'
+    ;
+
+class_type
+    : type_name
+    | 'object'
+    | 'string'
+    ;
+
+interface_type
+    : type_name
+    ;
+
+array_type
+    : array_type nullable_type_annotation rank_specifier+
+    | non_array_type rank_specifier+
+    ;
+
+non_array_type
+    : non_array_non_nullable_type nullable_type_annotation?
+    | pointer_type      // unsafe code support
+    ;
+
+non_array_non_nullable_type
+    : non_nullable_value_type
+    | class_type
+    | interface_type
+    | delegate_type
+    | 'dynamic'
+    | type_parameter
+    ;
+
+rank_specifier
+    : '[' ','* ']'
+    ;
+
+delegate_type
+    : type_name
+    ;
+
+nullable_reference_type
+    : non_nullable_reference_type nullable_type_annotation
+    ;
+
+nullable_type_annotation
+    : '?'
+    ;
+```
+
 ## Třída, objekt a instance
 
 **Třída** je předpis, který popisuje, jaká data (pole, vlastnosti) a jaké chování (metody) budou mít objekty daného typu. **Objekt** neboli **instance třídy** je konkrétní realizace tohoto předpisu vytvořená za běhu programu. Z jedné třídy lze vytvořit libovolný počet instancí a každá má vlastní data. Principy tříd známe z Javy, proto si ukážeme jen zápis v C#.

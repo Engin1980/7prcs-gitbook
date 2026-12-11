@@ -250,6 +250,10 @@ Nám pro zjednodušení ale bude zatím stačit výše uvedený jmenný prostor,
 
 ### Syntaxe LINQ
 
+{% hint style="info" %}
+Problematika LINQ intenzivně využívá tzv. lambda výrazů. Proto doporučujeme se nejdříve seznámit s kapitolou popisující lambda výrazy [lambda-vyrazy](../../techniky/lambda-vyrazy/ "mention").
+{% endhint %}
+
 Dotaz lze zapsat dvěma způsoby, které dávají stejný výsledek. **Method syntax** používá řetězení metod a lambda výrazů, **query syntax** připomíná dotazovací jazyk SQL.
 
 ```csharp
@@ -281,6 +285,18 @@ Console.WriteLine(string.Join(", ", nejlepsi));   // Anna, Eva
 ```
 
 Dotaz vybere dvacetileté studenty, seřadí je podle průměru vzestupně a vrátí jejich jména. Každá metoda pracuje s výsledkem té předchozí, a proto ji lze řetězit.
+
+#### Where
+
+todoai vysvěli lépe co je where a jak se používá; jaká lambda do něj vstupuje (predikát) a co se vrací
+
+#### OrderBy
+
+todoai: vysvětli lépe, jak se používá řazení (ale nevysvětluj ThenBy), jaká lambda do něj vstupuje (selector) a co se vrací
+
+#### Select
+
+todoai: vysvětli lépe, jak se používá výběr z objektu; jaká lambda do něj vstupuje (selector) a co se vrací. zmiň, že se dá vrátit i nový anonymní typ z vybraných vlastností který je pak typově bezpečný a ukaž, jak se to dělá.
 
 ### Agregační operace
 

@@ -39,10 +39,12 @@
 
 * [Výjimky](techniky/vyjimky/README.md)
   * [Výjimky - rozšíření](techniky/vyjimky/vyjimky-rozsireni.md)
-* [Specifické konstrukce C#](techniky/specificke-konstrukce-c/README.md)
-  * [Specifické konstrukce C# - rozšíření](techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md)
+* [Lambda výrazy](techniky/lambda-vyrazy/README.md)
+  * [Lambda výrazy - rozšiřující](techniky/lambda-vyrazy/lambda-vyrazy-rozsirujici.md)
 * [Delegáti a události](techniky/delegati-a-udalosti/README.md)
   * [Delegáti a události - rozšíření](techniky/delegati-a-udalosti/delegati-a-udalosti-rozsireni.md)
+* [Specifické konstrukce C#](techniky/specificke-konstrukce-c/README.md)
+  * [Specifické konstrukce C# - rozšíření](techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md)
 * [Asynchronní programování](techniky/asynchronni-programovani/README.md)
   * [Asynchronní programování - rozšíření](techniky/asynchronni-programovani/asynchronni-programovani-rozsireni.md)
 
