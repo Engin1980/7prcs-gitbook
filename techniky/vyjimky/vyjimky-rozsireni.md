@@ -1,0 +1,2 @@
+# Výjimky - rozšíření
+

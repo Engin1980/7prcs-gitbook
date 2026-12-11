@@ -1,0 +1,2 @@
+# Delegáti a události - rozšíření
+
