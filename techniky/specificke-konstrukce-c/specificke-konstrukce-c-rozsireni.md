@@ -1,0 +1,2 @@
+# Specifické konstrukce C# - rozšíření
+

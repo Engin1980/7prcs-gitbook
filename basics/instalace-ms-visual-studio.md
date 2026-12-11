@@ -20,7 +20,7 @@ Otevřeme stránku "Azure Dev Tools For Teaching" - [https://azureforeducation.m
 
 Po přihlášení vybereme v menu nalevo položku "Software" a do vyhledácího pole u software (pozor - **ne** do pole nahoře uprostřed stránky) zadáme "Visual Studio".
 
-![](<.gitbook/assets/msvs download find.jpg>)
+![](<../.gitbook/assets/msvs download find.jpg>)
 
 Vybereme požadovanou verzi a edici MSVS. Po kliku na ni se vpravo otevře nové okno s tlačítkem "Zobrazit klíč". Po stisku získáme aktivační klíč, který si uschováme a po instalaci a zadání vložíme do MSVS.
 
@@ -28,13 +28,13 @@ Vybereme požadovanou verzi a edici MSVS. Po kliku na ni se vpravo otevře nové
 V případě potřeby zde také najdeme instalátor na MSVS ke stažení.
 {% endhint %}
 
-![](<.gitbook/assets/msvs download key.jpg>)
+![](<../.gitbook/assets/msvs download key.jpg>)
 
 ## Instalace MSVS
 
 Spustíme instalátor. Instalátor po pár proklicích zobrazí hlavní obrazovku s výběrem funkcionalit.&#x20;
 
-![](<.gitbook/assets/msvs install.jpg>)
+![](<../.gitbook/assets/msvs install.jpg>)
 
 Zaškrtneme položky:
 
@@ -50,7 +50,7 @@ Před pokračování je ještě maximálně vhodné změnit jazyk VS na jazyk an
 * Přepneme na záložku "Jazykové sady" a zaškrtneme angličtinu. Češtinu můžeme ponechat, či odškrtnout
 {% endhint %}
 
-![](<.gitbook/assets/msvs language.jpg>)
+![](<../.gitbook/assets/msvs language.jpg>)
 
 Pokračujeme tlačítkem "Nainstalovat" a vyčkáme dokončení instalace.
 
