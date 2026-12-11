@@ -115,6 +115,11 @@ Prostý popis bez promptu je **nepřípustný**. Hotový obrázek nahradí `TODO
 - Uváděj praktická doporučení („pro nový projekt použijte…“) a **zdůvodni je**.
 - Zmiň omezení a okrajové případy jen tehdy, když se s nimi student pravděpodobně setká. Zase je můžeš zminit jen pomocí hintu info.
 
+### A9. Odkazy na studijní prameny a literaturu
+
+- Když se zmiňuje nějaké komplexní téma, které je zmíněno pouze v základu a zasloužilo by delší popis, zkus najít zdroj na internetu a přidej do textu na něj link přes HINT INFO. Při hledání zdrojů se nejdříve snaž dívat na stránky microsoftu a Microsoft Learn.
+- Pokud se nějaká témata v textu na sebe navzájem odkazují, napiš do textu odkaz s referencí na jinou část studijní opory.
+
 ## B. Pravidla specifická pro tento kurz (při změně tématu upravit)
 
 ### B1. Jazyk a prostředí
