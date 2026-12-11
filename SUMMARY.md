@@ -4,7 +4,7 @@
 
 ## Basics
 
-* [Představení .NET](<README (1).md>)
+* [Představení .NET](basics/predstaveni-.net/README.md)
   * [Představení .NET - rozšíření](basics/predstaveni-.net/predstaveni-.net-rozsireni.md)
 * [Microsoft Visual Studio/Code](basics/microsoft-visual-studio-code/README.md)
   * [Microsoft Visual Studio/Code - rozšíření](basics/microsoft-visual-studio-code/microsoft-visual-studio-code-rozsireni.md)
