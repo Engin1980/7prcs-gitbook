@@ -1,18 +1,29 @@
 # Lambda výrazy
 
-V předchozí kapitole jsme viděli, že metodu lze předat jako hodnotu pomocí delegáta. Jakmile ale potřebujeme předat jen drobnou operaci, například „vynásob číslo dvěma“ nebo „vyber sudá čísla“, je nepohodlné pro každou z nich psát samostatnou pojmenovanou metodu. Právě tento problém řeší **lambda výrazy** (*lambda expressions*): umožňují zapsat funkci bez názvu přímo v místě, kde ji potřebujeme. V této kapitole si ukážeme jejich syntaxi se zápisem parametrů a těla, jednoduché i vícepříkazové lambdy a lambdy s různým počtem parametrů. Vysvětlíme si, jak kompilátor odvozuje typy a návratovou hodnotu, jak lambdy předáváme metodám a čím se liší od pojmenovaných metod. Podíváme se také na zachytávání proměnných z okolního kódu a na čtyři základní tvary lambd, které potkáme v knihovně .NET na každém kroku: predikát, selector, `Func` a `Action`.
+Jakmile potřebujeme předat jen drobnou operaci, například „vynásob číslo dvěma“ nebo „vyber sudá čísla“, je nepohodlné pro každou z nich psát samostatnou pojmenovanou metodu. Právě tento problém řeší **lambda výrazy** (_lambda expressions_): umožňují zapsat funkci bez názvu přímo v místě, kde ji potřebujeme. V této kapitole si ukážeme jejich syntaxi se zápisem parametrů a těla, jednoduché i vícepříkazové lambdy a lambdy s různým počtem parametrů. Vysvětlíme si, jak kompilátor odvozuje typy a návratovou hodnotu, jak lambdy předáváme metodám a čím se liší od pojmenovaných metod. Podíváme se také na zachytávání proměnných z okolního kódu a na čtyři základní tvary lambd, které potkáme v knihovně .NET na každém kroku: predikát, selector, `Func` a `Action`.
 
 ## Syntaxe lambda výrazů
 
-Lambda výraz je zkrácený zápis anonymní funkce. Skládá se ze tří částí: seznamu parametrů, operátoru `=>` (čteme jej „jde do“, anglicky *goes to*) a těla. Vlevo od šipky jsou vstupy, vpravo výsledek nebo kód, který se má provést. Zápis `x => x * 2` tedy čteme „x jde do x krát dva“ a vyjadřuje funkci, která vrátí dvojnásobek svého vstupu.
+Lambda výraz je zkrácený zápis anonymní funkce. Skládá se ze tří částí: seznamu parametrů, operátoru `=>` (token, čteme jej „jde do“, anglicky _goes to_) a těla. Vlevo od šipky jsou vstupy, vpravo výsledek nebo kód, který se má provést. Zápis `x => x * 2` tedy čteme „x jde do x krát dva“ a vyjadřuje funkci, která vrátí dvojnásobek svého vstupu.
 
 ```csharp
 Func<int, int> zdvojnasob = x => x * 2;
 
-Console.WriteLine(zdvojnasob(5));   // 10
+int výsledek = zdvojnasob(5);   // 10
 ```
 
-Proměnná `zdvojnasob` má typ delegáta `Func<int, int>`, tedy funkce přijímající `int` a vracející `int`. Lambda se do ní uloží stejně jako jakákoli jiná hodnota a poté ji voláme jako běžnou metodu. Lambda tedy není nový druh objektu, je to pohodlnější způsob, jak vytvořit instanci delegáta, kterou jsme poznali v kapitole [Delegáti a události](../delegati-a-udalosti/README.md).
+Proměnná `zdvojnasob` má typ `Func<int, int>`, tedy funkce přijímající `int` a vracející `int`. Lambda se do ní uloží stejně jako jakákoli jiná hodnota a poté ji voláme jako běžnou metodu.&#x20;
+
+{% hint style="info" %}
+Pro datový typ proměnné, do kterého dáváme jak hodnotu funkci, používáme typ `Func`, který má dva generické parametry:
+
+1. typ (nebo více typů oddělených čárkou), který je vstupem
+2. posledním parametrem je typ, který funkce vrací.
+
+Dále v textu se budeme těmto typům - delegátům - věnovat později - [delegati-a-udalosti](../delegati-a-udalosti/ "mention"). Zatím stačí vědět, že funkce `Func<int, int, double>` je funkce, kterám jako vstupy 2 hodnoty `int` a jako výstup hodnotu typu `double`.
+
+Pokud potřebujeme metodu, která nic nevrací, tak použijeme typ `Action<xxx>`, kde místo `xxx` opět píšeme datové typy, které jsou vstupem do této metody. Návratovým typem je `void`.
+{% endhint %}
 
 Schéma ukazuje, ze kterých částí se lambda skládá.
 
@@ -24,12 +35,12 @@ flowchart LR
 Je-li parametr jediný, můžeme vynechat závorky: `x => x * 2`. Pro nula nebo více než jeden parametr jsou závorky povinné: `() => 5`, `(a, b) => a + b`. Typy parametrů obvykle nepíšeme, kompilátor je odvodí z typu delegáta, do kterého lambdu ukládáme. Můžeme je však uvést i výslovně, například `(int a, int b) => a + b`, což využijeme v následujících oddílech.
 
 {% hint style="info" %}
-Šipka `=>` se používá i u členů s výrazovým tělem (`public int Dvakrat() => 2 * hodnota;`). Význam je příbuzný, ale nejde o lambdu: tam šipka jen zkracuje zápis těla metody. Členům s výrazovým tělem se věnuje kapitola [Specifické konstrukce C#](../specificke-konstrukce-c/README.md).
+Šipka `=>` se používá i u členů s výrazovým tělem (`public int Dvakrat() => 2 * hodnota;`). Význam je příbuzný, ale nejde o lambdu: tam šipka jen zkracuje zápis těla metody. Členům s výrazovým tělem se věnuje kapitola [Specifické konstrukce C#](../specificke-konstrukce-c/).
 {% endhint %}
 
 ## Jednoduché a vícepříkazové lambda výrazy
 
-Podle těla rozlišujeme dva tvary. Pokud je tělem jediný výraz, zapíšeme jej přímo za šipku a jeho hodnota je výsledkem lambdy. Takové lambdě říkáme **lambda s výrazovým tělem** (*expression lambda*). Potřebujeme-li provést více příkazů, tělo uzavřeme do složených závorek a výsledek případně vrátíme příkazem `return`, jako v běžné metodě. Takové lambdě říkáme **lambda s tělem příkazů** (*statement lambda*).
+Podle těla rozlišujeme dva tvary. Pokud je tělem jediný výraz, zapíšeme jej přímo za šipku a jeho hodnota je výsledkem lambdy. Takové lambdě říkáme **lambda s výrazovým tělem** (_expression lambda_). Potřebujeme-li provést více příkazů, tělo uzavřeme do složených závorek a výsledek případně vrátíme příkazem `return`, jako v běžné metodě. Takové lambdě říkáme **lambda s tělem příkazů** (_statement lambda_).
 
 ```csharp
 Func<int, int> druhaMocnina = c => c * c;
@@ -88,7 +99,7 @@ vypis("Hotovo");                   // Hotovo
 // var chyba = x => x * 2;         // chyba kompilace, typ x nelze odvodit
 ```
 
-V prvním případě typ zadáváme my a kompilátor z něj odvodí typy parametrů i výsledku. Ve druhém případě použijeme `var`, a kompilátor tak musí typ delegáta určit podle samotné lambdy. To je možné jen tehdy, když jsou všechny parametry typované: bez nich by nevěděl, jak má `x` vypadat. Takto odvozenému typu se říká **přirozený typ** lambdy (*natural type*). Používejte jej pro krátké místní lambdy; u veřejných rozhraní je čitelnější uvést typ delegáta výslovně.
+V prvním případě typ zadáváme my a kompilátor z něj odvodí typy parametrů i výsledku. Ve druhém případě použijeme `var`, a kompilátor tak musí typ delegáta určit podle samotné lambdy. To je možné jen tehdy, když jsou všechny parametry typované: bez nich by nevěděl, jak má `x` vypadat. Takto odvozenému typu se říká **přirozený typ** lambdy (_natural type_). Používejte jej pro krátké místní lambdy; u veřejných rozhraní je čitelnější uvést typ delegáta výslovně.
 
 {% hint style="info" %}
 Návratový typ lze u lambdy uvést i výslovně, před seznam parametrů: `var cislo = int (string s) => s.Length;`. Potřebujeme jej jen výjimečně, například pokud lambda vrací různé typy a chceme vybrat společný. Podrobněji je zápis popsán v [dokumentaci k lambda výrazům](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/lambda-expressions).
@@ -101,7 +112,7 @@ Největší užitek mají lambdy ve chvíli, kdy je předáváme jiné metodě, 
 ```csharp
 var teploty = new List<double> { 21.5, 18.0, 25.3, 30.1, 12.7 };
 
-// parametr metody FindAll je delegát Predicate<double>
+// parametr metody FindAll je delegát Predicate<double>, což je vlastně Func<double, bool>
 var tepla = teploty.FindAll(t => t > 20);
 Console.WriteLine(string.Join(", ", tepla));   // 21,5, 25,3, 30,1
 
@@ -121,7 +132,7 @@ Metoda `FindAll` dostane podmínku jako lambdu a zavolá ji pro každý prvek. J
 
 ## Rozdíl mezi lambda výrazy a pojmenovanými metodami
 
-Lambda a pojmenovaná metoda spolu úzce souvisí. Obě se dají uložit do delegáta a obě se dají zavolat. Rozdíl je především v tom, co potřebujeme. Pojmenovanou metodu zvolíme, když má logika smysluplný název, používá se na více místech, je delší nebo ji chceme samostatně testovat. Lambdu zvolíme pro krátkou jednorázovou operaci, která má smysl jen v místě použití, a navíc potřebuje přístup k lokálním proměnným okolního kódu (viz další oddíl).
+Lambda a pojmenovaná metoda spolu úzce souvisí. Obě se dají zavolat. Rozdíl je především v tom, co potřebujeme. Pojmenovanou metodu zvolíme, když má logika smysluplný název, používá se na více místech, je delší nebo ji chceme samostatně testovat. Lambdu zvolíme pro krátkou jednorázovou operaci, která má smysl jen v místě použití, a navíc potřebuje přístup k lokálním proměnným okolního kódu (viz další oddíl).
 
 ```csharp
 // pojmenovaná (lokální) funkce
@@ -138,13 +149,13 @@ Console.WriteLine(string.Join(",", b));     // 2,4,6
 
 Obě volání dají stejný výsledek. Pojmenovaná varianta má výhodu v tom, že název `JeSude` vypovídá o záměru, a lze ji znovu použít. Lambda je kratší a je vidět přímo u volání. Kompilátor lambdu přeloží na skrytou metodu, takže po stránce výkonu se obě varianty prakticky neliší. Lambdu však nemůžeme volat jinak než přes proměnnou nebo parametr, v němž je uložena, a těžko ji lze testovat samostatně.
 
-{% hint style="success" %}
-Praktické pravidlo: když si u lambdy nejste jisti, co dělá, nebo ji potřebujete na druhém místě, přesuňte ji do pojmenované metody. Dobrý název je často lepší dokumentace než komentář.
+{% hint style="info" %}
+Praktické pravidlo: když si u lambdy nejste jisti, co dělá, nebo ji potřebujete na více místech, přesuňte ji do pojmenované metody. Dobrý název je často lepší dokumentace než komentář.
 {% endhint %}
 
 ## Zachytávání proměnných z okolního kontextu (closures)
 
-Lambda může používat nejen své parametry, ale také lokální proměnné metody, ve které vznikla. Říkáme, že je **zachytí** a lambda spolu se zachycenými proměnnými tvoří tzv. **uzávěr** (*closure*). Tuto vlastnost už jsme krátce viděli v kapitole o delegátech; nyní si ji ukážeme podrobněji. Důležité je, že lambda nedostane kopii hodnoty, ale přístup k samotné proměnné.
+Lambda může používat nejen své parametry, ale také lokální proměnné metody, ve které vznikla. Říkáme, že je **zachytí** a lambda spolu se zachycenými proměnnými tvoří tzv. **uzávěr** (_closure_). Tuto vlastnost už jsme krátce viděli v kapitole o delegátech; nyní si ji ukážeme podrobněji. Důležité je, že lambda nedostane kopii hodnoty, ale přístup k samotné proměnné.
 
 ```csharp
 int prah = 20;
@@ -180,14 +191,19 @@ Zachycená proměnná se čte až ve chvíli, kdy se lambda zavolá, nikoli kdy�
 
 ## Základní typy lambda výrazů
 
-V praxi se pořád opakují čtyři tvary lambd, které je užitečné umět pojmenovat. **Predikát** (*predicate*) je lambda tvaru `x => bool`: přijme hodnotu a rozhodne, zda splňuje podmínku. Používá se při filtrování, například v metodách `Where`, `FindAll`, `Any` nebo `RemoveAll`. **Selector** je lambda tvaru `x => y`, která z hodnoty vytvoří jinou, třeba její vlastnost nebo přepočet. Používá jej metoda `Select`, při řazení pak `OrderBy`. Obecné delegáty **`Func`** (vrací hodnotu) a **`Action`** (nevrací nic) pak pokryjí všechno ostatní, jak jsme viděli v kapitole o [delegátech](../delegati-a-udalosti/README.md).
+V praxi se pořád opakují čtyři tvary lambd, které je užitečné umět pojmenovat.&#x20;
 
-| Tvar | Typ delegáta | Typické použití |
-| --- | --- | --- |
-| Predikát `x => bool` | `Func<T, bool>` nebo `Predicate<T>` | `Where`, `Any`, `FindAll` |
-| Selector `x => y` | `Func<T, TVysledek>` | `Select`, `OrderBy` |
-| Funkce | `Func<...>` | výpočty s výsledkem |
-| Akce | `Action<...>` | `ForEach`, vedlejší efekty |
+* **Predikát** (_predicate_) je lambda tvaru `x => bool`: přijme hodnotu a rozhodne, zda splňuje podmínku. Používá se při filtrování, například v metodách `Where`, `FindAll`, `Any` nebo `RemoveAll`.&#x20;
+* **Selector** je lambda tvaru `x => y`, která z hodnoty vytvoří jinou, třeba její vlastnost nebo přepočet. Používá jej metoda `Select`, při řazení pak `OrderBy`.&#x20;
+
+Obecné delegáty **`Func`** (vrací hodnotu) a **`Action`** (nevrací nic) pak pokryjí všechno ostatní, jak jsme je vidět v kapitole o delegátech [delegati-a-udalosti](../delegati-a-udalosti/ "mention").
+
+| Tvar                 | Typ delegáta                        | Typické použití            |
+| -------------------- | ----------------------------------- | -------------------------- |
+| Predikát `x => bool` | `Func<T, bool>` nebo `Predicate<T>` | `Where`, `Any`, `FindAll`  |
+| Selector `x => y`    | `Func<T, TVysledek>`                | `Select`, `OrderBy`        |
+| Funkce               | `Func<...>`                         | výpočty s výsledkem        |
+| Akce                 | `Action<...>`                       | `ForEach`, vedlejší efekty |
 
 ```csharp
 var ceny = new List<decimal> { 120m, 45m, 300m, 80m, 15m };
@@ -209,9 +225,9 @@ Console.WriteLine(string.Join(", ", sDph.Select(c => c.ToString("0.00"))));   //
 Console.WriteLine(sleva(200m, 15m));                                // 170
 ```
 
-Ukázka shrnuje vše, co jsme se naučili. Predikát `c => c > 50` vybere prvky, selector `c => c * 1.21m` je přepočítá, `Func` s dvěma parametry vypočítá slevu a `Action` v metodě `ForEach` každou cenu vypíše. Ve všech případech lambda zastupuje drobné pravidlo, které si volaná metoda sama nedokáže vymyslet. K rozhraní LINQ se podrobněji vrátíme v kapitole [Kolekce a LINQ](../../datove-typy/kolekce/README.md).
+Ukázka shrnuje vše, co jsme se naučili. Predikát `c => c > 50` vybere prvky, selector `c => c * 1.21m` je přepočítá, `Func` s dvěma parametry vypočítá slevu a `Action` v metodě `ForEach` každou cenu vypíše. Ve všech případech lambda zastupuje drobné pravidlo, které si volaná metoda sama nedokáže vymyslet. K rozhraní LINQ se podrobněji vrátíme v kapitole [Kolekce a LINQ](../../datove-typy/kolekce/).
 
-TODO: obrázek – Prompt: "Clean educational infographic, flat vector style, light background: a list of numbers going through a funnel labelled 'Predikát x => x > 50', then through a box labelled 'Selector x => x * 1.21', result list on the right; Czech labels 'Vstup', 'Filtrování', 'Přepočet', 'Výstup'."
+TODO: obrázek – Prompt: "Clean educational infographic, flat vector style, light background: a list of numbers going through a funnel labelled 'Predikát x => x > 50', then through a box labelled 'Selector x => x \* 1.21', result list on the right; Czech labels 'Vstup', 'Filtrování', 'Přepočet', 'Výstup'."
 
 ## Samostatné cvičení
 
