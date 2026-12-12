@@ -1,6 +1,6 @@
 # Výjimky
 
-Program se při běhu může dostat do situace, kterou autor nepředpokládal: soubor neexistuje, uživatel zadá text místo čísla, síť se přeruší nebo dojde k dělení nulou. **Výjimky** (*exceptions*) jsou mechanismus, který takové chyby oznámí a umožní na ně reagovat, aniž by bylo nutné po každém volání kontrolovat návratový kód. Princip znáte z Javy, a proto se zde soustředíme na to, jak se výjimky zapisují a zpracovávají v C# a v čem se od jiných jazyků liší. V kapitole si vysvětlíme zpracování výjimek, hierarchii typů výjimek, bloky `try`, `catch` a `finally`, vyvolání výjimky pomocí `throw` a vytvoření vlastní výjimky. Také odlišíme výjimku za běhu od chyby kompilace.
+Program se při běhu může dostat do situace, kterou autor nepředpokládal: soubor neexistuje, uživatel zadá text místo čísla, síť se přeruší nebo dojde k dělení nulou. **Výjimky** (_exceptions_) jsou mechanismus, který takové chyby oznámí a umožní na ně reagovat, aniž by bylo nutné po každém volání kontrolovat návratový kód. Princip znáte z Javy, a proto se zde soustředíme na to, jak se výjimky zapisují a zpracovávají v C# a v čem se od jiných jazyků liší. V kapitole si vysvětlíme zpracování výjimek, hierarchii typů výjimek, bloky `try`, `catch` a `finally`, vyvolání výjimky pomocí `throw` a vytvoření vlastní výjimky. Také odlišíme výjimku za běhu od chyby kompilace.
 
 ## Výjimky a princip jejich zpracování
 
@@ -68,6 +68,10 @@ finally
 
 Při zadání textu `abc` vznikne `FormatException` a vypíše se příslušná zpráva, při zadání `0` vznikne `DivideByZeroException`. Ve všech případech se po skončení vypíše „Konec zpracování“. Větví `catch` může být více a kontrolují se **v pořadí zápisu**. Specifičtější typy proto píšeme před obecnějšími, jinak by obecnější větev zachytila vše a kompilátor by ohlásil chybu.
 
+{% hint style="info" %}
+Dříve se bloky `finally` používaly primárně k uvolňování prostředků. Dnes se však uvolňování v C# řeší pomocí klíčového slova `using` - viz napřílkad [#spravne-uvolnovani-prostredku-pomoci-using](../../datove-typy/prace-se-soubory/#spravne-uvolnovani-prostredku-pomoci-using "mention"). S blokem `finally` se proto dnes setkáte už jen výjimečně.
+{% endhint %}
+
 Pokud potřebujeme zjistit podrobnosti, deklarujeme v `catch` proměnnou výjimky:
 
 ```csharp
@@ -86,7 +90,16 @@ Základní vlastnosti každé výjimky jsou `Message` (popis), `StackTrace` (zá
 
 ## Zpracování výjimek
 
-Je třeba rozhodnout, **kdy** výjimku zachytit. Zachytit ji má smysl tehdy, když umíme na chybu smysluplně reagovat, například požádat uživatele o opravu vstupu, použít náhradní hodnotu nebo zapsat chybu do logu. Pokud neumíme nic rozumného udělat, necháme výjimku šířit dál. Neděláme tzv. „polykání“ výjimek, tedy prázdný blok `catch`, který chybu skryje a program pokračuje v nesprávném stavu.
+Je třeba rozhodnout, **kdy** výjimku zachytit. Zachytit ji má smysl tehdy, když umíme na chybu smysluplně reagovat - obecně jsou dvě možnosti:
+
+* umíme chybu napravit a pokračovat v běhu programu (dosazením výchozí hodnoty,  požádat uživatele o opravu vstupu, použít náhradní hodnotu nebo zapsat chybu do logu);
+* potřebujeme/chceme k chybě doplnit rozšiřující informaci a pak ji nechat propagovat dále.&#x20;
+
+Pokud neumíme nic rozumného udělat, necháme výjimku šířit dál.&#x20;
+
+{% hint style="danger" %}
+Neděláme tzv. „polykání“ výjimek, tedy prázdný blok `catch`, který chybu skryje a program pokračuje v nesprávném stavu.
+{% endhint %}
 
 ```csharp
 // špatně: chyba zmizí beze stopy
@@ -97,7 +110,7 @@ catch (Exception) { }
 try { Zpracuj(); }
 catch (IOException ex)
 {
-    Console.WriteLine($"Chyba při práci se souborem: {ex.Message}");
+    Log.WriteError($"Chyba při práci se souborem: {ex.Message}");
 }
 ```
 
@@ -126,7 +139,11 @@ catch (ArgumentOutOfRangeException ex)
 }
 ```
 
-Vybíráme výstižný typ výjimky a do zprávy píšeme, co je špatně. Výraz `nameof(x)` předá název parametru a vyhne se tak zapsání textu, který by se mohl rozejít při přejmenování. Pro kontrolu hodnoty `null` existuje pomocná metoda `ArgumentNullException.ThrowIfNull(parametr)`.
+Vybíráme výstižný typ výjimky a do zprávy píšeme, co je špatně. Pro kontrolu hodnoty `null` existuje pomocná metoda `ArgumentNullException.ThrowIfNull(parametr)`.
+
+{% hint style="info" %}
+Výraz `nameof(x)` předá název parametru a vyhne se tak zapsání textu, který by se mohl rozejít při přejmenování.&#x20;
+{% endhint %}
 
 ## Vytvoření vlastní výjimky
 
@@ -172,7 +189,7 @@ Naše výjimka nese navíc informaci o chybějící částce a volající ji mů
 
 Výjimky mohou vznikat na mnoha místech: při práci se soubory, sítí, databází, převodu typů nebo při přístupu mimo hranice pole (`IndexOutOfRangeException`). Pokud výjimka nikde nebyla zachycena, program ukončí a vypíše typ výjimky, zprávu a zásobník volání. Ten je užitečný při hledání chyby, protože ukazuje, kde chyba vznikla.
 
-```text
+```
 Unhandled exception. System.DivideByZeroException: Attempted to divide by zero.
    at Program.<Main>$(String[] args) in C:\Projekt\Program.cs:line 5
 ```
