@@ -49,14 +49,14 @@ Volání klasických metod, například `person.calculateSalary()` je v základu
 
 ## Princip asynchronního programování v .NET
 
-Asynchronní práce se v .NET opírá o dvě myšlenky. Operace, které čekají na vnější zdroj (síť, disk, databáze), nepotřebují při čekání žádné vlákno, protože čeká operační systém a pošle upozornění, až je hotovo.&#x20;
+Asynchronní práce se v .NET opírá o dvě myšlenky. Operace, které čekají na vnější zdroj (síť, disk, databáze), nepotřebují při čekání žádné vlákno, protože čeká operační systém a pošle upozornění, až je hotovo.
 
-Samotný program pracuje s objektem **`Task`**, který představuje **slib výsledku v budoucnosti**: úloha, která už třeba běží, ještě neskončila, nebo už skončila a nese výsledek či chybu.&#x20;
+Samotný program pracuje s objektem **`Task`**, který představuje **slib výsledku v budoucnosti**: úloha, která už třeba běží, ještě neskončila, nebo už skončila a nese výsledek či chybu.
 
 Kompilátor přepíše metodu s `await` na stavový automat, který se po dokončení úlohy znovu spustí tam, kde skončil. Díky tomu můžeme psát asynchronní kód lineárně.
 
 {% hint style="info" %}
-Model `async`/`await` není jediný způsob, jak s asynchronní prací zacházet. Starší kód v C# používal **zpětná volání** (*callbacks*), kdy se pokračování předávalo jako lambda a několik kroků za sebou se zanořovalo. Jiné jazyky používají **sliby** (`Promise` v JavaScriptu) nebo **reaktivní proudy** (knihovna RxJS, v .NET *Reactive Extensions*), kde se zpracování zapisuje jako řetěz operátorů. Stejný úkol, stažení dat a jejich zpracování, může v RxJS vypadat takto:
+Model `async`/`await` není jediný způsob, jak s asynchronní prací zacházet. Starší kód v C# používal **zpětná volání** (_callbacks_), kdy se pokračování předávalo jako lambda a několik kroků za sebou se zanořovalo. Jiné jazyky používají **sliby** (`Promise` v JavaScriptu) nebo **reaktivní proudy** (knihovna RxJS, v .NET _Reactive Extensions_), kde se zpracování zapisuje jako řetěz operátorů. Stejný úkol, stažení dat a jejich zpracování, může v RxJS vypadat takto:
 
 ```javascript
 from(fetch(adresa))
@@ -308,11 +308,11 @@ Uživatelská rozhraní využívají asynchronní metody tak, že obslužná met
 
 Několik zásad se vyplatí dodržovat:
 
-* Asynchronní metodu pojmenujeme s příponou `Async` a vrací `Task` nebo `Task<T>`, ne `void`. Používáme `await` a nikoli `.Result` nebo `.Wait()`.&#x20;
-* Asynchronní kód je „nakažlivý“: pokud jedna metoda volá asynchronní, bývá sama asynchronní, a to až po vstupní bod.&#x20;
-* U dlouho trvajících operací nabídneme parametr `CancellationToken`.&#x20;
-* Nezávislé úlohy spouštíme souběžně pomocí `Task.WhenAll`.&#x20;
-* Také nepoužíváme `async`, pokud metoda nic neočekává: pro výsledek, který již známe, stačí `Task.FromResult(hodnota)`.&#x20;
+* Asynchronní metodu pojmenujeme s příponou `Async` a vrací `Task` nebo `Task<T>`, ne `void`. Používáme `await` a nikoli `.Result` nebo `.Wait()`.
+* Asynchronní kód je „nakažlivý“: pokud jedna metoda volá asynchronní, bývá sama asynchronní, a to až po vstupní bod.
+* U dlouho trvajících operací nabídneme parametr `CancellationToken`.
+* Nezávislé úlohy spouštíme souběžně pomocí `Task.WhenAll`.
+* Také nepoužíváme `async`, pokud metoda nic neočekává: pro výsledek, který již známe, stačí `Task.FromResult(hodnota)`.
 * Samotné `async` a `await` nezrychlují výpočet. Pomáhají, když program **čeká** na vnější zdroj, nikoli když **počítá**.
 
 Poslední bod je častým zdrojem nedorozumění, a proto jej rozvedeme. Klíčová slova `async` a `await` zajišťují, že vlákno **nečeká zbytečně**. Pokud ale metoda jen počítá, vlákno žádné čekání nemá a `async` nemá co ušetřit: výpočet na jednom vlákně trvá stejně dlouho, ať je metoda označena `async`, či ne. S použitím asynchronních přístupů však můžeme výpočetně náročnou práci **rozdělit na více nezávislých úloh** a každou spustíme na vlastním vlákně, například pomocí `Task.Run`, mohou na čtyřech jádrech běžet skutečně současně a celek bude zhruba čtyřikrát rychlejší. Zrychlení tedy nepřináší `async`, ale **paralelismus**, tedy současné provádění na více jádrech.
@@ -337,8 +337,8 @@ await Task.WhenAll(ulohy);                              // čtyři výpočty sou
 Console.WriteLine($"Paralelně: {casovac.ElapsedMilliseconds} ms");
 ```
 
-Na počítači se čtyřmi volnými jádry bude druhá varianta zhruba čtyřikrát rychlejší, přesné časy závisí na procesoru. Zrychlení nikdy nebývá dokonalé: jádra sdílejí paměť a procesor také obsluhuje jiné programy, takže běh se přibližuje ideálu jen u úloh, které na sobě nezávisejí. Paralelní zpracování má navíc svoje úskalí, zejména když úlohy sdílejí společná data, protože hrozí chybné výsledky při současném zápisu. Tato problematika překračuje rozsah této opory, a proto ji zde dále nerozebíráme. Základní rizika jsou stručně popsána v [rozšiřující části](asynchronni-programovani-rozsireni.md).
+Na počítači se čtyřmi volnými jádry bude druhá varianta zhruba čtyřikrát rychlejší, přesné časy závisí na procesoru. Zrychlení nikdy nebývá dokonalé: jádra sdílejí paměť a procesor také obsluhuje jiné programy, takže běh se přibližuje ideálu jen u úloh, které na sobě nezávisejí. Paralelní zpracování má navíc svoje úskalí, zejména když úlohy sdílejí společná data, protože hrozí chybné výsledky při současném zápisu. Tato problematika překračuje rozsah této opory, a proto ji zde dále nerozebíráme. Základní rizika jsou stručně popsána v [asynchronni-programovani-rozsireni.md](asynchronni-programovani-rozsireni.md "mention").
 
 ## Shrnutí
 
-**Synchronní** kód čeká na dokončení každé operace, **asynchronní** nechá vlákno mezitím pracovat jinde. **Blokující** operace vlákno zadrží, **neblokující** jej uvolní. V .NET je model založen na objektech **`Task`** a klíčových slovech **`async`** a **`await`**, která umožňují psát asynchronní kód lineárně. Metody vracejí `Task` nebo `Task<T>`, `async void` používáme jen u obslužných metod událostí. Na dokončení čekáme pomocí `await`, ne pomocí `.Result`. Nezávislé úlohy lze spouštět souběžně a čekat na ně pomocí **`Task.WhenAll`** a **`Task.WhenAny`**. K předčasnému ukončení slouží **`CancellationToken`**, výjimky se zachytávají okolo `await` a knihovny nabízejí asynchronní metody s příponou `Async`. Další témata, jako vzor TAP, `Task.Run`, `SynchronizationContext`, `IAsyncEnumerable<T>`, `ValueTask`, rizika souběhu nebo iterátory `yield`, najdete v [rozšiřující části](asynchronni-programovani-rozsireni.md).
+**Synchronní** kód čeká na dokončení každé operace, **asynchronní** nechá vlákno mezitím pracovat jinde. **Blokující** operace vlákno zadrží, **neblokující** jej uvolní. V .NET je model založen na objektech **`Task`** a klíčových slovech **`async`** a **`await`**, která umožňují psát asynchronní kód lineárně. Metody vracejí `Task` nebo `Task<T>`, `async void` používáme jen u obslužných metod událostí. Na dokončení čekáme pomocí `await`, ne pomocí `.Result`. Nezávislé úlohy lze spouštět souběžně a čekat na ně pomocí **`Task.WhenAll`** a **`Task.WhenAny`**. K předčasnému ukončení slouží **`CancellationToken`**, výjimky se zachytávají okolo `await` a knihovny nabízejí asynchronní metody s příponou `Async`. Další témata, jako vzor TAP, `Task.Run`, `SynchronizationContext`, `IAsyncEnumerable<T>`, `ValueTask`, rizika souběhu nebo iterátory `yield`, najdete v [asynchronni-programovani-rozsireni.md](asynchronni-programovani-rozsireni.md "mention") .
