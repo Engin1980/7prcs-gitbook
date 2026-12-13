@@ -104,14 +104,14 @@ Delegáty `Action` a `Func` využívá například LINQ: parametr metody `Where`
 
 Oba delegáty existují v mnoha **variantách** podle počtu parametrů. Typové parametry vždy uvádějí typy vstupů a u `Func` na posledním místě navíc typ výsledku. Následující tabulka ukazuje nejčastější tvary.
 
-| Delegát | Parametry | Návratová hodnota | Odpovídá metodě |
-| --- | --- | --- | --- |
-| `Action` | žádné | žádná (`void`) | `void M()` |
-| `Action<T>` | jeden typu `T` | žádná | `void M(T a)` |
-| `Action<T1, T2>` | dva | žádná | `void M(T1 a, T2 b)` |
-| `Func<TResult>` | žádné | typu `TResult` | `TResult M()` |
-| `Func<T, TResult>` | jeden typu `T` | typu `TResult` | `TResult M(T a)` |
-| `Func<T1, T2, TResult>` | dva | typu `TResult` | `TResult M(T1 a, T2 b)` |
+| Delegát                 | Parametry      | Návratová hodnota | Odpovídá metodě         |
+| ----------------------- | -------------- | ----------------- | ----------------------- |
+| `Action`                | žádné          | žádná (`void`)    | `void M()`              |
+| `Action<T>`             | jeden typu `T` | žádná             | `void M(T a)`           |
+| `Action<T1, T2>`        | dva            | žádná             | `void M(T1 a, T2 b)`    |
+| `Func<TResult>`         | žádné          | typu `TResult`    | `TResult M()`           |
+| `Func<T, TResult>`      | jeden typu `T` | typu `TResult`    | `TResult M(T a)`        |
+| `Func<T1, T2, TResult>` | dva            | typu `TResult`    | `TResult M(T1 a, T2 b)` |
 
 Obě skupiny podporují až šestnáct vstupních parametrů. U `Func` je návratový typ vždy poslední typový parametr: `Func<int, string, bool>` představuje metodu s parametry `int` a `string`, která vrací `bool`. Pokud tedy metoda nic nevrací, použijeme `Action`, pokud vrací hodnotu, `Func`. Delegát `Func<T, bool>` je často používaný tvar **predikátu**, zatímco `Func<T, TVysledek>` slouží jako **selector**, tedy funkce vybírající nebo přepočítávající hodnotu.
 
@@ -266,4 +266,4 @@ v.Udalost += () => { };              // povoleno
 
 ## Shrnutí
 
-**Delegát** je typ odkazu na metodu s pevným podpisem. Deklarujeme jej klíčovým slovem `delegate`, přiřazením metody vytvoříme instanci a voláme jej jako funkci. Delegáty umožňují předávat chování do jiných metod a pomocí `+=` a `-=` vytvářet **multicast** delegáty. Vestavěné typy **`Action`** (bez návratové hodnoty), **`Func`** (s návratovou hodnotou) a **`Predicate<T>`** (vrací `bool`) vlastní deklarace většinou nahradí. **Událost** deklarovaná klíčovým slovem `event` umožňuje vydavateli oznamovat změny odběratelům, kteří se přihlašují a odhlašují operátory `+=` a `-=`, a vyvolat ji může jen vlastní třída. Podle konvence používáme `EventHandler` a `EventHandler<TEventArgs>` s parametry `sender` a `e`. Událost je delegát s omezeným přístupem. Další témata, jako anonymní metody, **closures**, vlastní typy argumentů, bezpečné vyvolávání, správu životního cyklu odběratelů a slabé události, najdete v [rozšiřující části](delegati-a-udalosti-rozsireni.md).
+**Delegát** je typ odkazu na metodu s pevným podpisem. Deklarujeme jej klíčovým slovem `delegate`, přiřazením metody vytvoříme instanci a voláme jej jako funkci. Delegáty umožňují předávat chování do jiných metod a pomocí `+=` a `-=` vytvářet **multicast** delegáty. Vestavěné typy **`Action`** (bez návratové hodnoty), **`Func`** (s návratovou hodnotou) a **`Predicate<T>`** (vrací `bool`) vlastní deklarace většinou nahradí. **Událost** deklarovaná klíčovým slovem `event` umožňuje vydavateli oznamovat změny odběratelům, kteří se přihlašují a odhlašují operátory `+=` a `-=`, a vyvolat ji může jen vlastní třída. Podle konvence používáme `EventHandler` a `EventHandler<TEventArgs>` s parametry `sender` a `e`. Událost je delegát s omezeným přístupem. Další témata, jako anonymní metody, **closures**, vlastní typy argumentů, bezpečné vyvolávání, správu životního cyklu odběratelů a slabé události, najdete v [delegati-a-udalosti-rozsireni.md](delegati-a-udalosti-rozsireni.md "mention").
