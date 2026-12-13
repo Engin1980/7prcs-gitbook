@@ -6,7 +6,7 @@ Tato část navazuje na [základní část](./) a není nezbytným minimem. Jde 
 
 ## Lokální funkce (Local Functions)
 
-**Lokální funkce** je funkce deklarovaná uvnitř jiné metody. Je viditelná pouze v ní a má přístup k jejím proměnným. Hodí se pro pomocnou logiku, kterou nechceme zveřejňovat.
+**Lokální funkce** je funkce deklarovaná uvnitř jiné metody. Je viditelná pouze v ní a má přístup k jejím proměnným. Hodí se pro pomocnou logiku, kterou nechceme zveřejňovat ani na úrovni `private`.
 
 ```csharp
 static int SoucetCtvercu(int[] cisla)
@@ -17,15 +17,6 @@ static int SoucetCtvercu(int[] cisla)
 
     static int Ctverec(int x) => x * x;
 }
-```
-
-## Lambda výrazy a anonymní funkce
-
-**Lambda výraz** je stručný zápis funkce bez názvu pomocí operátoru `=>`. Předává se jako argument nebo se ukládá do proměnné typu delegáta. Lambdy jsou základem LINQ a podrobněji se jim věnujeme v kapitole o delegátech.
-
-```csharp
-Func<int, int> dvojnasobek = x => x * 2;
-Console.WriteLine(dvojnasobek(5));   // 10
 ```
 
 ## Expression-bodied members
@@ -41,9 +32,7 @@ class Kruh
 }
 ```
 
-## Auto-implemented properties
-
-Automatické vlastnosti `{ get; set; }` jsme již poznali v kapitole o referenčních typech. Kompilátor za ně vytvoří skryté pole, a nemusíme tedy psát vlastní.
+todoai: k příkladu výše udělej vlastnosti R a k ní field \_R a ukaž expression body i na set/get.
 
 ## Required a init-only členy
 
@@ -85,6 +74,8 @@ class Osoba(string jmeno, int vek)
 }
 ```
 
+todoai: uveď příklad před a po. Myslím si, že v C# jde i varianta, že ty proměnné konstruktoru jsou viditelné v rámci celé třídy jak fields, tak ukaž i to.
+
 ## File-scoped namespaces
 
 Zápis `namespace Projekt;` bez složených závorek platí pro celý soubor a ušetří jednu úroveň odsazení.
@@ -104,13 +95,15 @@ Příkaz `global using System.Text;` v libovolném souboru zpřístupní jmenný
 **Deklarace using** bez bloku uvolní prostředek na konci aktuálního bloku, takže ušetří odsazení.
 
 ```csharp
-{
+public void PrintIt () {
   using var soubor = new StreamReader("data.txt");
   Console.WriteLine(soubor.ReadLine());
   // soubor se uvolní na konci bloku
 }
 // zde již proměnná "soubor" neexistuje a připojený soubor je korektně uzavřen
 ```
+
+todoai: ukaž příklad using s blokem a pak tentýž bez bloku.
 
 ## Alias directives
 
@@ -126,7 +119,7 @@ Bod b = (1, 2);
 
 ## Partial classes, partial methods a partial properties
 
-Klíčové slovo **`partial`** dovoluje rozdělit definici třídy mezi více souborů. Využívá se zejména u automaticky generovaného kódu, například u formulářů ve WinForms, kdy jeden soubor generuje návrhář a druhý píše programátor. Metody a vlastnosti lze deklarovat v jednom souboru a implementovat v druhém.
+Klíčové slovo **`partial`** dovoluje rozdělit definici typu mezi více souborů. Využívá se zejména u automaticky generovaného kódu, například u formulářů ve WinForms, kdy jeden soubor generuje návrhář a druhý píše programátor. Metody a vlastnosti lze deklarovat v jednom souboru a implementovat v druhém. Kompilátor potom při zpracován oba/všechny soubory složí do jedné deklarace typu.
 
 ```csharp
 // soubor Osoba.Data.cs
@@ -191,13 +184,7 @@ string? s = default;          // null
 var b = default(DateTime);    // 1. 1. 0001
 ```
 
-## Record types a with expressions
-
-Záznamy a výraz `with` pro vytváření upravených kopií jsme podrobně probrali v samostatné kapitole [Record](../../datove-typy/record.md).
-
-## Checked a unchecked výrazy
-
-Výraz `checked(a + b)` vyvolá při přetečení výjimku, `unchecked(a + b)` ji potlačí. Podrobněji viz rozšiřující část kapitoly [Datové typy v C#](../../datove-typy/datove-typy-v-c/datove-typy-v-c-rozsireni.md).
+Použív se často u generických typů, v nichž chceme vytvořit instanci od generického parametru `T` , u kterého v době psaní kód neznáme konkrétní typ.
 
 ## Caller Information Attributes
 

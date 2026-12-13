@@ -1,12 +1,12 @@
 # Specifické konstrukce C\#
 
-Jazyk C# nabízí řadu konstrukcí, které v jazycích jako Java nemají přímou obdobu nebo se zapisují jinak. Samy o sobě jsou drobné, ale v kódu je používáme neustále, takže je vhodné je znát. V této kapitole projdeme **n-tice** (*tuples*) a rozklad hodnot do proměnných, operátory pro práci s hodnotou `null`, operátory `nameof` a `typeof` a přetěžování operátorů. Dále klíčové slovo `var`, rozšiřující metody, parametry `in`, `out`, `ref` a `params`, inicializátory a indexery, operátory indexu a rozsahu a porovnávání podle vzorů. Na závěr stručně vysvětlíme generické typy a metody včetně omezení a variance. Pojmy jsou na sebe volně navázané, a proto je kapitola spíše přehledem nástrojů, ke kterým se budeme v dalších kapitolách vracet.
+Jazyk C# nabízí řadu konstrukcí, které v jazycích jako Java nemají přímou obdobu nebo se zapisují jinak. Samy o sobě jsou drobné, ale v kódu je používáme neustále, takže je vhodné je znát. V této kapitole projdeme **n-tice** (_tuples_) a rozklad hodnot do proměnných, operátory pro práci s hodnotou `null`, operátory `nameof` a `typeof` a přetěžování operátorů. Dále klíčové slovo `var`, rozšiřující metody, parametry `in`, `out`, `ref` a `params`, inicializátory a indexery, operátory indexu a rozsahu a porovnávání podle vzorů. Na závěr stručně vysvětlíme generické typy a metody včetně omezení a variance. Pojmy jsou na sebe volně navázané, a proto je kapitola spíše přehledem nástrojů, ke kterým se budeme v dalších kapitolách vracet.
 
 ## Tuple
 
 ### Tuple a ValueTuple
 
-**N-tice** (*tuple*) je jednoduchá struktura, která spojuje několik hodnot, i různých typů, do jedné hodnoty bez nutnosti deklarovat vlastní třídu. Vzniká v zápisu s kulatými závorkami a v C# je realizována strukturou `ValueTuple`, tedy hodnotovým typem. Hodí se zejména tehdy, když metoda potřebuje vrátit více hodnot najednou.
+**N-tice** (_tuple_) je jednoduchá struktura, která spojuje několik hodnot, i různých typů, do jedné hodnoty bez nutnosti deklarovat vlastní třídu. Vzniká v zápisu s kulatými závorkami a v C# je realizována strukturou `ValueTuple`, tedy hodnotovým typem. Hodí se zejména tehdy, když metoda potřebuje vrátit více hodnot najednou.
 
 ```csharp
 (string, int) osoba = ("Eva", 30);
@@ -35,7 +35,7 @@ Metoda `NajdiExtremy` vrací dvě hodnoty pod jmény `Min` a `Max`, aniž bychom
 
 ### Deconstruction
 
-**Rozklad** (*deconstruction*) rozdělí n-tici nebo objekt do samostatných proměnných jedním příkazem. Pokud některou hodnotu nepotřebujeme, zapíšeme místo proměnné podtržítko `_`, které ji zahodí.
+**Rozklad** (_deconstruction_) rozdělí n-tici nebo objekt do samostatných proměnných jedním příkazem. Pokud některou hodnotu nepotřebujeme, zapíšeme místo proměnné podtržítko `_`, které ji zahodí.
 
 ```csharp
 var (min, max) = NajdiExtremy(new[] { 4, 9, 2, 7 });
@@ -60,6 +60,8 @@ string zobrazit = jmeno ?? "neznámé";
 Console.WriteLine(zobrazit);   // neznámé
 ```
 
+todoai: doplň že operátor lze řetězit a příklad
+
 ### Operátor null-coalescing assignment (??=)
 
 Operátor **`??=`** přiřadí hodnotu pouze tehdy, pokud je proměnná dosud `null`.
@@ -70,7 +72,9 @@ text ??= "výchozí";    // text je nyní "výchozí"
 text ??= "jiná";       // beze změny, text už hodnotu má
 ```
 
-### Null-conditional operátor (?. a ?[])
+todoai: doplň k čemu je to dobré, zejm. že to nahrazuje if (x == null) x = something;
+
+### Null-conditional operátor (?. a ?\[])
 
 Operátor **`?.`** zavolá člen jen tehdy, pokud objekt není `null`, jinak celý výraz vrátí `null`. Podobně `?[]` zpřístupní prvek pole nebo kolekce. Vyhneme se tím `NullReferenceException` a opakovaným podmínkám.
 
@@ -85,6 +89,8 @@ int? prvni = pole?[0];                   // null
 
 Typ výsledku je nullable (`int?`), protože výraz může být prázdný. Operátory lze kombinovat: `osoba?.Adresa?.Mesto ?? "neuvedeno"`.
 
+todoai: opět doplň že to lze řetězit a ukaž kód bez a s použitím tohoto operátoru
+
 ### Operátor null-forgiving (!)
 
 Operátor **`!`** za výrazem říká kompilátoru: „vím, že hodnota není `null`, nevaruj mě.“ Nemá žádný účinek za běhu, jen potlačuje varování. Používáme jej střídmě, protože pokud se mýlíme, vznikne `NullReferenceException`.
@@ -93,6 +99,10 @@ Operátor **`!`** za výrazem říká kompilátoru: „vím, že hodnota není `
 string? vstup = Console.ReadLine();
 int delka = vstup!.Length;   // slibujeme kompilátoru, že vstup není null
 ```
+
+{% hint style="info" %}
+Důvodem použití tohoto operátoru je zejména u typů, kdy nám instance naplňuje třetí strana (například nějaká knihovna), my víme, že hodnota nebude null, ale z našeho kontextu nejsme schopni zajistit kontrolu.
+{% endhint %}
 
 ## Operátor nameof
 
@@ -158,6 +168,8 @@ double d = (double)t;       // explicitní zpět
 
 Pokud přetížíme `==`, musíme přetížit i `!=` a přepsat `Equals` a `GetHashCode`. Obecně je rozumné s přetěžováním šetřit.
 
+todoai: udělej soupis všech operátorů, které lze přetížit v C#; nezapomeň na implicit a explicit cast operátory
+
 ## Klíčové slovo var a implicitní typování
 
 Klíčové slovo **`var`** nechá kompilátor odvodit typ lokální proměnné z přiřazené hodnoty. Typ je přitom určen už při překladu a dále se nemění, proto nejde o dynamické typování. Hodí se u dlouhých názvů typů a u anonymních typů.
@@ -170,9 +182,15 @@ var seznam = new List<string>();      // List<string>
 
 Doporučujeme používat `var` tam, kde je typ zřejmý z pravé strany, a jinde psát typ výslovně kvůli čitelnosti.
 
+{% hint style="info" %}
+Je třeba si uvědomit, že `var` zachovává typovou bezpenčost. Typ proměnné je známý a jasně daný, jen se odvozuje v době kompilace z kontextu.
+
+Je to rozdíl oproti kličovému slovu `dynamic` (které zde v opoře neuvádíme) a do kterého obecně lze vložit cokoliv.
+{% endhint %}
+
 ## Extension Methods
 
-**Rozšiřující metody** (*extension methods*) umožňují přidat typu novou metodu, aniž bychom upravovali jeho zdrojový kód nebo od něj dědili. Deklarují se jako statická metoda ve statické třídě a první parametr je označen klíčovým slovem `this`. Volají se potom stejně jako běžné metody instance.
+**Rozšiřující metody** (_extension methods_) umožňují přidat typu novou metodu, aniž bychom upravovali jeho zdrojový kód nebo od něj dědili. Deklarují se jako statická metoda ve statické třídě a první parametr je označen klíčovým slovem `this`. Volají se potom stejně jako běžné metody instance.
 
 ```csharp
 static class RetezecRozsireni
@@ -186,9 +204,19 @@ Console.WriteLine("Ahoj krásný světe".PocetSlov());   // 3
 
 Metoda `PocetSlov` se tváří jako členská metoda typu `string`, přestože je definována jinde. Na rozšiřujících metodách stojí také LINQ, které si ukážeme v kapitole o kolekcích.
 
+todoai: popiš více podrobně, uveď nástrahy
+
 ## In, out a ref parametry, Params collections
 
-Parametry se standardně předávají **hodnotou**. Pro jiné způsoby slouží modifikátory. Parametr **`ref`** předá odkaz na proměnnou volajícího, takže metoda může její hodnotu změnit. Parametr **`out`** slouží k vrácení další hodnoty a metoda jej musí nastavit. Parametr **`in`** předává odkaz pouze pro čtení, což se hodí u velkých struktur. Modifikátor se uvádí i při volání (kromě `in`).
+Parametry se standardně předávají **hodnotou**. To  znamená, že po pouštění funkce se původní volaná hodnota nemění.&#x20;
+
+Pro jiné způsoby slouží modifikátory:&#x20;
+
+* Parametr **`ref`** předá odkaz na proměnnou volajícího, takže metoda může její hodnotu změnit. Uvnitř metody tedy může dojít ke změně parametru a zároveň se tato změna vypropaguje ven z volané metody.
+* Parametr **`out`** slouží k vrácení další hodnoty a metoda jej musí nastavit.&#x20;
+* Parametr **`in`** předává odkaz pouze pro čtení, což se hodí u velkých struktur.&#x20;
+
+Modifikátor se uvádí i při volání (kromě `in`).
 
 ```csharp
 static void Zdvojnasob(ref int x) => x *= 2;
@@ -215,6 +243,8 @@ static int Soucet(params int[] cisla) => cisla.Sum();
 Console.WriteLine(Soucet(1, 2, 3, 4));   // 10
 Console.WriteLine(Soucet());             // 0
 ```
+
+todoai: uvést, že kvůli asynhcornním přístupům a problému s nimi je snaha nepoužívat
 
 ## Object a collection initializers
 
@@ -269,7 +299,7 @@ Console.WriteLine(s[..7]);                           // Program
 
 ## Pattern matching
 
-**Porovnávání podle vzorů** (*pattern matching*) umožňuje zkontrolovat tvar nebo vlastnosti hodnoty a zároveň z ní získat části. Existuje řada typů vzorů: typový (`is string s`), konstantní (`is 5`), relační (`is > 10`), logické (`and`, `or`, `not`) a další.
+**Porovnávání podle vzorů** (_pattern matching_) umožňuje zkontrolovat tvar nebo vlastnosti hodnoty a zároveň z ní získat části. Existuje řada typů vzorů: typový (`is string s`), konstantní (`is 5`), relační (`is > 10`), logické (`and`, `or`, `not`) a další.
 
 ### is a switch expressions
 
@@ -342,6 +372,8 @@ var k = new Krabice<string> { Obsah = "dárek" };
 
 Metoda `Vymen` funguje pro libovolný typ a typ `T` si kompilátor odvodí z argumentů. Třída `Krabice<T>` uchovává hodnotu libovolného typu zvoleného při vytvoření.
 
+todoai: rozepiš trošku více, příklad výše rozděl a ukaž speciálně generika u třídy a generika u metody. Přidej motivaci, proč to někdy chci u metody a ne u třídy.
+
 ### Omezení generických typů (where)
 
 Klauzule **`where`** omezí, jaké typy lze za parametr dosadit, a tím umožní používat jejich členy. Lze požadovat například, aby typ byl třída (`class`), struktura (`struct`), měl bezparametrický konstruktor (`new()`), dědil z určité třídy nebo implementoval rozhraní.
@@ -357,6 +389,8 @@ Console.WriteLine(Vetsi("a", "b"));      // b
 ```
 
 Bez omezení by kompilátor nevěděl, že typ `T` má metodu `CompareTo`, a ohlásil by chybu.
+
+todoai: doplň ukázky a vysvětlení nejběžnějších generických omezení.
 
 ### Variance generických typů (in, out)
 
