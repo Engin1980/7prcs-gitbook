@@ -60,7 +60,18 @@ string zobrazit = jmeno ?? "neznámé";
 Console.WriteLine(zobrazit);   // neznámé
 ```
 
-todoai: doplň že operátor lze řetězit a příklad
+Operátor `??` lze **řetězit**: řetěz se vyhodnocuje zleva doprava a výsledkem je první operand, který není `null`. Hodí se pro postupné hledání hodnoty z několika zdrojů, například přezdívka, jméno a nakonec výchozí text.
+
+```csharp
+string? prezdivka = null;
+string? jmeno = null;
+string? email = "eva@example.com";
+
+string osloveni = prezdivka ?? jmeno ?? email ?? "neznámý";
+Console.WriteLine(osloveni);   // eva@example.com
+```
+
+Kompilátor zkusí `prezdivka`, ta je `null`, přejde na `jmeno`, to je také `null`, a proto vrátí `email`. Pokud by byly všechny tři `null`, použije se poslední, nenulová hodnota `"neznámý"`.
 
 ### Operátor null-coalescing assignment (??=)
 
@@ -72,7 +83,25 @@ text ??= "výchozí";    // text je nyní "výchozí"
 text ??= "jiná";       // beze změny, text už hodnotu má
 ```
 
-todoai: doplň k čemu je to dobré, zejm. že to nahrazuje if (x == null) x = something;
+Operátor `??=` nahrazuje často se opakující vzor „pokud ještě nic není, nastav výchozí hodnotu“. Dříve jsme museli psát podmínku, nyní stačí jediný příkaz. Typicky jej použijeme pro **líné vytvoření** objektu nebo pro doplnění výchozí hodnoty.
+
+```csharp
+// bez operátoru
+if (text == null)
+{
+    text = "výchozí";
+}
+
+// s operátorem ??=
+text ??= "výchozí";
+
+// líná inicializace seznamu
+List<string>? polozky = null;
+polozky ??= new List<string>();    // vytvoří se jen jednou, při prvním použití
+polozky.Add("první");
+```
+
+Zápis `text ??= x` je tedy zkratkou za `if (text == null) text = x;`. Pravá strana se vyhodnotí jen tehdy, když je levá `null`, a proto se zbytečně nevytváří objekty, které bychom nepoužili.
 
 ### Null-conditional operátor (?. a ?\[])
 
@@ -89,7 +118,25 @@ int? prvni = pole?[0];                   // null
 
 Typ výsledku je nullable (`int?`), protože výraz může být prázdný. Operátory lze kombinovat: `osoba?.Adresa?.Mesto ?? "neuvedeno"`.
 
-todoai: opět doplň že to lze řetězit a ukaž kód bez a s použitím tohoto operátoru
+Operátor `?.` lze řetězit také. Jakmile kdekoli v řetězu narazíme na `null`, zbytek řetězu se přeskočí a celý výraz vrátí `null`. Nejlépe je to vidět při srovnání kódu bez operátoru a s ním. Předpokládejme, že osoba může mít adresu a adresa může mít město:
+
+```csharp
+// bez operátoru ?.
+string mesto1;
+if (osoba != null && osoba.Adresa != null && osoba.Adresa.Mesto != null)
+{
+    mesto1 = osoba.Adresa.Mesto.ToUpper();
+}
+else
+{
+    mesto1 = "neuvedeno";
+}
+
+// s operátorem ?.
+string mesto2 = osoba?.Adresa?.Mesto?.ToUpper() ?? "neuvedeno";
+```
+
+Oba zápisy dělají totéž, ale druhý je výrazně kratší. Výraz `?.` se zastaví při prvním `null` a vrátí `null`, který poté nahradí operátor `??` výchozí hodnotou.
 
 ### Operátor null-forgiving (!)
 
@@ -168,7 +215,24 @@ double d = (double)t;       // explicitní zpět
 
 Pokud přetížíme `==`, musíme přetížit i `!=` a přepsat `Equals` a `GetHashCode`. Obecně je rozumné s přetěžováním šetřit.
 
-todoai: udělej soupis všech operátorů, které lze přetížit v C#; nezapomeň na implicit a explicit cast operátory
+Přetížit lze jen některé operátory. Přehled ukazuje následující tabulka.
+
+| Skupina | Operátory | Poznámka |
+| --- | --- | --- |
+| Unární aritmetické a logické | `+x`, `-x`, `!x`, `~x` | |
+| Inkrement a dekrement | `++`, `--` | jeden zápis platí pro předponu i příponu |
+| Pravdivost | `true`, `false` | přetěžují se vždy společně |
+| Binární aritmetické | `+`, `-`, `*`, `/`, `%` | |
+| Bitové a logické | `&`, `\|`, `^` | |
+| Posuny | `<<`, `>>`, `>>>` | druhý operand je `int` |
+| Porovnání | `==` a `!=`, `<` a `>`, `<=` a `>=` | vždy v párech |
+| Konverze | `implicit`, `explicit` | vytvářejí konverzi typu |
+
+Operátory porovnání se přetěžují vždy po dvojicích: kdo definuje `==`, musí definovat i `!=`, a stejně tak `<` s `>` a `<=` s `>=`. Složené operátory jako `+=` se odvodí z binárních operátorů, takže jejich přetížení zvlášť většinou nepotřebujeme. Nejnovější verze jazyka umožňují definovat je i samostatně pro úsporu alokací. Operátory `&&` a `||` nelze přetížit přímo, ale vyhodnocují se pomocí přetížených `&`, `|`, `true` a `false`.
+
+**Nelze přetížit** operátory přiřazení `=`, přístupu ke členu `.`, podmíněný operátor `?:`, `??`, `?.`, `new`, `is`, `as`, `typeof`, `sizeof`, `default`, ani volání `()` a indexování `[]`. Pro indexování slouží **indexery** a pro volání pomocí konverzí odpovídající konverzní operátory.
+
+Konverzní operátory mají zvláštní zápis, protože místo symbolu nesou název cílového typu a klíčové slovo `implicit` nebo `explicit`, jak jsme viděli v ukázce výše. Přesný výčet najdeme v [dokumentaci přetížení operátorů](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/operator-overloading).
 
 ## Klíčové slovo var a implicitní typování
 
@@ -204,7 +268,28 @@ Console.WriteLine("Ahoj krásný světe".PocetSlov());   // 3
 
 Metoda `PocetSlov` se tváří jako členská metoda typu `string`, přestože je definována jinde. Na rozšiřujících metodách stojí také LINQ, které si ukážeme v kapitole o kolekcích.
 
-todoai: popiš více podrobně, uveď nástrahy
+Rozšiřující metodu lze deklarovat jen ve **statické, nevnořené a negenerické třídě** a volající ji uvidí jen tehdy, pokud má ve zdrojovém souboru `using` jejího jmenného prostoru. Proto se rozšiřující metody často umisťují do vlastního jmenného prostoru a třídy s názvem končícím na `Extensions`. Používají se k doplnění cizích typů (`string`, `List<T>`, rozhraní), a také k vytvoření vlastní „sady nástrojů“ pro konkrétní kolekci, jako to dělá LINQ pro `IEnumerable<T>`.
+
+Rozšiřující metody mají několik nástrah, o kterých je třeba vědět:
+
+* **Instanční metoda vyhrává.** Pokud typ již obsahuje metodu stejného jména a podpisu, kompilátor vždy zvolí ji a rozšiřující metoda se tiše ignoruje. Pokud později nová verze typu přidá metodu stejného jména, změní se chování programu bez varování.
+* **Nejde o dědičnost ani polymorfismus.** Rozšiřující metoda je jen syntaktický cukr nad statickou metodou, která se vybírá při překladu podle statického typu proměnné. Nemá přístup k soukromým členům a nelze ji přepsat v potomcích.
+* **Volání na `null`.** Protože jde ve skutečnosti o statickou metodu, lze ji zavolat i na proměnné s hodnotou `null`. Výjimka se pak vyvolá až uvnitř metody, kterou musíme ošetřit.
+* **Kolize jmen.** Pokud dvě importované třídy obsahují rozšiřující metodu stejného jména pro stejný typ, kompilátor ohlásí nejednoznačnost.
+* **Čitelnost.** Rozšiřující metody se ve zdrojovém kódu tváří jako členy typu, takže hůře poznáme, kde jsou definovány. Nepřehánějte jejich množství.
+
+```csharp
+static class RetezecRozsireni
+{
+    public static bool JePrazdny(this string? text) =>
+        string.IsNullOrWhiteSpace(text);
+}
+
+string? vstup = null;
+Console.WriteLine(vstup.JePrazdny());   // True, metoda funguje i na null
+```
+
+Ukázka využívá poslední bod: protože `JePrazdny` je statická metoda, `null` ji nezastaví. Takové chování je pro metodu, kterou jsme tak navrhli, užitečné, ale pro jiné metody může být překvapivé.
 
 ## In, out a ref parametry, Params collections
 
@@ -244,7 +329,9 @@ Console.WriteLine(Soucet(1, 2, 3, 4));   // 10
 Console.WriteLine(Soucet());             // 0
 ```
 
-todoai: uvést, že kvůli asynhcornním přístupům a problému s nimi je snaha nepoužívat
+{% hint style="warning" %}
+Parametry `ref`, `out` a `in` nelze použít v metodách označených `async` ani v iterátorech (`yield return`). Důvodem je, že asynchronní metoda se po `await` může obnovit později a na jiném vlákně, ale odkaz na proměnnou na zásobníku volajícího by v té době už nemusel být platný. Proto se těmto parametrům v moderním kódu snažíme vyhýbat a výsledky vracíme návratovou hodnotou, nejčastěji n-ticí nebo malým záznamem (`record`). Například místo `bool ZkusDelit(int a, int b, out int vysledek)` zvolíme `(bool Uspech, int Vysledek) ZkusDelit(int a, int b)`. Jak se `async` metody chovají, vysvětluje kapitola [Asynchronní programování](../asynchronni-programovani/README.md).
+{% endhint %}
 
 ## Object a collection initializers
 
@@ -352,6 +439,34 @@ if (o is not string)
 
 **Generika** umožňují psát kód nezávislý na konkrétním typu. Typový parametr se uvádí v lomených závorkách a při použití se nahradí skutečným typem. Typová kontrola probíhá už při překladu a nevzniká boxing, jak tomu bylo u dřívějších negenerických kolekcí. Nejznámějším příkladem je `List<T>`.
 
+Generika lze použít na dvou místech: u **třídy** (nebo struktury, rozhraní) a u **metody**. Liší se tím, co určují. Typový parametr třídy platí pro celou třídu a zvolí se při vytvoření objektu. Typový parametr metody platí jen pro jedno volání.
+
+### Generická třída
+
+Typový parametr třídy zapíšeme za její název. Všechny členy třídy jej mohou používat. Při vytvoření instance uvedeme konkrétní typ a z `Krabice<T>` se stane například `Krabice<string>`.
+
+```csharp
+class Krabice<T>
+{
+    public T Obsah { get; set; } = default!;
+
+    public void Vypis() => Console.WriteLine($"V krabici je: {Obsah}");
+}
+
+var darek = new Krabice<string> { Obsah = "dárek" };
+var cislo = new Krabice<int> { Obsah = 42 };
+
+darek.Vypis();   // V krabici je: dárek
+cislo.Vypis();   // V krabici je: 42
+// darek.Obsah = 5;   // chyba kompilace, Obsah je string
+```
+
+Každý uzavřený typ (`Krabice<string>`, `Krabice<int>`) se chová jako samostatný typ s kontrolou typů při překladu. Takto fungují i kolekce `List<T>` nebo `Dictionary<TKey, TValue>`. Generickou třídu zvolíme tehdy, když typ potřebuje **uchovávat** data libovolného typu nebo s nimi pracovat napříč více členy.
+
+### Generická metoda
+
+Typový parametr metody zapíšeme za její název. Kompilátor jej obvykle odvodí z argumentů, takže jej při volání nemusíme uvádět.
+
 ```csharp
 static void Vymen<T>(ref T a, ref T b)
 {
@@ -359,20 +474,16 @@ static void Vymen<T>(ref T a, ref T b)
 }
 
 int x = 1, y = 2;
-Vymen(ref x, ref y);
-Console.WriteLine($"{x}, {y}");   // 2, 1
+Vymen(ref x, ref y);                    // T je odvozeno jako int
+Console.WriteLine($"{x}, {y}");         // 2, 1
 
-class Krabice<T>
-{
-    public T Obsah { get; set; } = default!;
-}
-
-var k = new Krabice<string> { Obsah = "dárek" };
+string s1 = "první", s2 = "druhý";
+Vymen<string>(ref s1, ref s2);          // typ lze uvést i výslovně
 ```
 
-Metoda `Vymen` funguje pro libovolný typ a typ `T` si kompilátor odvodí z argumentů. Třída `Krabice<T>` uchovává hodnotu libovolného typu zvoleného při vytvoření.
+Metoda `Vymen` funguje pro libovolný typ, přičemž typ `T` si kompilátor odvodí z argumentů.
 
-todoai: rozepiš trošku více, příklad výše rozděl a ukaž speciálně generika u třídy a generika u metody. Přidej motivaci, proč to někdy chci u metody a ne u třídy.
+Motivací pro generickou metodu místo generické třídy je situace, kdy **operace je obecná, ale třída kolem ní nikoli**. Pomocná funkce typu `Vymen`, `Max` nebo `NajdiPrvni` nepotřebuje uchovávat žádná data. Kdybychom ji vložili do generické třídy `Pomocnik<T>`, museli bychom při každém volání nejprve vybrat typ (`Pomocnik<int>.Vymen(...)`) a pro každý typ by existovala jiná třída. U generické metody může jedna běžná (i statická) třída obsahovat několik metod s různými typovými parametry a každá z nich se zvolí podle svých argumentů při volání. Třída a metoda lze samozřejmě kombinovat: generická třída může mít generickou metodu s vlastním parametrem `TJiny`.
 
 ### Omezení generických typů (where)
 
@@ -388,9 +499,52 @@ Console.WriteLine(Vetsi(3, 7));          // 7
 Console.WriteLine(Vetsi("a", "b"));      // b
 ```
 
-Bez omezení by kompilátor nevěděl, že typ `T` má metodu `CompareTo`, a ohlásil by chybu.
+Bez omezení by kompilátor nevěděl, že typ `T` má metodu `CompareTo`, a ohlásil by chybu. Nejběžnější omezení shrnuje následující přehled s ukázkami.
 
-todoai: doplň ukázky a vysvětlení nejběžnějších generických omezení.
+| Omezení | Význam |
+| --- | --- |
+| `where T : class` | `T` musí být referenční typ |
+| `where T : struct` | `T` musí být hodnotový typ, který nemůže být `null` |
+| `where T : new()` | `T` musí mít veřejný bezparametrický konstruktor |
+| `where T : Zvire` | `T` musí být třída `Zvire` nebo její potomek |
+| `where T : IComparable<T>` | `T` musí implementovat dané rozhraní |
+| `where T : notnull` | `T` nesmí být typ povolující `null` |
+
+```csharp
+// class a struct: omezení na druh typu
+static void Vypis<T>(T hodnota) where T : class
+{
+    Console.WriteLine(hodnota?.ToString() ?? "null");   // T může být null
+}
+
+static T? ZiskejNebo<T>(T? hodnota, T vychozi) where T : struct
+{
+    return hodnota ?? vychozi;      // T? je Nullable<T>, dává smysl jen u struktur
+}
+
+// new(): můžeme vytvořit instanci pomocí new T()
+static T VytvorNovy<T>() where T : new()
+{
+    return new T();
+}
+
+// omezení na třídu: můžeme volat její členy
+static void Predstav<T>(T zvire) where T : Zvire
+{
+    Console.WriteLine(zvire.Jmeno);
+}
+
+// více omezení najednou, oddělených čárkou; new() musí být poslední
+static T Vytvor<T>() where T : Zvire, IComparable<T>, new()
+{
+    return new T();
+}
+
+var seznam = VytvorNovy<List<int>>();        // List<int> má bezparametrický konstruktor
+Console.WriteLine(ZiskejNebo<int>(null, 5));   // 5
+```
+
+Omezení `class` a `struct` se hodí tehdy, když se kód liší u referenčních a hodnotových typů, například práce s `null`. Omezení `new()` použijeme, když generická metoda nebo třída potřebuje sama vytvářet instance. Omezení na třídu nebo rozhraní je nejběžnější, protože právě ono kompilátoru prozradí, které členy může kód na `T` volat. Parametrů s omezeními může být více, každý má vlastní klauzuli `where`. Další omezení najdeme v [dokumentaci](https://learn.microsoft.com/cs-cz/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters).
 
 ### Variance generických typů (in, out)
 

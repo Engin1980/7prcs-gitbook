@@ -41,7 +41,16 @@ private async void Button_Click(object sender, EventArgs e)
 
 V knihovnách, které nepracují s ovládacími prvky, se někdy používá `await úloha.ConfigureAwait(false)`, které říká, že se do původního kontextu není třeba vracet. Zrychluje se tím práce a omezuje riziko uváznutí.
 
-todoai: ale tady v tom popisu nikde to vyžádání nebo určení synchronizačního kontextu není. to nejde nastavit? pokud ne a je to jen informace, tak smaž toto todo beze změny
+Kontext se při `await` **zachytí automaticky**, nemusíme jej tedy o nic žádat. Ovlivnit lze jen to, zda se pokračování do zachyceného kontextu vrátí: `ConfigureAwait(true)` je výchozí chování, `ConfigureAwait(false)` se do kontextu nevrací a pokračování poběží na vlákně z fondu. Samotný kontext se v běžných aplikacích nenastavuje, vytváří jej framework (WinForms, WPF). Existuje sice metoda `SynchronizationContext.SetSynchronizationContext`, jejíž použití však patří spíše do knihoven a testů.
+
+```csharp
+string text = await File.ReadAllTextAsync("data.txt").ConfigureAwait(false);
+// pokračování může běžet na jiném vlákně než původní kód
+```
+
+{% hint style="warning" %}
+Po `ConfigureAwait(false)` se nesmíme dotýkat ovládacích prvků, protože nejsme na vlákně uživatelského rozhraní. V kódu aplikací, který s ovládacími prvky pracuje, jej proto nepoužíváme.
+{% endhint %}
 
 ## IAsyncEnumerable\<T> a await foreach
 
@@ -65,7 +74,68 @@ await foreach (int cislo in GenerujAsync())
 
 Metoda kombinuje `async` a `yield return`: prvky předává postupně, jakmile jsou hotové, a spotřebitel je zpracovává průběžně.
 
-todoai: ukaž tu příklad složitější, jak se například stahuje 5 weových stránek a po stažní každé se její text uloží do souboru; v pořadí, v jakém se stahují (Task.WhenAny) který dělá yield nad foreach. doplň yield return a yield break (bylo níže, ale už je odstraněno)
+Složitější příklad: chceme stáhnout pět webových stránek najednou a každou uložit do souboru **v pořadí, v jakém se stahování dokončí**, nikoli v pořadí, v jakém jsme je zahájili. Metoda zahájí všechna stahování, v cyklu čeká pomocí `Task.WhenAny` na tu nejrychlejší a každou hotovou stránku předá spotřebiteli pomocí `yield return`. Spotřebitel ji ihned uloží, zatímco ostatní stránky se dál stahují.
+
+```csharp
+static async Task<(string Adresa, string Text)> StahniAsync(HttpClient klient, string adresa)
+{
+    string text = await klient.GetStringAsync(adresa);
+    return (adresa, text);
+}
+
+static async IAsyncEnumerable<(string Adresa, string Text)> StahujAsync(IEnumerable<string> adresy, int maximum)
+{
+    using var klient = new HttpClient();
+    var ulohy = adresy.Select(a => StahniAsync(klient, a)).ToList();
+    int pocet = 0;
+
+    while (ulohy.Count > 0)
+    {
+        if (pocet >= maximum)
+        {
+            yield break;                         // předčasný konec posloupnosti
+        }
+
+        Task<(string Adresa, string Text)> hotova = await Task.WhenAny(ulohy);
+        ulohy.Remove(hotova);
+        pocet++;
+        yield return await hotova;               // předáme další hotovou stránku
+    }
+}
+
+var adresy = new[]
+{
+    "https://example.com", "https://www.microsoft.com", "https://learn.microsoft.com",
+    "https://dotnet.microsoft.com", "https://www.wikipedia.org"
+};
+
+int poradi = 0;
+await foreach (var (adresa, text) in StahujAsync(adresy, maximum: 5))
+{
+    poradi++;
+    await File.WriteAllTextAsync($"stranka{poradi}.html", text);
+    Console.WriteLine($"{poradi}. uloženo: {adresa} ({text.Length} znaků)");
+}
+```
+
+Příkaz **`yield return`** vrátí spotřebiteli jeden prvek a metoda se na tomto místě pozastaví, dokud si spotřebitel nevyžádá další. Příkaz **`yield break`** posloupnost ukončí, aniž by se došlo na konec metody. V ukázce jej využijeme k tomu, aby metoda skončila po zadaném počtu stránek, přestože některá stahování ještě běží. Pořadí vypsaných adres se může při každém spuštění lišit, protože závisí na rychlosti serverů. Stejné příkazy `yield return` a `yield break` lze použít i v běžné (synchronní) metodě, která vrací `IEnumerable<T>`:
+
+```csharp
+static IEnumerable<int> SudaCisla(int limit)
+{
+    for (int i = 0; i <= limit; i += 2)
+    {
+        if (i > 10)
+        {
+            yield break;        // konec, i když limit nebyl dosažen
+        }
+
+        yield return i;
+    }
+}
+
+Console.WriteLine(string.Join(", ", SudaCisla(100)));   // 0, 2, 4, 6, 8, 10
+```
 
 ## ValueTask a ValueTask\<T>
 
@@ -102,7 +172,9 @@ Operace `pocet++` není nedělitelná: dvě úlohy mohou přečíst stejnou hodn
 
 Tyto asynchronní přístupy (lock, atomické operace, ...) však překračují rámec této studijní opory.
 
-todoai: doplň hint info s odkazem na další zdroje.
+{% hint style="info" %}
+Další informace najdete v dokumentaci Microsoft Learn: [Asynchronní programování](https://learn.microsoft.com/cs-cz/dotnet/csharp/asynchronous-programming/), [Vlákna a synchronizace](https://learn.microsoft.com/cs-cz/dotnet/standard/threading/) a [Paralelní programování](https://learn.microsoft.com/cs-cz/dotnet/standard/parallel-programming/).
+{% endhint %}
 
 ## Shrnutí
 

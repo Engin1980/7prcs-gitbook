@@ -32,7 +32,27 @@ class Kruh
 }
 ```
 
-todoai: k příkladu výše udělej vlastnosti R a k ní field \_R a ukaž expression body i na set/get.
+Výrazové tělo lze použít i u přístupových metod `get` a `set` vlastnosti, která má vlastní pole. V následující variantě třídy `Kruh` je hodnota poloměru uložena v poli `_R` a vlastnost `R` k němu přistupuje oběma způsoby.
+
+```csharp
+class Kruh
+{
+    private double _R;
+
+    public double R
+    {
+        get => _R;                                   // výrazové tělo čtení
+        set => _R = value >= 0 ? value : 0;          // výrazové tělo zápisu s kontrolou
+    }
+
+    public double Obsah => Math.PI * R * R;
+}
+
+var k = new Kruh { R = -5 };
+Console.WriteLine(k.R);       // 0, záporný poloměr jsme nepřijali
+```
+
+Zkrácený zápis je vhodný jen pro jednoduché přístupové metody. Pokud by kontrola měla více příkazů, je čitelnější klasické tělo se složenými závorkami. Klíčové slovo `value` je i zde hodnota přiřazovaná zvenčí.
 
 ## Required a init-only členy
 
@@ -74,7 +94,46 @@ class Osoba(string jmeno, int vek)
 }
 ```
 
-todoai: uveď příklad před a po. Myslím si, že v C# jde i varianta, že ty proměnné konstruktoru jsou viditelné v rámci celé třídy jak fields, tak ukaž i to.
+Pro srovnání uvádíme tutéž třídu zapsanou klasicky, s vlastním konstruktorem, a pak s primárním konstruktorem:
+
+```csharp
+// před: klasický konstruktor
+class OsobaKlasicka
+{
+    public string Jmeno { get; }
+    public int Vek { get; }
+
+    public OsobaKlasicka(string jmeno, int vek)
+    {
+        Jmeno = jmeno;
+        Vek = vek;
+    }
+}
+
+// po: primární konstruktor
+class Osoba(string jmeno, int vek)
+{
+    public string Jmeno { get; } = jmeno;
+    public int Vek { get; } = vek;
+}
+```
+
+Parametry primárního konstruktoru jsou dostupné v celém těle třídy, nejen v inicializátorech vlastností. Pokud je použijeme v metodě, kompilátor je uloží do skrytých **polí** a chovají se jako soukromé členy třídy. Nejsou ale veřejně viditelné a na rozdíl od polí `readonly` je lze měnit.
+
+```csharp
+class Citac(int zacatek)
+{
+    public int Dalsi() => zacatek++;                 // zacatek se chová jako pole třídy
+    public string Popis() => $"Příští hodnota: {zacatek}";
+}
+
+var c = new Citac(10);
+Console.WriteLine(c.Dalsi());    // 10
+Console.WriteLine(c.Popis());    // Příští hodnota: 11
+// Console.WriteLine(c.zacatek); // chyba kompilace, parametr není veřejný člen
+```
+
+Pokud potřebujeme z hodnoty veřejnou vlastnost, přiřadíme ji ve vlastnosti, jak jsme ukázali výše. V `record` vzniknou vlastnosti z parametrů primárního konstruktoru automaticky.
 
 ## File-scoped namespaces
 
@@ -103,7 +162,27 @@ public void PrintIt () {
 // zde již proměnná "soubor" neexistuje a připojený soubor je korektně uzavřen
 ```
 
-todoai: ukaž příklad using s blokem a pak tentýž bez bloku.
+Pro srovnání uvádíme zápis klasického příkazu `using` s blokem a pak stejný kód s deklarací `using`:
+
+```csharp
+// s blokem: prostředek se uvolní na konci bloku
+public void CtiRadek()
+{
+    using (var soubor = new StreamReader("data.txt"))
+    {
+        Console.WriteLine(soubor.ReadLine());
+    }   // zde se soubor uzavře
+}
+
+// bez bloku: prostředek se uvolní na konci metody
+public void CtiRadekKratce()
+{
+    using var soubor = new StreamReader("data.txt");
+    Console.WriteLine(soubor.ReadLine());
+}   // zde se soubor uzavře
+```
+
+Obě metody se chovají stejně. Deklarace ušetří jednu úroveň odsazení, ale prostředek se uvolní až na konci obsahujícího bloku, a ne dříve. Pokud potřebujeme uvolnit soubor dřív, než metoda skončí, použijeme blok.
 
 ## Alias directives
 

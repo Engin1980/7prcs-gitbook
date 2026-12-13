@@ -18,7 +18,21 @@ flowchart LR
     end
 ```
 
-todoai: nejde udělat nějaký jiný diagram, který hezky ukáže, jak se při čekání vlákno začne věnovat jiné práci a pak se zase vrací zpátky?
+Jak se při čekání vlákno věnuje jiné práci a pak se vrací, ukazuje časová osa komunikace mezi vláknem a operačním systémem.
+
+```mermaid
+sequenceDiagram
+    participant V as Vlákno programu
+    participant OS as Operační systém (síť, disk)
+    V->>OS: Zahájení operace (await)
+    Note over V: Vlákno se uvolní
+    V->>V: Jiná práce (obsluha okna, další požadavek)
+    OS-->>V: Operace hotová
+    Note over V: Naplánuje se pokračování za await
+    V->>V: Pokračování s výsledkem
+```
+
+V tomto schématu vlákno po zahájení operace nečeká. Může obsloužit jiné události nebo požadavky a po dokončení operace se vrátí a pokračuje příkazem za `await`.
 
 ## Blokující a neblokující operace
 
@@ -41,7 +55,20 @@ Samotný program pracuje s objektem **`Task`**, který představuje **slib výsl
 
 Kompilátor přepíše metodu s `await` na stavový automat, který se po dokončení úlohy znovu spustí tam, kde skončil. Díky tomu můžeme psát asynchronní kód lineárně.
 
-todoai: doplň do hintu info krátkou ukázku, jak se to jindy musí dělat jinak, například něco ve stylu rxjs.
+{% hint style="info" %}
+Model `async`/`await` není jediný způsob, jak s asynchronní prací zacházet. Starší kód v C# používal **zpětná volání** (*callbacks*), kdy se pokračování předávalo jako lambda a několik kroků za sebou se zanořovalo. Jiné jazyky používají **sliby** (`Promise` v JavaScriptu) nebo **reaktivní proudy** (knihovna RxJS, v .NET *Reactive Extensions*), kde se zpracování zapisuje jako řetěz operátorů. Stejný úkol, stažení dat a jejich zpracování, může v RxJS vypadat takto:
+
+```javascript
+from(fetch(adresa))
+  .pipe(
+    switchMap(odpoved => odpoved.text()),
+    map(text => text.length)
+  )
+  .subscribe(delka => console.log(delka));
+```
+
+V C# stejnou myšlenku zapíšeme lineárně: `string text = await klient.GetStringAsync(adresa); int delka = text.Length;`. Reaktivní styl se vyplatí hlavně tam, kde data přicházejí průběžně jako proud událostí.
+{% endhint %}
 
 ### Klíčová slova async a await
 
@@ -204,9 +231,67 @@ catch (InvalidOperationException ex)
 }
 ```
 
-Pokud čekáme pomocí `Task.WhenAll` a selže více úloh, `await` vyvolá první z výjimek a všechny ostatní jsou dostupné ve vlastnosti `Exception` úlohy.
+Pokud čekáme pomocí `Task.WhenAll` nebo `Task.WhenAny`, výjimky se chovají odlišně, což ukazují následující pododdíly.
 
-todoai: doplň jako pododdíly do tohoto podrobnější rozpis jak čekat a získávat výjimky při WhenAll a WhenAny.
+### Čekání a výjimky u Task.WhenAll
+
+`Task.WhenAll` dokončí až tehdy, když skončí **všechny** úlohy, a to i když některá z nich selže. Pokud selže víc úloh, `await` vyvolá jen první z výjimek, a to v pořadí, v jakém jsme úlohy předali. Všechny výjimky najdeme ve vlastnosti `Exception.InnerExceptions` úlohy, kterou `WhenAll` vrátil. Proto si úlohu před `await` uložíme do proměnné.
+
+```csharp
+static async Task SelhAsync(string nazev, int ms)
+{
+    await Task.Delay(ms);
+    throw new InvalidOperationException($"Chyba {nazev}");
+}
+
+Task vsechny = Task.WhenAll(SelhAsync("A", 100), SelhAsync("B", 200));
+
+try
+{
+    await vsechny;
+}
+catch (Exception ex)
+{
+    Console.WriteLine(ex.Message);                       // Chyba A, jen první výjimka
+
+    foreach (var vnitrni in vsechny.Exception!.InnerExceptions)
+    {
+        Console.WriteLine(vnitrni.Message);              // Chyba A, Chyba B
+    }
+}
+```
+
+`await` rozbalí z `AggregateException` první vnořenou výjimku, aby se kód choval podobně jako synchronní. Zdroj všech chyb najdeme až v proměnné `vsechny`. Pokud bychom na úlohu čekali synchronně pomocí `.Wait()` nebo `.Result`, dostali bychom přímo `AggregateException` se všemi chybami, ale takové čekání se v asynchronním kódu nedoporučuje.
+
+### Čekání a výjimky u Task.WhenAny
+
+`Task.WhenAny` dokončí, jakmile skončí **první** z úloh, a vrátí právě tuto úlohu. Sám výjimku nevyvolá, a to ani když první dokončená úloha selhala. Chyba je uložena v úloze a vyvolá se až při `await` na ní. Zbývající úlohy běží dál a jejich případné chyby nikdo nezpracuje, pokud na ně nepočkáme.
+
+```csharp
+static async Task<int> VratAsync(int hodnota, int ms)
+{
+    await Task.Delay(ms);
+    return hodnota;
+}
+
+Task<int> pomala = VratAsync(1, 500);
+Task prvni = await Task.WhenAny(pomala, SelhAsync("C", 100));
+
+Console.WriteLine(prvni.IsFaulted);    // True, výjimka zatím nebyla vyvolána
+
+try
+{
+    await prvni;                       // až teď se výjimka vyvolá
+}
+catch (InvalidOperationException ex)
+{
+    Console.WriteLine(ex.Message);     // Chyba C
+}
+
+await pomala;                          // dokončíme i ostatní úlohy
+```
+
+Obvyklý vzor je `WhenAny` použít v cyklu: vybereme dokončenou úlohu, zpracujeme ji (včetně `try`/`catch` okolo `await`), odebereme ze seznamu a znovu čekáme na zbývající. Tak zpracováváme výsledky v pořadí dokončení.
 
 ## Asynchronní metody v .NET knihovnách
 
@@ -228,9 +313,31 @@ Několik zásad se vyplatí dodržovat:
 * U dlouho trvajících operací nabídneme parametr `CancellationToken`.&#x20;
 * Nezávislé úlohy spouštíme souběžně pomocí `Task.WhenAll`.&#x20;
 * Také nepoužíváme `async`, pokud metoda nic neočekává: pro výsledek, který již známe, stačí `Task.FromResult(hodnota)`.&#x20;
-* `async` nezrychluje výpočet. Pomáhá, když program **čeká** na vnější zdroj, nikoli když **počítá**.
+* Samotné `async` a `await` nezrychlují výpočet. Pomáhají, když program **čeká** na vnější zdroj, nikoli když **počítá**.
 
-todoai: ověř to s tím nezrychlením výpočtu. já měl za to, že když spustím 4 výpočetně náročné úlohy a mám 4 jádra, tak to poběží paralelně a jsem rychlejší. případně oprav a klidně popiš podrobněji s tím, že parallení zpracování má svoje úskalí a překračuje rozsah této opory (žádné vysvětlování `lock`).
+Poslední bod je častým zdrojem nedorozumění, a proto jej rozvedeme. Klíčová slova `async` a `await` zajišťují, že vlákno **nečeká zbytečně**. Pokud ale metoda jen počítá, vlákno žádné čekání nemá a `async` nemá co ušetřit: výpočet na jednom vlákně trvá stejně dlouho, ať je metoda označena `async`, či ne. S použitím asynchronních přístupů však můžeme výpočetně náročnou práci **rozdělit na více nezávislých úloh** a každou spustíme na vlastním vlákně, například pomocí `Task.Run`, mohou na čtyřech jádrech běžet skutečně současně a celek bude zhruba čtyřikrát rychlejší. Zrychlení tedy nepřináší `async`, ale **paralelismus**, tedy současné provádění na více jádrech.
+
+```csharp
+using System.Diagnostics;
+
+static long Spocti(int n)
+{
+    long soucet = 0;
+    for (int i = 0; i < n; i++) soucet += i % 7;
+    return soucet;
+}
+
+var casovac = Stopwatch.StartNew();
+for (int i = 0; i < 4; i++) Spocti(300_000_000);        // čtyři výpočty po sobě
+Console.WriteLine($"Postupně: {casovac.ElapsedMilliseconds} ms");
+
+casovac.Restart();
+var ulohy = Enumerable.Range(0, 4).Select(_ => Task.Run(() => Spocti(300_000_000)));
+await Task.WhenAll(ulohy);                              // čtyři výpočty současně
+Console.WriteLine($"Paralelně: {casovac.ElapsedMilliseconds} ms");
+```
+
+Na počítači se čtyřmi volnými jádry bude druhá varianta zhruba čtyřikrát rychlejší, přesné časy závisí na procesoru. Zrychlení nikdy nebývá dokonalé: jádra sdílejí paměť a procesor také obsluhuje jiné programy, takže běh se přibližuje ideálu jen u úloh, které na sobě nezávisejí. Paralelní zpracování má navíc svoje úskalí, zejména když úlohy sdílejí společná data, protože hrozí chybné výsledky při současném zápisu. Tato problematika překračuje rozsah této opory, a proto ji zde dále nerozebíráme. Základní rizika jsou stručně popsána v [rozšiřující části](asynchronni-programovani-rozsireni.md).
 
 ## Shrnutí
 

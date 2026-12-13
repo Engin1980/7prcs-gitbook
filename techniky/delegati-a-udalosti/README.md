@@ -102,7 +102,34 @@ Func<double> nahodne = () => Random.Shared.NextDouble();
 
 Delegáty `Action` a `Func` využívá například LINQ: parametr metody `Where` je ve skutečnosti `Func<T, bool>`.
 
-todoai: tady připiš podrobnější vysvětlení Action a Func s popisem jejich parametrů a variant.
+Oba delegáty existují v mnoha **variantách** podle počtu parametrů. Typové parametry vždy uvádějí typy vstupů a u `Func` na posledním místě navíc typ výsledku. Následující tabulka ukazuje nejčastější tvary.
+
+| Delegát | Parametry | Návratová hodnota | Odpovídá metodě |
+| --- | --- | --- | --- |
+| `Action` | žádné | žádná (`void`) | `void M()` |
+| `Action<T>` | jeden typu `T` | žádná | `void M(T a)` |
+| `Action<T1, T2>` | dva | žádná | `void M(T1 a, T2 b)` |
+| `Func<TResult>` | žádné | typu `TResult` | `TResult M()` |
+| `Func<T, TResult>` | jeden typu `T` | typu `TResult` | `TResult M(T a)` |
+| `Func<T1, T2, TResult>` | dva | typu `TResult` | `TResult M(T1 a, T2 b)` |
+
+Obě skupiny podporují až šestnáct vstupních parametrů. U `Func` je návratový typ vždy poslední typový parametr: `Func<int, string, bool>` představuje metodu s parametry `int` a `string`, která vrací `bool`. Pokud tedy metoda nic nevrací, použijeme `Action`, pokud vrací hodnotu, `Func`. Delegát `Func<T, bool>` je často používaný tvar **predikátu**, zatímco `Func<T, TVysledek>` slouží jako **selector**, tedy funkce vybírající nebo přepočítávající hodnotu.
+
+```csharp
+Action<string, int> opakuj = (text, kolikrat) =>
+{
+    for (int i = 0; i < kolikrat; i++) Console.Write(text);
+    Console.WriteLine();
+};
+opakuj("ab", 3);                                  // ababab
+
+Func<string, int, bool> jeDelsi = (text, delka) => text.Length > delka;
+Console.WriteLine(jeDelsi("Praha", 3));           // True
+
+Func<int, int> absolutni = Math.Abs;         // lze přiřadit i pojmenovanou metodu
+```
+
+Poslední řádek ukazuje, že `Action` a `Func` nejsou omezeny na lambdy: přiřadit lze libovolnou metodu s odpovídajícím podpisem. Výhodou těchto delegátů je, že nemusíme deklarovat vlastní typ `delegate` pro každý podpis. Vlastní delegát volíme hlavně tehdy, když chceme typu dát výstižný název nebo používáme parametry `ref` či `out`.
 
 ### Predikát Predicate\<T>
 
