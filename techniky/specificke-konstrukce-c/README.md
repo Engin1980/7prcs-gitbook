@@ -46,6 +46,10 @@ var (jmeno, _) = osoba;    // druhý prvek ignorujeme
 
 Rozkladu lze podrobit i vlastní typ, pokud mu přidáme metodu `Deconstruct`. Poziční záznamy ji mají automaticky, jak jsme viděli v kapitole o záznamech.
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [N-tice (value tuples)](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/builtin-types/value-tuples).
+{% endhint %}
+
 ## Null handling
 
 Hodnota `null` je zdrojem častých chyb, a proto C# nabízí několik operátorů, které s ní pracují stručně a bezpečně.
@@ -151,6 +155,10 @@ int delka = vstup!.Length;   // slibujeme kompilátoru, že vstup není null
 Důvodem použití tohoto operátoru je zejména u typů, kdy nám instance naplňuje třetí strana (například nějaká knihovna), my víme, že hodnota nebude null, ale z našeho kontextu nejsme schopni zajistit kontrolu.
 {% endhint %}
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Operátor ??, ??=](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/null-coalescing-operator), [Operátory ?. a ?[]](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/member-access-operators), [Nullable reference types](https://learn.microsoft.com/cs-cz/dotnet/csharp/nullable-references).
+{% endhint %}
+
 ## Operátor nameof
 
 Operátor **`nameof`** vrátí název proměnné, typu nebo členu jako text, který kompilátor ověří. Při přejmenování se proto změní spolu s kódem, na rozdíl od textu napsaného ručně. Využívá se u zpráv výjimek a při propojení vlastností.
@@ -163,6 +171,10 @@ static void Pozdrav(string jmeno)
 }
 Console.WriteLine(nameof(Console.WriteLine));   // WriteLine
 ```
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Operátor nameof](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/nameof).
+{% endhint %}
 
 ## Operátor typeof a GetType()
 
@@ -177,6 +189,10 @@ Console.WriteLine(o.GetType().Name);      // String
 ```
 
 Typy jsou základem reflexe, tedy zjišťování informací o typech za běhu, kterou zde podrobně rozebírat nebudeme.
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Operátor typeof](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/type-testing-and-cast), [Metoda Object.GetType](https://learn.microsoft.com/cs-cz/dotnet/api/system.object.gettype).
+{% endhint %}
 
 ## Přetěžování operátorů, implicitní a explicitní typování
 
@@ -234,6 +250,10 @@ Operátory porovnání se přetěžují vždy po dvojicích: kdo definuje `==`, 
 
 Konverzní operátory mají zvláštní zápis, protože místo symbolu nesou název cílového typu a klíčové slovo `implicit` nebo `explicit`, jak jsme viděli v ukázce výše. Přesný výčet najdeme v [dokumentaci přetížení operátorů](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/operator-overloading).
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Přetěžování operátorů](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/operator-overloading), [Uživatelem definované konverze](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/user-defined-conversion-operators).
+{% endhint %}
+
 ## Klíčové slovo var a implicitní typování
 
 Klíčové slovo **`var`** nechá kompilátor odvodit typ lokální proměnné z přiřazené hodnoty. Typ je přitom určen už při překladu a dále se nemění, proto nejde o dynamické typování. Hodí se u dlouhých názvů typů a u anonymních typů.
@@ -250,6 +270,10 @@ Doporučujeme používat `var` tam, kde je typ zřejmý z pravé strany, a jinde
 Je třeba si uvědomit, že `var` zachovává typovou bezpenčost. Typ proměnné je známý a jasně daný, jen se odvozuje v době kompilace z kontextu.
 
 Je to rozdíl oproti kličovému slovu `dynamic` (které zde v opoře neuvádíme) a do kterého obecně lze vložit cokoliv.
+{% endhint %}
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Implicitně typované lokální proměnné](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/statements/declarations).
 {% endhint %}
 
 ## Extension Methods
@@ -290,6 +314,10 @@ Console.WriteLine(vstup.JePrazdny());   // True, metoda funguje i na null
 ```
 
 Ukázka využívá poslední bod: protože `JePrazdny` je statická metoda, `null` ji nezastaví. Takové chování je pro metodu, kterou jsme tak navrhli, užitečné, ale pro jiné metody může být překvapivé.
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Rozšiřující metody](https://learn.microsoft.com/cs-cz/dotnet/csharp/programming-guide/classes-and-structs/extension-methods).
+{% endhint %}
 
 ## In, out a ref parametry, Params collections
 
@@ -333,6 +361,10 @@ Console.WriteLine(Soucet());             // 0
 Parametry `ref`, `out` a `in` nelze použít v metodách označených `async` ani v iterátorech (`yield return`). Důvodem je, že asynchronní metoda se po `await` může obnovit později a na jiném vlákně, ale odkaz na proměnnou na zásobníku volajícího by v té době už nemusel být platný. Proto se těmto parametrům v moderním kódu snažíme vyhýbat a výsledky vracíme návratovou hodnotou, nejčastěji n-ticí nebo malým záznamem (`record`). Například místo `bool ZkusDelit(int a, int b, out int vysledek)` zvolíme `(bool Uspech, int Vysledek) ZkusDelit(int a, int b)`. Jak se `async` metody chovají, vysvětluje kapitola [Asynchronní programování](../asynchronni-programovani/README.md).
 {% endhint %}
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Parametry metod (ref, out, in, params)](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/keywords/method-parameters).
+{% endhint %}
+
 ## Object a collection initializers
 
 **Inicializátor objektu** nastaví vlastnosti hned při vytvoření objektu ve složených závorkách. **Inicializátor kolekce** naplní kolekci prvky. Obojí zkracuje zápis.
@@ -347,6 +379,10 @@ var slovnik = new Dictionary<string, int>
     ["dva"] = 2
 };
 ```
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Inicializátory objektů a kolekcí](https://learn.microsoft.com/cs-cz/dotnet/csharp/programming-guide/classes-and-structs/object-and-collection-initializers).
+{% endhint %}
 
 ## Indexery
 
@@ -368,6 +404,10 @@ var t = new Tydenni();
 Console.WriteLine(t[2]);   // St
 ```
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Indexery](https://learn.microsoft.com/cs-cz/dotnet/csharp/programming-guide/indexers/).
+{% endhint %}
+
 ## Index a Range operátory
 
 Operátor **`^`** (index od konce) označuje pozici od konce kolekce, takže `^1` je poslední prvek. Operátor **`..`** (rozsah) vybere souvislou část. Rozsah zahrnuje začátek a vylučuje konec.
@@ -383,6 +423,10 @@ Console.WriteLine(string.Join(",", pole[^2..]));     // 40,50
 string s = "Programování";
 Console.WriteLine(s[..7]);                           // Program
 ```
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Indexy a rozsahy](https://learn.microsoft.com/cs-cz/dotnet/csharp/tutorials/ranges-indexes).
+{% endhint %}
 
 ## Pattern matching
 
@@ -434,6 +478,10 @@ if (o is not string)
     Console.WriteLine("Není to text.");
 }
 ```
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Pattern matching](https://learn.microsoft.com/cs-cz/dotnet/csharp/fundamentals/functional/pattern-matching), [Výrazy a příkazy switch](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/switch-expression).
+{% endhint %}
 
 ## Generické typy a metody
 
@@ -559,6 +607,10 @@ Action<Pes> akcePsa = akce;           // kontravariance, platí díky in T
 ```
 
 Třída `List<T>` variance nepodporuje, protože T se u ní vrací i přijímá. Variance je pokročilé téma, jehož důsledky uvidíme spíš při čtení cizího kódu než při psaní vlastního.
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Generika](https://learn.microsoft.com/cs-cz/dotnet/csharp/fundamentals/types/generics), [Omezení typových parametrů](https://learn.microsoft.com/cs-cz/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters), [Kovariance a kontravariance](https://learn.microsoft.com/cs-cz/dotnet/csharp/programming-guide/concepts/covariance-contravariance/).
+{% endhint %}
 
 ## Shrnutí
 

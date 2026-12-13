@@ -19,6 +19,10 @@ static int SoucetCtvercu(int[] cisla)
 }
 ```
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Lokální funkce](https://learn.microsoft.com/cs-cz/dotnet/csharp/programming-guide/classes-and-structs/local-functions).
+{% endhint %}
+
 ## Expression-bodied members
 
 Členy, jejichž tělo je jediný výraz, lze zapsat pomocí `=>` místo složených závorek. Platí pro metody, vlastnosti, konstruktory i indexery.
@@ -54,6 +58,10 @@ Console.WriteLine(k.R);       // 0, záporný poloměr jsme nepřijali
 
 Zkrácený zápis je vhodný jen pro jednoduché přístupové metody. Pokud by kontrola měla více příkazů, je čitelnější klasické tělo se složenými závorkami. Klíčové slovo `value` je i zde hodnota přiřazovaná zvenčí.
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Členy s výrazovým tělem](https://learn.microsoft.com/cs-cz/dotnet/csharp/programming-guide/statements-expressions-operators/expression-bodied-members).
+{% endhint %}
+
 ## Required a init-only členy
 
 Modifikátor **`required`** vynutí, aby byl člen nastaven při vytváření objektu. V kombinaci s `init` tak zajistí povinné a po vytvoření neměnné vlastnosti.
@@ -69,6 +77,10 @@ var u = new Uzivatel { Login = "eva" };
 // var chyba = new Uzivatel();   // chyba kompilace, chybí Login
 ```
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Modifikátor required](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/keywords/required), [Přístupová metoda init](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/keywords/init).
+{% endhint %}
+
 ## Property patterns
 
 **Vzor vlastností** porovnává hodnoty vlastností objektu přímo ve vzoru.
@@ -81,6 +93,10 @@ static string Typ(Uzivatel u) => u switch
     _ => "externí"
 };
 ```
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Vzory vlastností](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/patterns).
+{% endhint %}
 
 ## Primary constructors
 
@@ -135,6 +151,10 @@ Console.WriteLine(c.Popis());    // Příští hodnota: 11
 
 Pokud potřebujeme z hodnoty veřejnou vlastnost, přiřadíme ji ve vlastnosti, jak jsme ukázali výše. V `record` vzniknou vlastnosti z parametrů primárního konstruktoru automaticky.
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Primární konstruktory](https://learn.microsoft.com/cs-cz/dotnet/csharp/whats-new/tutorials/primary-constructors).
+{% endhint %}
+
 ## File-scoped namespaces
 
 Zápis `namespace Projekt;` bez složených závorek platí pro celý soubor a ušetří jednu úroveň odsazení.
@@ -145,9 +165,17 @@ namespace MojeAplikace;
 class Program { }
 ```
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Klíčové slovo namespace](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/keywords/namespace).
+{% endhint %}
+
 ## Global using directives
 
 Příkaz `global using System.Text;` v libovolném souboru zpřístupní jmenný prostor v celém projektu. Šablony projektů používají _implicit usings_, které jsou jejich automatickou verzí.
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Direktiva using](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/keywords/using-directive).
+{% endhint %}
 
 ## Using declarations
 
@@ -184,6 +212,10 @@ public void CtiRadekKratce()
 
 Obě metody se chovají stejně. Deklarace ušetří jednu úroveň odsazení, ale prostředek se uvolní až na konci obsahujícího bloku, a ne dříve. Pokud potřebujeme uvolnit soubor dřív, než metoda skončí, použijeme blok.
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Příkaz a deklarace using](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/statements/using).
+{% endhint %}
+
 ## Alias directives
 
 Klíčové slovo `using` lze použít i k vytvoření **aliasu** pro dlouhý název typu nebo jmenný prostor.
@@ -196,6 +228,10 @@ Seznam s = new();
 Bod b = (1, 2);
 ```
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Direktiva using a aliasy](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/keywords/using-directive).
+{% endhint %}
+
 ## Partial classes, partial methods a partial properties
 
 Klíčové slovo **`partial`** dovoluje rozdělit definici typu mezi více souborů. Využívá se zejména u automaticky generovaného kódu, například u formulářů ve WinForms, kdy jeden soubor generuje návrhář a druhý píše programátor. Metody a vlastnosti lze deklarovat v jednom souboru a implementovat v druhém. Kompilátor potom při zpracován oba/všechny soubory složí do jedné deklarace typu.
@@ -207,6 +243,10 @@ partial class Osoba { public string Jmeno { get; set; } = ""; }
 // soubor Osoba.Chovani.cs
 partial class Osoba { public void Pozdrav() => Console.WriteLine(Jmeno); }
 ```
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Částečné typy](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/keywords/partial-type), [Částečné členy](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/keywords/partial-member).
+{% endhint %}
 
 ## Ref returns a ref locals
 
@@ -221,6 +261,10 @@ prvek = 99;
 Console.WriteLine(data[1]);   // 99
 ```
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Návratové hodnoty ref a lokální proměnné ref](https://learn.microsoft.com/cs-cz/dotnet/csharp/programming-guide/classes-and-structs/ref-returns).
+{% endhint %}
+
 ## Klíčové slovo dynamic
 
 Proměnná typu **`dynamic`** obchází kontrolu typů při překladu a všechny členy se vyhodnocují až za běhu. Pokud člen neexistuje, nastane výjimka za běhu. Používá se při spolupráci s dynamickými jazyky nebo COM, jinak se mu vyhýbáme, protože přicházíme o výhody statického typování.
@@ -231,6 +275,10 @@ Console.WriteLine(x.Length);   // 4, ověří se za běhu
 x = 42;
 Console.WriteLine(x + 1);      // 43
 ```
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Použití typu dynamic](https://learn.microsoft.com/cs-cz/dotnet/csharp/advanced-topics/interop/using-type-dynamic).
+{% endhint %}
 
 ## Discard operator (\_)
 
@@ -244,6 +292,10 @@ if (int.TryParse("123", out _))
 var (nazev, _) = ("Eva", 30);
 ```
 
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Discards](https://learn.microsoft.com/cs-cz/dotnet/csharp/fundamentals/functional/discards).
+{% endhint %}
+
 ## Target-typed new expressions
 
 Pokud je typ znám z kontextu, lze jej za `new` vynechat.
@@ -252,6 +304,10 @@ Pokud je typ znám z kontextu, lze jej za `new` vynechat.
 List<string> seznam = new();
 Osoba o = new() { Jmeno = "Eva" };
 ```
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Operátor new](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/new-operator).
+{% endhint %}
 
 ## Default literals a default expressions
 
@@ -264,6 +320,10 @@ var b = default(DateTime);    // 1. 1. 0001
 ```
 
 Použív se často u generických typů, v nichž chceme vytvořit instanci od generického parametru `T` , u kterého v době psaní kód neznáme konkrétní typ.
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Operátor default](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/operators/default).
+{% endhint %}
 
 ## Caller Information Attributes
 
@@ -279,6 +339,10 @@ static void Loguj(string zprava,
 ```
 
 Atributy jsou ve jmenném prostoru `System.Runtime.CompilerServices`. Při volání `Loguj("Start")` z metody `Main` se vypíše například `Main:12 Start`.
+
+{% hint style="info" %}
+Více informací najdete v dokumentaci Microsoft Learn: [Atributy Caller Information](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/attributes/caller-information).
+{% endhint %}
 
 ## Shrnutí
 
