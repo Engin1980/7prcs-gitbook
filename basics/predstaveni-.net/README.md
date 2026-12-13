@@ -6,12 +6,22 @@ Při tvorbě aplikací nestačí znát jen programovací jazyk. Potřebujeme tak
 
 Platforma .NET vznikla na přelomu tisíciletí ve společnosti Microsoft. První verze **.NET Framework** vyšla v roce 2002 a měla být odpovědí na rostoucí význam webových aplikací a na konkurenci platformy Java. Přinesla společné běhové prostředí, rozsáhlou knihovnu tříd a nový jazyk C#. Po dlouhou dobu byla určena pouze pro operační systém Windows.
 
-Postupem času se ukázalo, že vázanost na Windows je omezením. Svět se přesunul k serverům s Linuxem, kontejnerům, cloudu a mobilním zařízením. Microsoft proto kolem roku 2016 představil **.NET Core**, nově napsanou, otevřenou (_open source_) a multiplatformní variantu, která běží na Windows, Linuxu i macOS. Od verze 5 se tato větev jmenuje jednoduše **.NET** a stala se hlavní linií vývoje. Původní .NET Framework zůstává jen jako starší platforma, která se udržuje kvůli existujícím aplikacím, ale už se výrazně nerozvíjí. Vývoj shrnuje následující schéma.
+Postupem času se ukázalo, že vázanost na Windows je omezením. Svět se přesunul k serverům s Linuxem, kontejnerům, cloudu a mobilním zařízením. Microsoft proto kolem roku 2016 představil **.NET Core**, nově napsanou, otevřenou (_open source_) a multiplatformní variantu, která běží na Windows, Linuxu i macOS. Od verze 5 se tato větev jmenuje jednoduše **.NET** a stala se hlavní linií vývoje. Původní .NET Framework zůstává jen jako starší platforma, která se udržuje kvůli existujícím aplikacím, ale už se výrazně nerozvíjí. Vývoj a nejdůležitější vydané verze shrnuje následující časová osa.
 
 ```mermaid
-flowchart LR
-    A[".NET Framework (od 2002, pouze Windows)"] --> B[".NET Core (od 2016, multiplatformní, open source)"] --> C[".NET 5 a novější (sjednocená platforma)"]
-    A -.->|"udržuje se, nerozvíjí"| D["Starší aplikace"]
+timeline
+    title Vývoj platformy .NET
+    2002 : .NET Framework 1.0 : pouze Windows
+    2005 : .NET Framework 2.0
+    2007 : .NET Framework 3.5
+    2010 : .NET Framework 4.0
+    2016 : .NET Core 1.0 : multiplatformní, open source
+    2019 : .NET Framework 4.8 : poslední verze Frameworku
+         : .NET Core 3.1
+    2020 : .NET 5 : sjednocená platforma
+    2021 : .NET 6 (LTS)
+    2023 : .NET 8 (LTS)
+    2025 : .NET 10 (LTS)
 ```
 
 ## Co je .NET a k čemu slouží
