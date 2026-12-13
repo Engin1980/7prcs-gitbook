@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Datový typ String“, oddíl „Neměnnost typu String, StringBuilder“
+// Ukázka z kapitoly „Datový typ String“, oddíl „Escape sekvence“
 // Zdroj: datove-typy/string/README.md
 using System.Globalization;
 using System.Text;
@@ -10,12 +10,12 @@ namespace Kap08.Priklad13;
 
 public static class Priklad
 {
-    public const string Popis = "Neměnnost typu String, StringBuilder (README.md)";
+    public const string Popis = "Escape sekvence (README.md)";
 
     public static async Task Spustit()
     {
-        string s = "ahoj";
-        s.ToUpper();                 // výsledek se zahodí, s zůstává "ahoj"
-        s = s.ToUpper();             // správně, s je teď "AHOJ"
+        Console.WriteLine("Řádek 1\nŘádek 2");
+        Console.WriteLine("Řekl: \"Ahoj\"");
+        Console.WriteLine("Cesta: C:\\Data");
     }
 }

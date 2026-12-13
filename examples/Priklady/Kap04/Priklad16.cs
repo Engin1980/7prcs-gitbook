@@ -1,5 +1,5 @@
-// Ukázka z kapitoly „Datové typy v C#“, oddíl „Checked a unchecked konverze (checked, unchecked)“
-// Zdroj: datove-typy/datove-typy-v-c/datove-typy-v-c-rozsireni.md
+// Ukázka z kapitoly „Datové typy v C#“, oddíl „Konstantní a readonly členy“
+// Zdroj: datove-typy/datove-typy-v-c/README.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,21 +8,24 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad16;
 
+class Circle
+{
+    public const double Pi = 3.14159;    // konstanta
+    public readonly double Radius;      // nastavitelné jen v konstruktoru
+
+    public Circle(double radius)
+    {
+        Radius = radius;
+    }
+}
+
 public static class Priklad
 {
-    public const string Popis = "Checked a unchecked konverze (checked, unchecked) (datove-typy-v-c-rozsireni.md)";
+    public const string Popis = "Konstantní a readonly členy (README.md)";
 
-    public static async Task Spustit()
+    public static Task Spustit()
     {
-        int large = int.MaxValue;
-
-        try
-        {
-            int result = checked(large + 1);
-        }
-        catch (OverflowException)
-        {
-            Console.WriteLine("Došlo k přetečení.");
-        }
+        Console.WriteLine("Tato ukázka obsahuje pouze deklarace typů, nic se nevypisuje.");
+        return Task.CompletedTask;
     }
 }

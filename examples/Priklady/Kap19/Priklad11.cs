@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Správné uvolňování prostředků pomocí using“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „Zpracování výjimek při práci se soubory“
 // Zdroj: datove-typy/prace-se-soubory/README.md
 using System.Globalization;
 using System.Text;
@@ -10,16 +10,26 @@ namespace Kap19.Priklad11;
 
 public static class Priklad
 {
-    public const string Popis = "Správné uvolňování prostředků pomocí using (README.md)";
+    public const string Popis = "Zpracování výjimek při práci se soubory (README.md)";
 
     public static async Task Spustit()
     {
-        using (var writer = new StreamWriter("a.txt"))
+        try
         {
-            writer.WriteLine("Ahoj");
-        }   // zde se soubor uzavře
-
-        using var reader = new StreamReader("a.txt");   // uzavře se na konci metody
-        Console.WriteLine(reader.ReadToEnd());
+            string text = File.ReadAllText("neexistuje.txt");
+            Console.WriteLine(text);
+        }
+        catch (FileNotFoundException)
+        {
+            Console.WriteLine("Soubor nebyl nalezen.");
+        }
+        catch (UnauthorizedAccessException)
+        {
+            Console.WriteLine("Nemáte oprávnění číst soubor.");
+        }
+        catch (IOException ex)
+        {
+            Console.WriteLine($"Chyba při práci se souborem: {ex.Message}");
+        }
     }
 }

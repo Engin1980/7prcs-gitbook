@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Datový typ String“, oddíl „Escape sekvence“
+// Ukázka z kapitoly „Datový typ String“, oddíl „Formátování řetězců“
 // Zdroj: datove-typy/string/README.md
 using System.Globalization;
 using System.Text;
@@ -10,12 +10,15 @@ namespace Kap08.Priklad12;
 
 public static class Priklad
 {
-    public const string Popis = "Escape sekvence (README.md)";
+    public const string Popis = "Formátování řetězců (README.md)";
 
     public static async Task Spustit()
     {
-        Console.WriteLine("Řádek 1\nŘádek 2");
-        Console.WriteLine("Řekl: \"Ahoj\"");
-        Console.WriteLine("Cesta: C:\\Data");
+        double price = 1234.5678;
+        Console.WriteLine($"{price:F2}");       // 1234,57 (dvě desetinná místa)
+        Console.WriteLine($"{price:N0}");       // 1 235 (oddělené tisíce)
+        Console.WriteLine($"{0.256:P1}");      // 25,6 % (procenta)
+        Console.WriteLine($"[{"Eva",8}]");     // [     Eva] (zarovnání doprava)
+        Console.WriteLine($"[{"Eva",-8}]");    // [Eva     ] (zarovnání doleva)
     }
 }

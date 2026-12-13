@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Datové typy v C#“, oddíl „Statické metody, vlastnosti a pole“
-// Zdroj: datove-typy/datove-typy-v-c/README.md
+// Ukázka z kapitoly „Datové typy v C#“, oddíl „Vlastnosti, getter a setter“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,24 +9,20 @@ namespace Kap04.Priklad12;
 
 class Counter
 {
-    public static int Created { get; private set; }
+    public int Value { get; private set; }    // čtení všude, zápis jen uvnitř třídy
 
-    public Counter()
-    {
-        Created++;
-    }
-
-    public static string Description() => $"Vytvořeno objektů: {Created}";
+    public void Increase() => Value++;
 }
 
 public static class Priklad
 {
-    public const string Popis = "Statické metody, vlastnosti a pole (README.md)";
+    public const string Popis = "Vlastnosti, getter a setter";
 
     public static async Task Spustit()
     {
-        new Counter();
-        new Counter();
-        Console.WriteLine(Counter.Description());   // Vytvořeno objektů: 2
+        var p = new Counter();
+        p.Increase();
+        Console.WriteLine(p.Value);   // 1
+        // p.Value = 5;               // chyba kompilace, set je private
     }
 }

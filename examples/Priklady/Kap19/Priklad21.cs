@@ -1,29 +1,35 @@
 // Ukázka z kapitoly „Práce se soubory“, oddíl „System.Text.Json“
-// Zdroj: datove-typy/prace-se-soubory/prace-se-soubory-rozsireni.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
+using System.Xml.Serialization;
 
 namespace Kap19.Priklad21;
 
-record Person(string Name, int Age);
+public class Human
+{
+    public string Name { get; set; } = "";
+    public int Age { get; set; }
+}
 
 public static class Priklad
 {
-    public const string Popis = "System.Text.Json (prace-se-soubory-rozsireni.md)";
+    public const string Popis = "System.Text.Json";
 
     public static async Task Spustit()
     {
-        var person = new Person("Eva", 30);
-        var options = new JsonSerializerOptions { WriteIndented = true };
+        var human = new Human { Name = "Eva", Age = 30 };
+        var serializer = new XmlSerializer(typeof(Human));
 
-        string json = JsonSerializer.Serialize(person, options);
-        File.WriteAllText("osoba.json", json);
+        using (var writer = new StreamWriter("clovek.xml"))
+        {
+            serializer.Serialize(writer, human);
+        }
 
-        string loaded = File.ReadAllText("osoba.json");
-        Person? back = JsonSerializer.Deserialize<Person>(loaded);
-        Console.WriteLine(back?.Name);   // Eva
+        using var reader = new StreamReader("clovek.xml");
+        Human? loaded = (Human?)serializer.Deserialize(reader);
+        Console.WriteLine(loaded?.Name);   // Eva
     }
 }

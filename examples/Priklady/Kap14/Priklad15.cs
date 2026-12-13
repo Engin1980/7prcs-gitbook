@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „In, out a ref parametry, Params collections“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Klíčové slovo var a implicitní typování“
 // Zdroj: techniky/specificke-konstrukce-c/README.md
 using System.Globalization;
 using System.Text;
@@ -10,12 +10,12 @@ namespace Kap14.Priklad15;
 
 public static class Priklad
 {
-    public const string Popis = "In, out a ref parametry, Params collections (README.md)";
+    public const string Popis = "Klíčové slovo var a implicitní typování (README.md)";
 
     public static async Task Spustit()
     {
-        static int Sum(params int[] numbers) => numbers.Sum();
-        Console.WriteLine(Sum(1, 2, 3, 4));   // 10
-        Console.WriteLine(Sum());             // 0
+        var number = 42;                       // int
+        var list = new List<string>();      // List<string>
+        // number = "text";                    // chyba kompilace, number je int
     }
 }

@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Delegáti a události“, oddíl „Vztah mezi delegátem a událostí“
+// Ukázka z kapitoly „Delegáti a události“, oddíl „EventHandler a EventHandler\<TEventArgs\>“
 // Zdroj: techniky/delegati-a-udalosti/README.md
 using System.Globalization;
 using System.Text;
@@ -8,23 +8,30 @@ using System.Runtime.CompilerServices;
 
 namespace Kap16.Priklad11;
 
-class Publisher
+class TemperatureEventArgs : EventArgs
 {
-    public Action? Callback;          // zvenčí lze zavolat i přepsat
-    public event Action? Occurred;    // zvenčí jen +=, -=
+    public double Temperature { get; }
+    public TemperatureEventArgs(double temperature) => Temperature = temperature;
+}
+
+class Thermometer2
+{
+    public event EventHandler<TemperatureEventArgs>? TemperatureChanged;
+
+    public void Measure(double value)
+    {
+        TemperatureChanged?.Invoke(this, new TemperatureEventArgs(value));
+    }
 }
 
 public static class Priklad
 {
-    public const string Popis = "Vztah mezi delegátem a událostí (README.md)";
+    public const string Popis = "EventHandler a EventHandler<TEventArgs> (README.md)";
 
     public static async Task Spustit()
     {
-        var v = new Publisher();
-        v.Callback = () => { };               // přepíše všechny odběratele
-        v.Callback?.Invoke();                 // zvenčí možné
-        v.Occurred += () => { };              // povoleno
-        // v.Occurred = () => { };            // chyba kompilace
-        // v.Occurred?.Invoke();              // chyba kompilace
+        var t = new Thermometer2();
+        t.TemperatureChanged += (sender, e) => Console.WriteLine($"Nově {e.Temperature} °C");
+        t.Measure(22.5);   // Nově 22,5 °C
     }
 }

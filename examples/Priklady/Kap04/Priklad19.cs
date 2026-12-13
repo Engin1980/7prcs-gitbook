@@ -1,5 +1,5 @@
-// Ukázka z kapitoly „Datové typy v C#“, oddíl „Výčtové typy s příznaky (Flags)“
-// Zdroj: datove-typy/datove-typy-v-c/datove-typy-v-c-rozsireni.md
+// Ukázka z kapitoly „Datové typy v C#“, oddíl „Statické metody, vlastnosti a pole“
+// Zdroj: datove-typy/datove-typy-v-c/README.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,25 +8,26 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad19;
 
-[Flags]
-enum Permissions
+class Counter
 {
-    None = 0,
-    Read = 1,
-    Write = 2,
-    StartedAt = 4
+    public static int Created { get; private set; }
+
+    public Counter()
+    {
+        Created++;
+    }
+
+    public static string Description() => $"Vytvořeno objektů: {Created}";
 }
 
 public static class Priklad
 {
-    public const string Popis = "Výčtové typy s příznaky (Flags) (datove-typy-v-c-rozsireni.md)";
+    public const string Popis = "Statické metody, vlastnosti a pole (README.md)";
 
     public static async Task Spustit()
     {
-        Permissions p = Permissions.Read | Permissions.Write;
-        Console.WriteLine(p);                         // Read, Write
-        Console.WriteLine(p.HasFlag(Permissions.Write));    // True
-        p &= ~Permissions.Write;                            // odebrání příznaku
-        Console.WriteLine(p);                         // Read
+        new Counter();
+        new Counter();
+        Console.WriteLine(Counter.Description());   // Vytvořeno objektů: 2
     }
 }

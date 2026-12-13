@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Datové typy v C#“, oddíl „Konstantní a readonly členy“
-// Zdroj: datove-typy/datove-typy-v-c/README.md
+// Ukázka z kapitoly „Datové typy v C#“, oddíl „Vlastnosti, getter a setter“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,24 +7,27 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad11;
 
-class Circle
+class Rectangle
 {
-    public const double Pi = 3.14159;    // konstanta
-    public readonly double Radius;      // nastavitelné jen v konstruktoru
+    public double Width { get; }                 // jen pro čtení
+    public double Height { get; }
+    public double Area => Width * Height;        // vypočtená, nemá pole
 
-    public Circle(double radius)
+    public double Password { set { /* uložíme hash */ } }   // jen pro zápis (výjimečné)
+
+    public Rectangle(double width, double height)
     {
-        Radius = radius;
+        Width = width;
+        Height = height;
     }
 }
 
 public static class Priklad
 {
-    public const string Popis = "Konstantní a readonly členy (README.md)";
+    public const string Popis = "Vlastnosti, getter a setter";
 
-    public static Task Spustit()
+    public static async Task Spustit()
     {
-        Console.WriteLine("Tato ukázka obsahuje pouze deklarace typů, nic se nevypisuje.");
-        return Task.CompletedTask;
+
     }
 }

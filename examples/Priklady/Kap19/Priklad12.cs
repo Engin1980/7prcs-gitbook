@@ -1,5 +1,5 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Zpracování výjimek při práci se soubory“
-// Zdroj: datove-typy/prace-se-soubory/README.md
+// Ukázka z kapitoly „Práce se soubory“, oddíl „Abstraktní třída Stream a její odvozené typy“
+// Zdroj: datove-typy/prace-se-soubory/prace-se-soubory-rozsireni.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,26 +10,17 @@ namespace Kap19.Priklad12;
 
 public static class Priklad
 {
-    public const string Popis = "Zpracování výjimek při práci se soubory (README.md)";
+    public const string Popis = "Abstraktní třída Stream a její odvozené typy (prace-se-soubory-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        try
+        static void WriteGreeting(Stream target)
         {
-            string text = File.ReadAllText("neexistuje.txt");
-            Console.WriteLine(text);
+            using var writer = new StreamWriter(target, leaveOpen: true);
+            writer.Write("Ahoj");
         }
-        catch (FileNotFoundException)
-        {
-            Console.WriteLine("Soubor nebyl nalezen.");
-        }
-        catch (UnauthorizedAccessException)
-        {
-            Console.WriteLine("Nemáte oprávnění číst soubor.");
-        }
-        catch (IOException ex)
-        {
-            Console.WriteLine($"Chyba při práci se souborem: {ex.Message}");
-        }
+
+        using var file = File.Create("pozdrav.txt");
+        WriteGreeting(file);
     }
 }

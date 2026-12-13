@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Práce s metadaty souborů“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „Kódování znaků (Encoding, UTF-8)“
 // Zdroj: datove-typy/prace-se-soubory/prace-se-soubory-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -10,14 +10,12 @@ namespace Kap19.Priklad19;
 
 public static class Priklad
 {
-    public const string Popis = "Práce s metadaty souborů (prace-se-soubory-rozsireni.md)";
+    public const string Popis = "Kódování znaků (Encoding, UTF-8) (prace-se-soubory-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        var info = new FileInfo("pozdrav.txt");
-        Console.WriteLine(info.Length);                         // velikost v bajtech
-        Console.WriteLine(info.CreationTime);                   // čas vytvoření
-        Console.WriteLine(info.IsReadOnly);                     // jen pro čtení?
-        Console.WriteLine(File.GetLastWriteTime("pozdrav.txt"));
+        File.WriteAllText("a.txt", "Příliš žluťoučký kůň", Encoding.UTF8);
+        string text = File.ReadAllText("a.txt", Encoding.UTF8);
+        Console.WriteLine(text);
     }
 }

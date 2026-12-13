@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Čtení a zápis binárních dat“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „File.ReadAllTextAsync a File.WriteAllTextAsync“
 // Zdroj: datove-typy/prace-se-soubory/prace-se-soubory-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -10,23 +10,15 @@ namespace Kap19.Priklad15;
 
 public static class Priklad
 {
-    public const string Popis = "Čtení a zápis binárních dat (prace-se-soubory-rozsireni.md)";
+    public const string Popis = "File.ReadAllTextAsync a File.WriteAllTextAsync (prace-se-soubory-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        using (var w = new BinaryWriter(File.Create("cisla.bin")))
-        {
-            w.Write(42);
-            w.Write(3.14);
-            w.Write("Eva");
-        }
+        await File.WriteAllTextAsync("zprava.txt", "Ahoj z asynchronního kódu");
+        string text = await File.ReadAllTextAsync("zprava.txt");
+        Console.WriteLine(text);
 
-        using (var r = new BinaryReader(File.OpenRead("cisla.bin")))
-        {
-            int a = r.ReadInt32();         // musí se číst ve stejném pořadí a typech
-            double b = r.ReadDouble();
-            string c = r.ReadString();
-            Console.WriteLine($"{a}, {b}, {c}");   // 42, 3,14, Eva
-        }
+        using var reader = new StreamReader("zprava.txt");
+        string? line = await reader.ReadLineAsync();
     }
 }

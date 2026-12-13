@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Operátor typeof a GetType()“
-// Zdroj: techniky/specificke-konstrukce-c/README.md
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Null-conditional operátor (?. a ?[])“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,14 +9,23 @@ namespace Kap14.Priklad09;
 
 public static class Priklad
 {
-    public const string Popis = "Operátor typeof a GetType() (README.md)";
+    public const string Popis = "Null-conditional operátor (?. a ?[])";
 
     public static async Task Spustit()
     {
-        object o = "text";
-        Console.WriteLine(typeof(string));        // System.String
-        Console.WriteLine(o.GetType());           // System.String, skutečný typ objektu
-        Console.WriteLine(o.GetType() == typeof(string));   // True
-        Console.WriteLine(o.GetType().Name);      // String
+        var person = new { Address = new { City = "Brno" } };
+        // bez operátoru ?.
+        string city1;
+        if (person != null && person.Address != null && person.Address.City != null)
+        {
+            city1 = person.Address.City.ToUpper();
+        }
+        else
+        {
+            city1 = "neuvedeno";
+        }
+
+        // s operátorem ?.
+        string city2 = person?.Address?.City?.ToUpper() ?? "neuvedeno";
     }
 }

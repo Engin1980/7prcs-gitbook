@@ -1,5 +1,5 @@
-// Ukázka z kapitoly „Datový typ String“, oddíl „StringComparison“
-// Zdroj: datove-typy/string/string-rozsireni.md
+// Ukázka z kapitoly „Datový typ String“, oddíl „Neměnnost typu String, StringBuilder“
+// Zdroj: datove-typy/string/README.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,13 +10,17 @@ namespace Kap08.Priklad15;
 
 public static class Priklad
 {
-    public const string Popis = "StringComparison (string-rozsireni.md)";
+    public const string Popis = "Neměnnost typu String, StringBuilder (README.md)";
 
     public static async Task Spustit()
     {
-        string a = "soubor.TXT";
-        Console.WriteLine(a.EndsWith(".txt"));                                  // False
-        Console.WriteLine(a.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)); // True
-        Console.WriteLine(a.IndexOf("TXT", StringComparison.Ordinal));          // 7
+        var sb = new StringBuilder();
+        for (int i = 1; i <= 5; i++)
+        {
+            sb.Append(i).Append(", ");
+        }
+        sb.Append("konec");
+        string result = sb.ToString();
+        Console.WriteLine(result);   // 1, 2, 3, 4, 5, konec
     }
 }

@@ -1,5 +1,5 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Required a init-only členy“
-// Zdroj: techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Omezení generických typů (where)“
+// Zdroj: techniky/specificke-konstrukce-c/README.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,19 +8,18 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad28;
 
-class User
-{
-    public required string Login { get; init; }
-    public string? Email { get; init; }
-}
-
 public static class Priklad
 {
-    public const string Popis = "Required a init-only členy (specificke-konstrukce-c-rozsireni.md)";
+    public const string Popis = "Omezení generických typů (where) (README.md)";
 
     public static async Task Spustit()
     {
-        var u = new User { Login = "eva" };
-        // var chyba = new User();   // chyba kompilace, chybí Login
+        static T Greater<T>(T a, T b) where T : IComparable<T>
+        {
+            return a.CompareTo(b) >= 0 ? a : b;
+        }
+
+        Console.WriteLine(Greater(3, 7));          // 7
+        Console.WriteLine(Greater("a", "b"));      // b
     }
 }

@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Třídy Stream a FileStream“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „Třídy StreamReader a StreamWriter“
 // Zdroj: datove-typy/prace-se-soubory/README.md
 using System.Globalization;
 using System.Text;
@@ -10,12 +10,23 @@ namespace Kap19.Priklad09;
 
 public static class Priklad
 {
-    public const string Popis = "Třídy Stream a FileStream (README.md)";
+    public const string Popis = "Třídy StreamReader a StreamWriter (README.md)";
 
     public static async Task Spustit()
     {
-        using var stream = new FileStream("data.bin", FileMode.Create, FileAccess.Write);
-        byte[] data = { 72, 101, 106 };
-        stream.Write(data, 0, data.Length);
+        using (var writer = new StreamWriter("log.txt"))
+        {
+            writer.WriteLine("První řádek");
+            writer.WriteLine("Druhý řádek");
+        }
+
+        using (var reader = new StreamReader("log.txt"))
+        {
+            string? line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                Console.WriteLine(line);
+            }
+        }
     }
 }

@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Delegáti a události“, oddíl „Zachycení proměnných (closures)“
+// Ukázka z kapitoly „Delegáti a události“, oddíl „Anonymní metody“
 // Zdroj: techniky/delegati-a-udalosti/delegati-a-udalosti-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -10,15 +10,14 @@ namespace Kap16.Priklad13;
 
 public static class Priklad
 {
-    public const string Popis = "Zachycení proměnných (closures) (delegati-a-udalosti-rozsireni.md)";
+    public const string Popis = "Anonymní metody (delegati-a-udalosti-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        int counter = 0;
-        Action increase = () => counter++;
+        Func<int, int> oldVersion = delegate (int x) { return x * 2; };
+        Func<int, int> newVersion = x => x * 2;
 
-        increase();
-        increase();
-        Console.WriteLine(counter);   // 2, lambda změnila původní proměnnou
+        Console.WriteLine(oldVersion(4));   // 8
+        Console.WriteLine(newVersion(4));    // 8
     }
 }

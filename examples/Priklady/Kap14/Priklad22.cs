@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Generické typy a metody“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Index a Range operátory“
 // Zdroj: techniky/specificke-konstrukce-c/README.md
 using System.Globalization;
 using System.Text;
@@ -8,27 +8,20 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad22;
 
-class Box<T>
-{
-    public T Content { get; set; } = default!;
-}
-
 public static class Priklad
 {
-    public const string Popis = "Generické typy a metody (README.md)";
+    public const string Popis = "Index a Range operátory (README.md)";
 
     public static async Task Spustit()
     {
-        static void Swap<T>(ref T a, ref T b)
-        {
-            (a, b) = (b, a);
-        }
+        int[] array = { 10, 20, 30, 40, 50 };
 
-        int x = 1, y = 2;
-        Swap(ref x, ref y);
-        Console.WriteLine($"{x}, {y}");   // 2, 1
+        Console.WriteLine(array[^1]);                         // 50
+        Console.WriteLine(string.Join(",", array[1..3]));     // 20,30
+        Console.WriteLine(string.Join(",", array[..2]));      // 10,20
+        Console.WriteLine(string.Join(",", array[^2..]));     // 40,50
 
-
-        var k = new Box<string> { Content = "dárek" };
+        string s = "Programování";
+        Console.WriteLine(s[..7]);                           // Program
     }
 }

@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Třídy FileInfo a DirectoryInfo“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „Vytváření a mazání souborů a adresářů“
 // Zdroj: datove-typy/prace-se-soubory/README.md
 using System.Globalization;
 using System.Text;
@@ -10,20 +10,15 @@ namespace Kap19.Priklad05;
 
 public static class Priklad
 {
-    public const string Popis = "Třídy FileInfo a DirectoryInfo (README.md)";
+    public const string Popis = "Vytváření a mazání souborů a adresářů (README.md)";
 
     public static async Task Spustit()
     {
-        var info = new FileInfo("pozdrav.txt");
+        Directory.CreateDirectory("temp");
+        File.WriteAllText(Path.Combine("temp", "a.txt"), "obsah");
 
-        if (info.Exists)
-        {
-            Console.WriteLine(info.Name);                 // pozdrav.txt
-            Console.WriteLine(info.Length);               // velikost v bajtech
-            Console.WriteLine(info.LastWriteTime);        // čas poslední změny
-        }
-
-        var folder = new DirectoryInfo("data");
-        Console.WriteLine(folder.GetFiles().Length);      // počet souborů ve složce
+        File.Delete(Path.Combine("temp", "a.txt"));
+        Directory.Delete("temp");                          // prázdnou složku
+        // Directory.Delete("temp", recursive: true);      // i s obsahem
     }
 }

@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Kódování znaků (Encoding, UTF-8)“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „System.Text.Json“
 // Zdroj: datove-typy/prace-se-soubory/prace-se-soubory-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -8,14 +8,22 @@ using System.Runtime.CompilerServices;
 
 namespace Kap19.Priklad20;
 
+record Person(string Name, int Age);
+
 public static class Priklad
 {
-    public const string Popis = "Kódování znaků (Encoding, UTF-8) (prace-se-soubory-rozsireni.md)";
+    public const string Popis = "System.Text.Json (prace-se-soubory-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        File.WriteAllText("a.txt", "Příliš žluťoučký kůň", Encoding.UTF8);
-        string text = File.ReadAllText("a.txt", Encoding.UTF8);
-        Console.WriteLine(text);
+        var person = new Person("Eva", 30);
+        var options = new JsonSerializerOptions { WriteIndented = true };
+
+        string json = JsonSerializer.Serialize(person, options);
+        File.WriteAllText("osoba.json", json);
+
+        string loaded = File.ReadAllText("osoba.json");
+        Person? back = JsonSerializer.Deserialize<Person>(loaded);
+        Console.WriteLine(back?.Name);   // Eva
     }
 }

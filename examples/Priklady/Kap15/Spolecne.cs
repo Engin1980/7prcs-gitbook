@@ -6,7 +6,7 @@ record Student(string Name, int Age, double Average);
 
 static class Data
 {
-    public static List<Student> Studenti() => new()
+    public static List<Student> Students() => new()
     {
         new("Eva", 20, 1.3),
         new("Jan", 22, 2.0),

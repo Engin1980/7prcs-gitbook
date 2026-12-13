@@ -1,21 +1,19 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Default literals a default expressions“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „File-scoped namespaces“
 // Zdroj: techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md
-using System.Globalization;
-using System.Text;
-using System.Diagnostics;
-using System.Text.Json;
-using System.Runtime.CompilerServices;
 
+// Zápis `namespace MyApp;` bez složených závorek platí pro celý file.
+// Tento soubor jej používá hned v následující řádce.
 namespace Kap14.Priklad39;
+
+class Program { }
 
 public static class Priklad
 {
-    public const string Popis = "Default literals a default expressions (specificke-konstrukce-c-rozsireni.md)";
+    public const string Popis = "File-scoped namespaces (specificke-konstrukce-c-rozsireni.md)";
 
-    public static async Task Spustit()
+    public static Task Spustit()
     {
-        int a = default;              // 0
-        string? s = default;          // null
-        var b = default(DateTime);    // 1. 1. 0001
+        Console.WriteLine("Tento soubor sám používá file-scoped namespace: " + typeof(Program).Namespace);
+        return Task.CompletedTask;
     }
 }

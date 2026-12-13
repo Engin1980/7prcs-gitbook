@@ -1,5 +1,5 @@
-// Ukázka z kapitoly „Datové typy v C#“, oddíl „Value equality a reference equality“
-// Zdroj: datove-typy/datove-typy-v-c/datove-typy-v-c-rozsireni.md
+// Ukázka z kapitoly „Datové typy v C#“, oddíl „Statické třídy a statický konstruktor“
+// Zdroj: datove-typy/datove-typy-v-c/README.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,21 +8,25 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad20;
 
-class Person { public string Name { get; set; } = ""; }
+static class MathHelper
+{
+    public static readonly double[] Powers;
+
+    static MathHelper()
+    {
+        Powers = new double[] { 1, 2, 4, 8 };
+    }
+
+    public static double Doubled(double x) => x * 2;
+}
 
 public static class Priklad
 {
-    public const string Popis = "Value equality a reference equality (datove-typy-v-c-rozsireni.md)";
+    public const string Popis = "Statické třídy a statický konstruktor (README.md)";
 
-    public static async Task Spustit()
+    public static Task Spustit()
     {
-        var o1 = new Person { Name = "Eva" };
-        var o2 = new Person { Name = "Eva" };
-        var o3 = o1;
-
-        Console.WriteLine(o1 == o2);                   // False, různé objekty
-        Console.WriteLine(o1 == o3);                   // True, stejná reference
-        Console.WriteLine(ReferenceEquals(o1, o2));    // False
-        Console.WriteLine(o1.Equals(o2));              // False, výchozí Equals srovnává reference
+        Console.WriteLine("Tato ukázka obsahuje pouze deklarace typů, nic se nevypisuje.");
+        return Task.CompletedTask;
     }
 }

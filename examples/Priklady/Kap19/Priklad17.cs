@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „FileSystemWatcher“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „Práce s cestami, relativními a absolutními adresami“
 // Zdroj: datove-typy/prace-se-soubory/prace-se-soubory-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -10,15 +10,13 @@ namespace Kap19.Priklad17;
 
 public static class Priklad
 {
-    public const string Popis = "FileSystemWatcher (prace-se-soubory-rozsireni.md)";
+    public const string Popis = "Práce s cestami, relativními a absolutními adresami (prace-se-soubory-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        using var watcher = new FileSystemWatcher("data", "*.txt");
-        watcher.Created += (s, e) => Console.WriteLine($"Nový soubor: {e.Name}");
-        watcher.Changed += (s, e) => Console.WriteLine($"Změněn: {e.Name}");
-        watcher.EnableRaisingEvents = true;
-
-        Console.ReadLine();    // program běží, dokud nestiskneme Enter
+        Console.WriteLine(Path.GetFullPath("data.txt"));
+        string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+        string settings = Path.Combine(appData, "MojeAplikace", "nastaveni.json");
+        Console.WriteLine(settings);
     }
 }

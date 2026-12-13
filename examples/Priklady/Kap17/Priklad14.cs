@@ -1,23 +1,33 @@
-// Ukázka z kapitoly „Asynchronní programování“, oddíl „Rizika paralelního vykonávání v asynchronních přístupech“
+// Ukázka z kapitoly „Asynchronní programování“, oddíl „SynchronizationContext“
 // Zdroj: techniky/asynchronni-programovani/asynchronni-programovani-rozsireni.md
-using System.Globalization;
-using System.Text;
-using System.Diagnostics;
-using System.Text.Json;
-using System.Runtime.CompilerServices;
+//
+// V kapitole je ukázka obslužné metody tlačítka ve WinForms. Konzolový projekt
+// WinForms nepoužívá, proto je ovládací prvek nahrazen jednoduchou třídou.
 
 namespace Kap17.Priklad14;
 
+class Popisek
+{
+    public string Text { get; set; } = "";
+}
+
 public static class Priklad
 {
-    public const string Popis = "Rizika paralelního vykonávání v asynchronních přístupech (asynchronni-programovani-rozsireni.md)";
+    public const string Popis = "SynchronizationContext (asynchronni-programovani-rozsireni.md)";
+
+    private static readonly Popisek label = new();
+
+    // v obslužné metodě tlačítka ve WinForms
+    private static async Task Button_Click(object? sender, EventArgs e)
+    {
+        string text = await File.ReadAllTextAsync("data.txt");
+        label.Text = text;     // ve WinForms bychom byli zpět na vlákně UI
+    }
 
     public static async Task Spustit()
     {
-        int count = 0;
-        var tasks = Enumerable.Range(0, 1000)
-            .Select(_ => Task.Run(() => count++));      // nebezpečné: souběh
-        await Task.WhenAll(tasks);
-        Console.WriteLine(count);                        // často méně než 1000
+        File.WriteAllText("data.txt", "Obsah souboru");
+        await Button_Click(null, EventArgs.Empty);
+        Console.WriteLine(label.Text);
     }
 }

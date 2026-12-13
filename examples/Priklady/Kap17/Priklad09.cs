@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Asynchronní programování“, oddíl „Asynchronní metody v .NET knihovnách“
-// Zdroj: techniky/asynchronni-programovani/README.md
+// Ukázka z kapitoly „Asynchronní programování“, oddíl „Čekání a výjimky u Task.WhenAll“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,13 +9,30 @@ namespace Kap17.Priklad09;
 
 public static class Priklad
 {
-    public const string Popis = "Asynchronní metody v .NET knihovnách (README.md)";
+    public const string Popis = "Čekání a výjimky u Task.WhenAll";
 
     public static async Task Spustit()
     {
-        File.WriteAllText("data.txt", "první řádek");
+        static async Task FailAsync(string title, int ms)
+        {
+            await Task.Delay(ms);
+            throw new InvalidOperationException($"Chyba {title}");
+        }
 
-        string text = await File.ReadAllTextAsync("data.txt");
-        Console.WriteLine(text.Length);
+        Task all = Task.WhenAll(FailAsync("A", 100), FailAsync("B", 200));
+
+        try
+        {
+            await all;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);                       // Chyba A, jen první výjimka
+
+            foreach (var inner in all.Exception!.InnerExceptions)
+            {
+                Console.WriteLine(inner.Message);              // Chyba A, Chyba B
+            }
+        }
     }
 }

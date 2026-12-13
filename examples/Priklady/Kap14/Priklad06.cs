@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Null-conditional operátor (?. a ?[])“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Operátor null-coalescing assignment (??=)“
 // Zdroj: techniky/specificke-konstrukce-c/README.md
 using System.Globalization;
 using System.Text;
@@ -10,15 +10,12 @@ namespace Kap14.Priklad06;
 
 public static class Priklad
 {
-    public const string Popis = "Null-conditional operátor (?. a ?[]) (README.md)";
+    public const string Popis = "Operátor null-coalescing assignment (??=) (README.md)";
 
     public static async Task Spustit()
     {
-        string? nickname = null;
-        int? length = nickname?.Length;          // null, nevznikne výjimka
-        Console.WriteLine(length ?? 0);           // 0
-
-        int[]? array = null;
-        int? first = array?[0];                   // null
+        string? text = null;
+        text ??= "výchozí";    // text je nyní "výchozí"
+        text ??= "jiná";       // beze změny, text už hodnotu má
     }
 }

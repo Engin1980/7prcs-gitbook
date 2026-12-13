@@ -1,24 +1,25 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Ref returns a ref locals“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Property patterns“
 // Zdroj: techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
+using Kap14.Priklad34;   // User z dřívější ukázky
 
 namespace Kap14.Priklad35;
 
 public static class Priklad
 {
-    public const string Popis = "Ref returns a ref locals (specificke-konstrukce-c-rozsireni.md)";
+    public const string Popis = "Property patterns (specificke-konstrukce-c-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        static ref int Find(int[] array, int index) => ref array[index];
-
-        int[] data = { 1, 2, 3 };
-        ref int element = ref Find(data, 1);
-        element = 99;
-        Console.WriteLine(data[1]);   // 99
+        static string Kind(User u) => u switch
+        {
+            { Email: null } => "bez e-mailu",
+            { Email: var e } when e.EndsWith("@firma.cz") => "interní",
+            _ => "externí"
+        };
     }
 }

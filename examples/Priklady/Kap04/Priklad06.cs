@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Datové typy v C#“, oddíl „Implicitní a explicitní konverze datových typů“
+// Ukázka z kapitoly „Datové typy v C#“, oddíl „Rozsah a přesnost datových typů“
 // Zdroj: datove-typy/datove-typy-v-c/README.md
 using System.Globalization;
 using System.Text;
@@ -10,18 +10,12 @@ namespace Kap04.Priklad06;
 
 public static class Priklad
 {
-    public const string Popis = "Implicitní a explicitní konverze datových typů (README.md)";
+    public const string Popis = "Rozsah a přesnost datových typů (README.md)";
 
     public static async Task Spustit()
     {
-        int whole = 42;
-        long longValue = whole;          // implicitní, bez ztráty
-        double fractional = whole;     // implicitní
-
-        double pi = 3.99;
-        int shortened = (int)pi;      // explicitní, desetinná část se odřízne
-        Console.WriteLine(shortened); // 3
-
-        // int chyba = pi;           // chyba kompilace, nutné přetypování
+        int large = int.MaxValue;
+        large++;
+        Console.WriteLine(large);   // -2147483648, přetečení bez ohlášení chyby
     }
 }

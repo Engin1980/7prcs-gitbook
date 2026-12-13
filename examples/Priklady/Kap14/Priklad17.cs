@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Indexery“
-// Zdroj: techniky/specificke-konstrukce-c/README.md
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Extension Methods“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,24 +7,19 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad17;
 
-class Weekly
+static class StringExtensions
 {
-    private readonly string[] days = { "Po", "Út", "St", "Čt", "Pá", "So", "Ne" };
-
-    public string this[int index]
-    {
-        get => days[index];
-        set => days[index] = value;
-    }
+    public static bool IsEmpty(this string? text) =>
+        string.IsNullOrWhiteSpace(text);
 }
 
 public static class Priklad
 {
-    public const string Popis = "Indexery (README.md)";
+    public const string Popis = "Extension Methods";
 
     public static async Task Spustit()
     {
-        var t = new Weekly();
-        Console.WriteLine(t[2]);   // St
+        string? input = null;
+        Console.WriteLine(input.IsEmpty());   // True, metoda funguje i na null
     }
 }

@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Abstraktní třída Stream a její odvozené typy“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „MemoryStream“
 // Zdroj: datove-typy/prace-se-soubory/prace-se-soubory-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -10,17 +10,18 @@ namespace Kap19.Priklad13;
 
 public static class Priklad
 {
-    public const string Popis = "Abstraktní třída Stream a její odvozené typy (prace-se-soubory-rozsireni.md)";
+    public const string Popis = "MemoryStream (prace-se-soubory-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        static void WriteGreeting(Stream target)
+        using var memory = new MemoryStream();
+        using (var writer = new StreamWriter(memory, leaveOpen: true))
         {
-            using var writer = new StreamWriter(target, leaveOpen: true);
-            writer.Write("Ahoj");
+            writer.Write("Text v paměti");
         }
 
-        using var file = File.Create("pozdrav.txt");
-        WriteGreeting(file);
+        memory.Position = 0;                            // přetočíme na začátek
+        using var reader = new StreamReader(memory);
+        Console.WriteLine(reader.ReadToEnd());          // Text v paměti
     }
 }

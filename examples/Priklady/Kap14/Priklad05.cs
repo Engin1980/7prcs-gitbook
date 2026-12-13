@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Operátor null-coalescing assignment (??=)“
-// Zdroj: techniky/specificke-konstrukce-c/README.md
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Operátor null-coalescing (??)“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,12 +9,15 @@ namespace Kap14.Priklad05;
 
 public static class Priklad
 {
-    public const string Popis = "Operátor null-coalescing assignment (??=) (README.md)";
+    public const string Popis = "Operátor null-coalescing (??)";
 
     public static async Task Spustit()
     {
-        string? text = null;
-        text ??= "výchozí";    // text je nyní "výchozí"
-        text ??= "jiná";       // beze změny, text už hodnotu má
+        string? nickname = null;
+        string? name = null;
+        string? email = "eva@example.com";
+
+        string salutation = nickname ?? name ?? email ?? "neznámý";
+        Console.WriteLine(salutation);   // eva@example.com
     }
 }

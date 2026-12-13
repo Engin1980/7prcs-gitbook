@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „ThenBy a vícenásobné řazení“
+// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „GroupBy a Join“
 // Zdroj: datove-typy/kolekce/kolekce-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -10,17 +10,20 @@ namespace Kap15.Priklad25;
 
 public static class Priklad
 {
-    public const string Popis = "ThenBy a vícenásobné řazení (kolekce-rozsireni.md)";
+    public const string Popis = "GroupBy a Join (kolekce-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        var students = Data.Studenti();   // data z úvodu do LINQ
+        var students = Data.Students();   // data z úvodu do LINQ
 
-        var sorted = students
-            .OrderBy(s => s.Age)
-            .ThenByDescending(s => s.Average)
-            .Select(s => s.Name);
+        var subjects = new[] { ("Eva", "Matematika"), ("Jan", "Fyzika") };
 
-        Console.WriteLine(string.Join(", ", sorted));   // Eva, Anna, Petr, Jan
+        var connection = students.Join(
+            subjects,
+            s => s.Name,                 // klíč z první kolekce
+            p => p.Item1,                 // klíč z druhé kolekce
+            (s, p) => $"{s.Name}: {p.Item2}");
+
+        Console.WriteLine(string.Join("; ", connection));   // Eva: Matematika; Jan: Fyzika
     }
 }

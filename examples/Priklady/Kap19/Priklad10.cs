@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Třídy StreamReader a StreamWriter“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „Správné uvolňování prostředků pomocí using“
 // Zdroj: datove-typy/prace-se-soubory/README.md
 using System.Globalization;
 using System.Text;
@@ -10,23 +10,16 @@ namespace Kap19.Priklad10;
 
 public static class Priklad
 {
-    public const string Popis = "Třídy StreamReader a StreamWriter (README.md)";
+    public const string Popis = "Správné uvolňování prostředků pomocí using (README.md)";
 
     public static async Task Spustit()
     {
-        using (var writer = new StreamWriter("log.txt"))
+        using (var writer = new StreamWriter("a.txt"))
         {
-            writer.WriteLine("První řádek");
-            writer.WriteLine("Druhý řádek");
-        }
+            writer.WriteLine("Ahoj");
+        }   // zde se soubor uzavře
 
-        using (var reader = new StreamReader("log.txt"))
-        {
-            string? line;
-            while ((line = reader.ReadLine()) != null)
-            {
-                Console.WriteLine(line);
-            }
-        }
+        using var reader = new StreamReader("a.txt");   // uzavře se na konci metody
+        Console.WriteLine(reader.ReadToEnd());
     }
 }

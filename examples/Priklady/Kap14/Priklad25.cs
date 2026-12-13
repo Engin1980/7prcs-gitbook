@@ -1,5 +1,5 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Lokální funkce (Local Functions)“
-// Zdroj: techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Operátor is not“
+// Zdroj: techniky/specificke-konstrukce-c/README.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,17 +10,20 @@ namespace Kap14.Priklad25;
 
 public static class Priklad
 {
-    public const string Popis = "Lokální funkce (Local Functions) (specificke-konstrukce-c-rozsireni.md)";
+    public const string Popis = "Operátor is not (README.md)";
 
     public static async Task Spustit()
     {
-        static int SumOfSquares(int[] numbers)
-        {
-            int sum = 0;
-            foreach (int c in numbers) sum += Square(c);
-            return sum;
+        var person = new { Name = "Eva" };
+        object o = 5;
 
-            static int Square(int x) => x * x;
+        if (person is not null)
+        {
+            Console.WriteLine(person.Name);
+        }
+        if (o is not string)
+        {
+            Console.WriteLine("Není to text.");
         }
     }
 }

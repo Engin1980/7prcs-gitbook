@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Datové typy v C#“, oddíl „Statické třídy a statický konstruktor“
-// Zdroj: datove-typy/datove-typy-v-c/README.md
+// Ukázka z kapitoly „Datové typy v C#“, oddíl „Metody“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,25 +7,24 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad13;
 
-static class MathHelper
+class Calculator
 {
-    public static readonly double[] Powers;
-
-    static MathHelper()
+    // klasický zápis
+    public int Sum(int a, int b)
     {
-        Powers = new double[] { 1, 2, 4, 8 };
+        return a + b;
     }
 
-    public static double Doubled(double x) => x * 2;
+    // stejná metoda zapsaná pomocí =>
+    public int SumShort(int a, int b) => a + b;
 }
 
 public static class Priklad
 {
-    public const string Popis = "Statické třídy a statický konstruktor (README.md)";
+    public const string Popis = "Metody";
 
-    public static Task Spustit()
+    public static async Task Spustit()
     {
-        Console.WriteLine("Tato ukázka obsahuje pouze deklarace typů, nic se nevypisuje.");
-        return Task.CompletedTask;
+
     }
 }

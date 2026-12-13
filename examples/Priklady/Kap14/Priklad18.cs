@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Index a Range operátory“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „In, out a ref parametry, Params collections“
 // Zdroj: techniky/specificke-konstrukce-c/README.md
 using System.Globalization;
 using System.Text;
@@ -10,18 +10,24 @@ namespace Kap14.Priklad18;
 
 public static class Priklad
 {
-    public const string Popis = "Index a Range operátory (README.md)";
+    public const string Popis = "In, out a ref parametry, Params collections (README.md)";
 
     public static async Task Spustit()
     {
-        int[] array = { 10, 20, 30, 40, 50 };
+        static void DoubleIt(ref int x) => x *= 2;
 
-        Console.WriteLine(array[^1]);                         // 50
-        Console.WriteLine(string.Join(",", array[1..3]));     // 20,30
-        Console.WriteLine(string.Join(",", array[..2]));      // 10,20
-        Console.WriteLine(string.Join(",", array[^2..]));     // 40,50
+        static bool TryDivide(int a, int b, out int result)
+        {
+            if (b == 0) { result = 0; return false; }
+            result = a / b;
+            return true;
+        }
 
-        string s = "Programování";
-        Console.WriteLine(s[..7]);                           // Program
+        int n = 5;
+        DoubleIt(ref n);
+        Console.WriteLine(n);                       // 10
+
+        if (TryDivide(10, 2, out int quotient))
+            Console.WriteLine(quotient);               // 5
     }
 }

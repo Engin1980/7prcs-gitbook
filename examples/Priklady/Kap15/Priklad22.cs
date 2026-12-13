@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Any, All a Contains“
+// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Deferred execution“
 // Zdroj: datove-typy/kolekce/kolekce-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -10,14 +10,14 @@ namespace Kap15.Priklad22;
 
 public static class Priklad
 {
-    public const string Popis = "Any, All a Contains (kolekce-rozsireni.md)";
+    public const string Popis = "Deferred execution (kolekce-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        var students = Data.Studenti();   // data z úvodu do LINQ
+        var numbers = new List<int> { 1, 2, 3 };
+        var greater = numbers.Where(c => c > 1);     // zatím se nic nevyhodnotilo
 
-        Console.WriteLine(students.Any(s => s.Average < 1.2));    // True
-        Console.WriteLine(students.All(s => s.Age >= 20));       // True
-        Console.WriteLine(students.Any());                       // True, kolekce není prázdná
+        numbers.Add(10);                           // změníme zdroj
+        Console.WriteLine(string.Join(",", greater));   // 2,3,10, dotaz se vyhodnotil až teď
     }
 }

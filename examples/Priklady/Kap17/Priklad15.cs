@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Asynchronní programování“, oddíl „Yield return a yield break – iterátory“
-// Zdroj: techniky/asynchronni-programovani/asynchronni-programovani-rozsireni.md
+// Ukázka z kapitoly „Asynchronní programování“, oddíl „SynchronizationContext“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,31 +9,11 @@ namespace Kap17.Priklad15;
 
 public static class Priklad
 {
-    public const string Popis = "Yield return a yield break – iterátory (asynchronni-programovani-rozsireni.md)";
+    public const string Popis = "SynchronizationContext";
 
     public static async Task Spustit()
     {
-        static IEnumerable<int> Sude(int maximum)
-        {
-            for (int i = 0; i <= maximum; i += 2)
-            {
-                yield return i;
-            }
-        }
-
-        foreach (int c in Sude(10))
-        {
-            Console.Write(c + " ");   // 0 2 4 6 8 10
-        }
-
-        static IEnumerable<string> PrvniDva(IEnumerable<string> source)
-        {
-            int count = 0;
-            foreach (string s in source)
-            {
-                if (count++ == 2) yield break;
-                yield return s;
-            }
-        }
+        string text = await File.ReadAllTextAsync("data.txt").ConfigureAwait(false);
+        // pokračování může běžet na jiném vlákně než původní kód
     }
 }

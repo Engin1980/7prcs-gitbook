@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Expression-bodied members“
-// Zdroj: techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Generická metoda“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,20 +7,22 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad27;
 
-class Circle
-{
-    public double Radius { get; init; }
-    public double Area => Math.PI * Radius * Radius;           // vlastnost
-    public string Description() => $"Kruh o poloměru {Radius}";  // metoda
-}
-
 public static class Priklad
 {
-    public const string Popis = "Expression-bodied members (specificke-konstrukce-c-rozsireni.md)";
+    public const string Popis = "Generická metoda";
 
-    public static Task Spustit()
+    public static async Task Spustit()
     {
-        Console.WriteLine("Tato ukázka obsahuje pouze deklarace typů, nic se nevypisuje.");
-        return Task.CompletedTask;
+        static void Swap<T>(ref T a, ref T b)
+        {
+            (a, b) = (b, a);
+        }
+
+        int x = 1, y = 2;
+        Swap(ref x, ref y);                    // T je odvozeno jako int
+        Console.WriteLine($"{x}, {y}");         // 2, 1
+
+        string s1 = "první", s2 = "druhý";
+        Swap<string>(ref s1, ref s2);          // typ lze uvést i výslovně
     }
 }

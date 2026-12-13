@@ -1,19 +1,26 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „File-scoped namespaces“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Lokální funkce (Local Functions)“
 // Zdroj: techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md
+using System.Globalization;
+using System.Text;
+using System.Diagnostics;
+using System.Text.Json;
+using System.Runtime.CompilerServices;
 
-// Zápis `namespace MyApp;` bez složených závorek platí pro celý file.
-// Tento soubor jej používá hned v následující řádce.
 namespace Kap14.Priklad31;
-
-class Program { }
 
 public static class Priklad
 {
-    public const string Popis = "File-scoped namespaces (specificke-konstrukce-c-rozsireni.md)";
+    public const string Popis = "Lokální funkce (Local Functions) (specificke-konstrukce-c-rozsireni.md)";
 
-    public static Task Spustit()
+    public static async Task Spustit()
     {
-        Console.WriteLine("Tento soubor sám používá file-scoped namespace: " + typeof(Program).Namespace);
-        return Task.CompletedTask;
+        static int SumOfSquares(int[] numbers)
+        {
+            int sum = 0;
+            foreach (int c in numbers) sum += Square(c);
+            return sum;
+
+            static int Square(int x) => x * x;
+        }
     }
 }

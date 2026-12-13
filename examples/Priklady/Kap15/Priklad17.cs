@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Inicializace kolekcí a collection expressions“
-// Zdroj: datove-typy/kolekce/kolekce-rozsireni.md
+// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Základní operace LINQ“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,14 +9,17 @@ namespace Kap15.Priklad17;
 
 public static class Priklad
 {
-    public const string Popis = "Inicializace kolekcí a collection expressions (kolekce-rozsireni.md)";
+    public const string Popis = "Základní operace LINQ";
 
     public static async Task Spustit()
     {
-        int[] a = [1, 2, 3];
-        List<int> b = [4, 5];
-        List<int> joined = [..a, ..b, 6];     // 1, 2, 3, 4, 5, 6
+        var students = Data.Students();   // data z úvodu do LINQ
+        var print = students.Select(s => new { s.Name, Rating = s.Average < 1.5 ? "výborný" : "dobrý" });
 
-        Console.WriteLine(string.Join(",", joined));
+        foreach (var v in print)
+        {
+            Console.WriteLine($"{v.Name}: {v.Rating}");   // Eva: výborný, Jan: dobrý, ...
+        }
+        // Console.WriteLine(v.Age);   // chyba kompilace, anonymní typ tuto vlastnost nemá
     }
 }

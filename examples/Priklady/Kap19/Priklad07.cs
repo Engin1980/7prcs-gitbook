@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Kopírování a přesouvání souborů“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „Čtení a zápis textových souborů“
 // Zdroj: datove-typy/prace-se-soubory/README.md
 using System.Globalization;
 using System.Text;
@@ -10,11 +10,17 @@ namespace Kap19.Priklad07;
 
 public static class Priklad
 {
-    public const string Popis = "Kopírování a přesouvání souborů (README.md)";
+    public const string Popis = "Čtení a zápis textových souborů (README.md)";
 
     public static async Task Spustit()
     {
-        File.Copy("pozdrav.txt", "zaloha.txt", overwrite: true);
-        File.Move("zaloha.txt", Path.Combine("data", "zaloha.txt"));
+        string[] lines = { "Eva;30", "Jan;25", "Petr;41" };
+        File.WriteAllLines("lide.csv", lines);
+
+        foreach (string line in File.ReadAllLines("lide.csv"))
+        {
+            string[] parts = line.Split(';');
+            Console.WriteLine($"{parts[0]} je starý {parts[1]} let.");
+        }
     }
 }

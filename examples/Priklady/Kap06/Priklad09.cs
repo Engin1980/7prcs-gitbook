@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Referenční datové typy“, oddíl „Vnořené třídy“
-// Zdroj: datove-typy/referencni-datove-typy/referencni-datove-typy-rozsireni.md
+// Ukázka z kapitoly „Referenční datové typy“, oddíl „Init-only vlastnosti“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,29 +7,20 @@ using System.Runtime.CompilerServices;
 
 namespace Kap06.Priklad09;
 
-class Order
+class Customer
 {
-    private class Item
-    {
-        public string Title { get; set; } = "";
-        public int Count { get; set; }
-    }
-
-    private readonly List<Item> items = new();
-
-    public void Add(string title, int count) =>
-        items.Add(new Item { Title = title, Count = count });
-
-    public int TotalCount() => items.Sum(p => p.Count);
+    public required string Name { get; init; }     // povinné při vytváření
+    public required string Email { get; init; }
+    public string? Phone { get; init; }           // nepovinné
 }
 
 public static class Priklad
 {
-    public const string Popis = "Vnořené třídy (referencni-datove-typy-rozsireni.md)";
+    public const string Popis = "Init-only vlastnosti";
 
-    public static Task Spustit()
+    public static async Task Spustit()
     {
-        Console.WriteLine("Tato ukázka obsahuje pouze deklarace typů, nic se nevypisuje.");
-        return Task.CompletedTask;
+        var ok = new Customer { Name = "Eva", Email = "eva@example.com" };
+        // var chyba = new Customer { Name = "Petr" };   // chyba kompilace, chybí Email
     }
 }

@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Přetěžování operátorů, implicitní a explicitní typování“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Operátor nameof“
 // Zdroj: techniky/specificke-konstrukce-c/README.md
 using System.Globalization;
 using System.Text;
@@ -8,22 +8,17 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad11;
 
-readonly struct Temperature
-{
-    public double Celsius { get; }
-    public Temperature(double c) { Celsius = c; }
-
-    public static implicit operator Temperature(double c) => new(c);
-    public static explicit operator double(Temperature t) => t.Celsius;
-}
-
 public static class Priklad
 {
-    public const string Popis = "Přetěžování operátorů, implicitní a explicitní typování (README.md)";
+    public const string Popis = "Operátor nameof (README.md)";
 
     public static async Task Spustit()
     {
-        Temperature t = 21.5;           // implicitní konverze z double
-        double d = (double)t;       // explicitní zpět
+        static void Greeting(string name)
+        {
+            if (name == null)
+                throw new ArgumentNullException(nameof(name));   // "name"
+        }
+        Console.WriteLine(nameof(Console.WriteLine));   // WriteLine
     }
 }

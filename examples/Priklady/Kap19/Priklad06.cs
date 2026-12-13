@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Vytváření a mazání souborů a adresářů“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „Kopírování a přesouvání souborů“
 // Zdroj: datove-typy/prace-se-soubory/README.md
 using System.Globalization;
 using System.Text;
@@ -10,15 +10,11 @@ namespace Kap19.Priklad06;
 
 public static class Priklad
 {
-    public const string Popis = "Vytváření a mazání souborů a adresářů (README.md)";
+    public const string Popis = "Kopírování a přesouvání souborů (README.md)";
 
     public static async Task Spustit()
     {
-        Directory.CreateDirectory("temp");
-        File.WriteAllText(Path.Combine("temp", "a.txt"), "obsah");
-
-        File.Delete(Path.Combine("temp", "a.txt"));
-        Directory.Delete("temp");                          // prázdnou složku
-        // Directory.Delete("temp", recursive: true);      // i s obsahem
+        File.Copy("pozdrav.txt", "zaloha.txt", overwrite: true);
+        File.Move("zaloha.txt", Path.Combine("data", "zaloha.txt"));
     }
 }

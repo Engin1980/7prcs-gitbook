@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Variance generických typů (in, out)“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „is a switch expressions“
 // Zdroj: techniky/specificke-konstrukce-c/README.md
 using System.Globalization;
 using System.Text;
@@ -10,14 +10,16 @@ namespace Kap14.Priklad24;
 
 public static class Priklad
 {
-    public const string Popis = "Variance generických typů (in, out) (README.md)";
+    public const string Popis = "is a switch expressions (README.md)";
 
     public static async Task Spustit()
     {
-        IEnumerable<Dog> dogs = new List<Dog>();
-        IEnumerable<Animal> animals = dogs;     // kovariance, platí díky out T
-
-        Action<Animal> action = z => Console.WriteLine(z);
-        Action<Dog> dogAction = action;           // kontravariance, platí díky in T
+        static string Grade(int body) => body switch
+        {
+            >= 90 => "A",
+            >= 75 => "B",
+            >= 50 => "C",
+            _ => "F"
+        };
     }
 }

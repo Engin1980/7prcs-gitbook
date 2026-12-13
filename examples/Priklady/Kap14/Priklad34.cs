@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Partial classes, partial methods a partial properties“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Required a init-only členy“
 // Zdroj: techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -8,18 +8,19 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad34;
 
-partial class Person { public string Name { get; set; } = ""; }
-
-partial class Person { public void Greeting() => Console.WriteLine(Name); }
+class User
+{
+    public required string Login { get; init; }
+    public string? Email { get; init; }
+}
 
 public static class Priklad
 {
-    public const string Popis = "Partial classes, partial methods a partial properties (specificke-konstrukce-c-rozsireni.md)";
+    public const string Popis = "Required a init-only členy (specificke-konstrukce-c-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        // soubor Person.Data.cs
-
-        // soubor Person.Chovani.cs
+        var u = new User { Login = "eva" };
+        // var chyba = new User();   // chyba kompilace, chybí Login
     }
 }

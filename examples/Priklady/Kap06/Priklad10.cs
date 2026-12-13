@@ -1,27 +1,36 @@
-// Ukázka z kapitoly „Referenční datové typy“, oddíl „NullReferenceException“
+// Ukázka z kapitoly „Referenční datové typy“, oddíl „Vnořené třídy“
 // Zdroj: datove-typy/referencni-datove-typy/referencni-datove-typy-rozsireni.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
-using Kap06.Priklad01;   // Person z dřívější ukázky
 
 namespace Kap06.Priklad10;
 
+class Order
+{
+    private class Item
+    {
+        public string Title { get; set; } = "";
+        public int Count { get; set; }
+    }
+
+    private readonly List<Item> items = new();
+
+    public void Add(string title, int count) =>
+        items.Add(new Item { Title = title, Count = count });
+
+    public int TotalCount() => items.Sum(p => p.Count);
+}
+
 public static class Priklad
 {
-    public const string Popis = "NullReferenceException (referencni-datove-typy-rozsireni.md)";
+    public const string Popis = "Vnořené třídy (referencni-datove-typy-rozsireni.md)";
 
-    public static async Task Spustit()
+    public static Task Spustit()
     {
-        Person? person = null;
-        // Console.WriteLine(person.Name);   // NullReferenceException za běhu
-
-        if (person is not null)
-        {
-            Console.WriteLine(person.Name);
-        }
-        Console.WriteLine(person?.Name ?? "neznámé");   // bezpečný přístup s výchozí hodnotou
+        Console.WriteLine("Tato ukázka obsahuje pouze deklarace typů, nic se nevypisuje.");
+        return Task.CompletedTask;
     }
 }

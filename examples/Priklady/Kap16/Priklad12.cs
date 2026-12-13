@@ -1,5 +1,5 @@
-// Ukázka z kapitoly „Delegáti a události“, oddíl „Anonymní metody“
-// Zdroj: techniky/delegati-a-udalosti/delegati-a-udalosti-rozsireni.md
+// Ukázka z kapitoly „Delegáti a události“, oddíl „Vztah mezi delegátem a událostí“
+// Zdroj: techniky/delegati-a-udalosti/README.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,16 +8,23 @@ using System.Runtime.CompilerServices;
 
 namespace Kap16.Priklad12;
 
+class Publisher
+{
+    public Action? Callback;          // zvenčí lze zavolat i přepsat
+    public event Action? Occurred;    // zvenčí jen +=, -=
+}
+
 public static class Priklad
 {
-    public const string Popis = "Anonymní metody (delegati-a-udalosti-rozsireni.md)";
+    public const string Popis = "Vztah mezi delegátem a událostí (README.md)";
 
     public static async Task Spustit()
     {
-        Func<int, int> oldVersion = delegate (int x) { return x * 2; };
-        Func<int, int> newVersion = x => x * 2;
-
-        Console.WriteLine(oldVersion(4));   // 8
-        Console.WriteLine(newVersion(4));    // 8
+        var v = new Publisher();
+        v.Callback = () => { };               // přepíše všechny odběratele
+        v.Callback?.Invoke();                 // zvenčí možné
+        v.Occurred += () => { };              // povoleno
+        // v.Occurred = () => { };            // chyba kompilace
+        // v.Occurred?.Invoke();              // chyba kompilace
     }
 }

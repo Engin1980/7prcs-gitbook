@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Třída Path“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „Třídy FileInfo a DirectoryInfo“
 // Zdroj: datove-typy/prace-se-soubory/README.md
 using System.Globalization;
 using System.Text;
@@ -10,16 +10,20 @@ namespace Kap19.Priklad04;
 
 public static class Priklad
 {
-    public const string Popis = "Třída Path (README.md)";
+    public const string Popis = "Třídy FileInfo a DirectoryInfo (README.md)";
 
     public static async Task Spustit()
     {
-        string path = Path.Combine("data", "zaznamy", "log.txt");
-        Console.WriteLine(path);                                // data\zaznamy\log.txt
+        var info = new FileInfo("pozdrav.txt");
 
-        Console.WriteLine(Path.GetFileName(path));              // log.txt
-        Console.WriteLine(Path.GetExtension(path));             // .txt
-        Console.WriteLine(Path.GetFileNameWithoutExtension(path)); // log
-        Console.WriteLine(Path.GetDirectoryName(path));         // data\zaznamy
+        if (info.Exists)
+        {
+            Console.WriteLine(info.Name);                 // pozdrav.txt
+            Console.WriteLine(info.Length);               // velikost v bajtech
+            Console.WriteLine(info.LastWriteTime);        // čas poslední změny
+        }
+
+        var folder = new DirectoryInfo("data");
+        Console.WriteLine(folder.GetFiles().Length);      // počet souborů ve složce
     }
 }

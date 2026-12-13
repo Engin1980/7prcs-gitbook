@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Omezení generických typů (where)“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „is a switch expressions“
 // Zdroj: techniky/specificke-konstrukce-c/README.md
 using System.Globalization;
 using System.Text;
@@ -10,16 +10,20 @@ namespace Kap14.Priklad23;
 
 public static class Priklad
 {
-    public const string Popis = "Omezení generických typů (where) (README.md)";
+    public const string Popis = "is a switch expressions (README.md)";
 
     public static async Task Spustit()
     {
-        static T Greater<T>(T a, T b) where T : IComparable<T>
+        static string Description(object o) => o switch
         {
-            return a.CompareTo(b) >= 0 ? a : b;
-        }
+            int n when n < 0 => "záporné číslo",
+            int n => $"číslo {n}",
+            string s => $"text délky {s.Length}",
+            null => "nic",
+            _ => "něco jiného"
+        };
 
-        Console.WriteLine(Greater(3, 7));          // 7
-        Console.WriteLine(Greater("a", "b"));      // b
+        Console.WriteLine(Description(-5));        // záporné číslo
+        Console.WriteLine(Description("Ahoj"));    // text délky 4
     }
 }

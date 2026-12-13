@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Asynchronní programování“, oddíl „IAsyncEnumerable\<T\> a await foreach“
-// Zdroj: techniky/asynchronni-programovani/asynchronni-programovani-rozsireni.md
+// Ukázka z kapitoly „Asynchronní programování“, oddíl „Best practices při návrhu asynchronních metod“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,22 +9,24 @@ namespace Kap17.Priklad12;
 
 public static class Priklad
 {
-    public const string Popis = "IAsyncEnumerable<T> a await foreach (asynchronni-programovani-rozsireni.md)";
+    public const string Popis = "Best practices při návrhu asynchronních metod";
 
     public static async Task Spustit()
     {
-        static async IAsyncEnumerable<int> GenerateAsync()
+        static long Compute(int n)
         {
-            for (int i = 1; i <= 3; i++)
-            {
-                await Task.Delay(300);
-                yield return i;
-            }
+            long sum = 0;
+            for (int i = 0; i < n; i++) sum += i % 7;
+            return sum;
         }
 
-        await foreach (int number in GenerateAsync())
-        {
-            Console.WriteLine(number);   // 1, 2, 3 s odstupem 300 ms
-        }
+        var stopwatch = Stopwatch.StartNew();
+        for (int i = 0; i < 4; i++) Compute(300_000_000);        // čtyři výpočty po sobě
+        Console.WriteLine($"Postupně: {stopwatch.ElapsedMilliseconds} ms");
+
+        stopwatch.Restart();
+        var tasks = Enumerable.Range(0, 4).Select(_ => Task.Run(() => Compute(300_000_000)));
+        await Task.WhenAll(tasks);                              // čtyři výpočty současně
+        Console.WriteLine($"Paralelně: {stopwatch.ElapsedMilliseconds} ms");
     }
 }

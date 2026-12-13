@@ -8,6 +8,9 @@ class Person
     public int Age { get; set; }
 }
 
-class Animal { }
+class Animal
+{
+    public string Name { get; set; } = "";
+}
 
 class Dog : Animal { }

@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Operátor nameof“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Null-conditional operátor (?. a ?[])“
 // Zdroj: techniky/specificke-konstrukce-c/README.md
 using System.Globalization;
 using System.Text;
@@ -10,15 +10,15 @@ namespace Kap14.Priklad08;
 
 public static class Priklad
 {
-    public const string Popis = "Operátor nameof (README.md)";
+    public const string Popis = "Null-conditional operátor (?. a ?[]) (README.md)";
 
     public static async Task Spustit()
     {
-        static void Greeting(string name)
-        {
-            if (name == null)
-                throw new ArgumentNullException(nameof(name));   // "name"
-        }
-        Console.WriteLine(nameof(Console.WriteLine));   // WriteLine
+        string? nickname = null;
+        int? length = nickname?.Length;          // null, nevznikne výjimka
+        Console.WriteLine(length ?? 0);           // 0
+
+        int[]? array = null;
+        int? first = array?[0];                   // null
     }
 }

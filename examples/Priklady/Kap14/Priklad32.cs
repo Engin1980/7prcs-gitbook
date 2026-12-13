@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Using declarations“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Expression-bodied members“
 // Zdroj: techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -8,16 +8,20 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad32;
 
+class Circle
+{
+    public double Radius { get; init; }
+    public double Area => Math.PI * Radius * Radius;           // vlastnost
+    public string Description() => $"Kruh o poloměru {Radius}";  // metoda
+}
+
 public static class Priklad
 {
-    public const string Popis = "Using declarations (specificke-konstrukce-c-rozsireni.md)";
+    public const string Popis = "Expression-bodied members (specificke-konstrukce-c-rozsireni.md)";
 
-    public static async Task Spustit()
+    public static Task Spustit()
     {
-        File.WriteAllText("data.txt", "první řádek");
-
-        using var file = new StreamReader("data.txt");
-        Console.WriteLine(file.ReadLine());
-        // soubor se uvolní na konci metody
+        Console.WriteLine("Tato ukázka obsahuje pouze deklarace typů, nic se nevypisuje.");
+        return Task.CompletedTask;
     }
 }

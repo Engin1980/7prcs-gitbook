@@ -1,22 +1,35 @@
-// Ukázka z kapitoly „Datové typy v C#“, oddíl „Konstruktor“
+// Ukázka z kapitoly „Datové typy v C#“, oddíl „Vlastnosti, getter a setter“
 // Zdroj: datove-typy/datove-typy-v-c/README.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
-using Kap04.Priklad07;   // Ucet z dřívější ukázky
 
 namespace Kap04.Priklad09;
 
+class Person
+{
+    private int age;
+
+    public int Age
+    {
+        get { return age; }
+        set
+        {
+            if (value < 0) throw new ArgumentException("Věk nesmí být záporný.");
+            age = value;
+        }
+    }
+}
+
 public static class Priklad
 {
-    public const string Popis = "Konstruktor (README.md)";
+    public const string Popis = "Vlastnosti, getter a setter (README.md)";
 
-    public static async Task Spustit()
+    public static Task Spustit()
     {
-        var account = new Account("Eva", 1000m);
-        account.Deposit(250m);
-        Console.WriteLine(account.Balance);   // 1250
+        Console.WriteLine("Tato ukázka obsahuje pouze deklarace typů, nic se nevypisuje.");
+        return Task.CompletedTask;
     }
 }

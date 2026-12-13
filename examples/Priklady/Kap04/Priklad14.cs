@@ -1,22 +1,22 @@
-// Ukázka z kapitoly „Datové typy v C#“, oddíl „Konverze pomocí Convert a Parse (Convert, Parse)“
-// Zdroj: datove-typy/datove-typy-v-c/datove-typy-v-c-rozsireni.md
+// Ukázka z kapitoly „Datové typy v C#“, oddíl „Konstruktor“
+// Zdroj: datove-typy/datove-typy-v-c/README.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
+using Kap04.Priklad08;   // Ucet z dřívější ukázky
 
 namespace Kap04.Priklad14;
 
 public static class Priklad
 {
-    public const string Popis = "Konverze pomocí Convert a Parse (Convert, Parse) (datove-typy-v-c-rozsireni.md)";
+    public const string Popis = "Konstruktor (README.md)";
 
     public static async Task Spustit()
     {
-        int a = int.Parse("42");
-        double b = Convert.ToDouble("2,5");     // závisí na kultuře, viz kapitolu o String
-        int c = Convert.ToInt32(3.7);           // 4, Convert zaokrouhluje
-        int d = (int)3.7;                       // 3, přetypování odřezává
+        var account = new Account("Eva", 1000m);
+        account.Deposit(250m);
+        Console.WriteLine(account.Balance);   // 1250
     }
 }

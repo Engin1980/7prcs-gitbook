@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Object a collection initializers“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Extension Methods“
 // Zdroj: techniky/specificke-konstrukce-c/README.md
 using System.Globalization;
 using System.Text;
@@ -8,19 +8,18 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad16;
 
+static class StringExtensions
+{
+    public static int WordCount(this string text) =>
+        text.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
+}
+
 public static class Priklad
 {
-    public const string Popis = "Object a collection initializers (README.md)";
+    public const string Popis = "Extension Methods (README.md)";
 
     public static async Task Spustit()
     {
-        var person = new Person { Name = "Eva", Age = 30 };
-
-        var numbers = new List<int> { 1, 2, 3 };
-        var dictionary = new Dictionary<string, int>
-        {
-            ["jedna"] = 1,
-            ["dva"] = 2
-        };
+        Console.WriteLine("Ahoj krásný světe".WordCount());   // 3
     }
 }

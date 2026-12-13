@@ -1,0 +1,25 @@
+// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Distinct a DistinctBy“
+// Zdroj: datove-typy/kolekce/kolekce-rozsireni.md
+using System.Globalization;
+using System.Text;
+using System.Diagnostics;
+using System.Text.Json;
+using System.Runtime.CompilerServices;
+
+namespace Kap15.Priklad28;
+
+public static class Priklad
+{
+    public const string Popis = "Distinct a DistinctBy (kolekce-rozsireni.md)";
+
+    public static async Task Spustit()
+    {
+        var students = Data.Students();   // data z úvodu do LINQ
+
+        var numbers2 = new[] { 1, 2, 2, 3, 3, 3 };
+        Console.WriteLine(string.Join(",", numbers2.Distinct()));       // 1,2,3
+
+        var oneOfEach = students.DistinctBy(s => s.Age);
+        Console.WriteLine(oneOfEach.Count());                     // 3
+    }
+}

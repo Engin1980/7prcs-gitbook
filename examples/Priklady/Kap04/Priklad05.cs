@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Datové typy v C#“, oddíl „Rozsah a přesnost datových typů“
-// Zdroj: datove-typy/datove-typy-v-c/README.md
+// Ukázka z kapitoly „Datové typy v C#“, oddíl „Datový typ enum“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,14 +7,19 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad05;
 
+enum Day { Monday = 1, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday }
+
 public static class Priklad
 {
-    public const string Popis = "Rozsah a přesnost datových typů (README.md)";
+    public const string Popis = "Datový typ enum";
 
     public static async Task Spustit()
     {
-        int large = int.MaxValue;
-        large++;
-        Console.WriteLine(large);   // -2147483648, přetečení bez ohlášení chyby
+        Day today = Day.Wednesday;
+        Console.WriteLine(today);          // Wednesday
+        Console.WriteLine((int)today);     // 3, Monday = 1, Tuesday = 2, Wednesday = 3
+
+        Day fromNumber = (Day)5;
+        Console.WriteLine(fromNumber);        // Friday
     }
 }

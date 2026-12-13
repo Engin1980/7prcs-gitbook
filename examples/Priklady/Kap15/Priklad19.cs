@@ -1,5 +1,5 @@
-// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Okamžité vyhodnocení LINQ dotazů“
-// Zdroj: datove-typy/kolekce/kolekce-rozsireni.md
+// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Výběr prvků“
+// Zdroj: datove-typy/kolekce/README.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,14 +10,16 @@ namespace Kap15.Priklad19;
 
 public static class Priklad
 {
-    public const string Popis = "Okamžité vyhodnocení LINQ dotazů (kolekce-rozsireni.md)";
+    public const string Popis = "Výběr prvků (README.md)";
 
     public static async Task Spustit()
     {
-        var numbers = new List<int> { 1, 2, 3 };
+        var students = Data.Students();   // data z úvodu do LINQ
 
-        var snapshot = numbers.Where(c => c > 1).ToList();   // vyhodnoceno hned
-        numbers.Add(20);
-        Console.WriteLine(snapshot.Count);                 // beze změny
+        var jan = students.FirstOrDefault(s => s.Name == "Jan");
+        Console.WriteLine(jan?.Age);                              // 22
+
+        var nobody = students.FirstOrDefault(s => s.Name == "Karel");
+        Console.WriteLine(nobody == null);                         // True
     }
 }

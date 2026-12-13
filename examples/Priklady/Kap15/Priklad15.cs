@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Výběr prvků“
-// Zdroj: datove-typy/kolekce/README.md
+// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Základní operace LINQ“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,16 +9,14 @@ namespace Kap15.Priklad15;
 
 public static class Priklad
 {
-    public const string Popis = "Výběr prvků (README.md)";
+    public const string Popis = "Základní operace LINQ";
 
     public static async Task Spustit()
     {
-        var students = Data.Studenti();   // data z úvodu do LINQ
+        var students = Data.Students();   // data z úvodu do LINQ
+        var byAverage = students.OrderBy(s => s.Average);              // od nejlepšího
+        var byAgeDescending = students.OrderByDescending(s => s.Age);   // od nejstaršího
 
-        var jan = students.FirstOrDefault(s => s.Name == "Jan");
-        Console.WriteLine(jan?.Age);                              // 22
-
-        var nobody = students.FirstOrDefault(s => s.Name == "Karel");
-        Console.WriteLine(nobody == null);                         // True
+        Console.WriteLine(string.Join(", ", byAverage.Select(s => s.Name)));   // Anna, Eva, Petr, Jan
     }
 }

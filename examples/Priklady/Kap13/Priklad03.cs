@@ -1,5 +1,4 @@
 // Ukázka z kapitoly „Výjimky“, oddíl „Zpracování výjimek“
-// Zdroj: techniky/vyjimky/README.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,14 +7,19 @@ using System.Runtime.CompilerServices;
 
 namespace Kap13.Priklad03;
 
+static class Log
+{
+    public static void WriteError(string message) => Console.Error.WriteLine(message);
+}
+
 public static class Priklad
 {
-    public const string Popis = "Zpracování výjimek (README.md)";
+    public const string Popis = "Zpracování výjimek";
 
     public static async Task Spustit()
     {
-        static void Process() => throw new IOException("Soubor nelze zpracovat.");
-
+        static void Process() { }   // zástupná metoda, která může vyvolat výjimku
+        
         // špatně: chyba zmizí beze stopy
         try { Process(); }
         catch (Exception) { }
@@ -24,7 +28,7 @@ public static class Priklad
         try { Process(); }
         catch (IOException ex)
         {
-            Console.WriteLine($"Chyba při práci se souborem: {ex.Message}");
+            Log.WriteError($"Chyba při práci se souborem: {ex.Message}");
         }
     }
 }

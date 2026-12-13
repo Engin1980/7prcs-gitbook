@@ -1,33 +1,27 @@
-// Ukázka z kapitoly „Referenční datové typy“, oddíl „Kompozice objektů“
+// Ukázka z kapitoly „Referenční datové typy“, oddíl „NullReferenceException“
 // Zdroj: datove-typy/referencni-datove-typy/referencni-datove-typy-rozsireni.md
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
+using Kap06.Priklad01;   // Person z dřívější ukázky
 
 namespace Kap06.Priklad11;
 
-class Engine
-{
-    public int Power { get; init; }
-}
-
-class Car
-{
-    public string Brand { get; init; } = "";
-    public Engine Engine { get; init; } = new Engine();
-
-    public void Description() => Console.WriteLine($"{Brand}, výkon {Engine.Power} kW");
-}
-
 public static class Priklad
 {
-    public const string Popis = "Kompozice objektů (referencni-datove-typy-rozsireni.md)";
+    public const string Popis = "NullReferenceException (referencni-datove-typy-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        var car = new Car { Brand = "Škoda", Engine = new Engine { Power = 85 } };
-        car.Description();   // Škoda, výkon 85 kW
+        Person? person = null;
+        // Console.WriteLine(person.Name);   // NullReferenceException za běhu
+
+        if (person is not null)
+        {
+            Console.WriteLine(person.Name);
+        }
+        Console.WriteLine(person?.Name ?? "neznámé");   // bezpečný přístup s výchozí hodnotou
     }
 }

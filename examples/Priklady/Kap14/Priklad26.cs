@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Lambda výrazy a anonymní funkce“
-// Zdroj: techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Generická třída“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,13 +7,24 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad26;
 
+class Box<T>
+{
+    public T Content { get; set; } = default!;
+
+    public void Print() => Console.WriteLine($"V krabici je: {Content}");
+}
+
 public static class Priklad
 {
-    public const string Popis = "Lambda výrazy a anonymní funkce (specificke-konstrukce-c-rozsireni.md)";
+    public const string Popis = "Generická třída";
 
     public static async Task Spustit()
     {
-        Func<int, int> dvojnasobek = x => x * 2;
-        Console.WriteLine(dvojnasobek(5));   // 10
+        var gift = new Box<string> { Content = "dárek" };
+        var number = new Box<int> { Content = 42 };
+
+        gift.Print();   // V krabici je: dárek
+        number.Print();   // V krabici je: 42
+        // gift.Content = 5;   // chyba kompilace, Content je string
     }
 }

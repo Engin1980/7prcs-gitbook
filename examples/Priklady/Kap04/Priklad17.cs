@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Datové typy v C#“, oddíl „Immutable datové typy“
-// Zdroj: datove-typy/datove-typy-v-c/datove-typy-v-c-rozsireni.md
+// Ukázka z kapitoly „Datové typy v C#“, oddíl „Konstantní a readonly členy“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -8,27 +7,20 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad17;
 
-class Point
+class Settings
 {
-    public int X { get; }
-    public int Y { get; }
-
-    public Point(int x, int y)
-    {
-        X = x;
-        Y = y;
-    }
-
-    public Point ShiftX(int dx) => new Point(X + dx, Y);   // vrací nový objekt
+    public const int MaxAttempts = 3;                              // hodnota známá při překladu
+    public static readonly DateTime StartedAt = DateTime.Now;     // hodnota určená za běhu
+    public static readonly string[] Days = { "Po", "Út", "St" };  // objekt nelze dát do const
 }
 
 public static class Priklad
 {
-    public const string Popis = "Immutable datové typy (datove-typy-v-c-rozsireni.md)";
+    public const string Popis = "Konstantní a readonly členy";
 
-    public static Task Spustit()
+    public static async Task Spustit()
     {
-        Console.WriteLine("Tato ukázka obsahuje pouze deklarace typů, nic se nevypisuje.");
-        return Task.CompletedTask;
+        Console.WriteLine(Settings.MaxAttempts);   // 3
+        Console.WriteLine(Settings.StartedAt);    // čas prvního použití třídy
     }
 }

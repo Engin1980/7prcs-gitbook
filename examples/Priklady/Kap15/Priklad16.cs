@@ -1,5 +1,4 @@
-// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Práce s kolekcemi pomocí LINQ“
-// Zdroj: datove-typy/kolekce/README.md
+// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Základní operace LINQ“
 using System.Globalization;
 using System.Text;
 using System.Diagnostics;
@@ -10,16 +9,14 @@ namespace Kap15.Priklad16;
 
 public static class Priklad
 {
-    public const string Popis = "Práce s kolekcemi pomocí LINQ (README.md)";
+    public const string Popis = "Základní operace LINQ";
 
     public static async Task Spustit()
     {
-        var students = Data.Studenti();   // data z úvodu do LINQ
+        var students = Data.Students();   // data z úvodu do LINQ
+        var names = students.Select(s => s.Name);          // IEnumerable<string>
+        var yearsTo100 = students.Select(s => 100 - s.Age);   // IEnumerable<int>
 
-        var byName = students.ToDictionary(s => s.Name, s => s.Average);
-        Console.WriteLine(byName["Eva"]);    // 1,3
-
-        var upperCaseNames = students.Select(s => s.Name.ToUpper()).ToArray();
-        Console.WriteLine(string.Join(" ", upperCaseNames));   // EVA JAN PETR ANNA
+        Console.WriteLine(string.Join(", ", names));   // Eva, Jan, Petr, Anna
     }
 }

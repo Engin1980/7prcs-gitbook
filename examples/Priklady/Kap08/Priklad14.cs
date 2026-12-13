@@ -14,13 +14,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var sb = new StringBuilder();
-        for (int i = 1; i <= 5; i++)
-        {
-            sb.Append(i).Append(", ");
-        }
-        sb.Append("konec");
-        string result = sb.ToString();
-        Console.WriteLine(result);   // 1, 2, 3, 4, 5, konec
+        string s = "ahoj";
+        s.ToUpper();                 // výsledek se zahodí, s zůstává "ahoj"
+        s = s.ToUpper();             // správně, s je teď "AHOJ"
     }
 }

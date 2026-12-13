@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „is a switch expressions“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Object a collection initializers“
 // Zdroj: techniky/specificke-konstrukce-c/README.md
 using System.Globalization;
 using System.Text;
@@ -10,16 +10,17 @@ namespace Kap14.Priklad20;
 
 public static class Priklad
 {
-    public const string Popis = "is a switch expressions (README.md)";
+    public const string Popis = "Object a collection initializers (README.md)";
 
     public static async Task Spustit()
     {
-        static string Grade(int body) => body switch
+        var person = new Person { Name = "Eva", Age = 30 };
+
+        var numbers = new List<int> { 1, 2, 3 };
+        var dictionary = new Dictionary<string, int>
         {
-            >= 90 => "A",
-            >= 75 => "B",
-            >= 50 => "C",
-            _ => "F"
+            ["jedna"] = 1,
+            ["dva"] = 2
         };
     }
 }

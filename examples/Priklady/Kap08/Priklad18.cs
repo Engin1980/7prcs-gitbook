@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Datový typ String“, oddíl „Verbatim string literals“
+// Ukázka z kapitoly „Datový typ String“, oddíl „Formátovací řetězce“
 // Zdroj: datove-typy/string/string-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -10,12 +10,15 @@ namespace Kap08.Priklad18;
 
 public static class Priklad
 {
-    public const string Popis = "Verbatim string literals (string-rozsireni.md)";
+    public const string Popis = "Formátovací řetězce (string-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        string path = @"C:\Users\Eva\Dokumenty";
-        string citat = @"Řekla: ""Ahoj""";
-        Console.WriteLine(citat);   // Řekla: "Ahoj"
+        double x = 1234.5;
+        Console.WriteLine(x.ToString("C"));          // 1 234,50 Kč (v české kultuře)
+        Console.WriteLine(x.ToString("0000.00"));    // 1234,50
+        Console.WriteLine(x.ToString("#,##0.0"));    // 1 234,5
+        Console.WriteLine(42.ToString("D5"));        // 00042
+        Console.WriteLine(string.Format("{0} + {1} = {2}", 1, 2, 3));   // 1 + 2 = 3
     }
 }

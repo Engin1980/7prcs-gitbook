@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Čtení a zápis textových souborů“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „Třídy Stream a FileStream“
 // Zdroj: datove-typy/prace-se-soubory/README.md
 using System.Globalization;
 using System.Text;
@@ -10,17 +10,12 @@ namespace Kap19.Priklad08;
 
 public static class Priklad
 {
-    public const string Popis = "Čtení a zápis textových souborů (README.md)";
+    public const string Popis = "Třídy Stream a FileStream (README.md)";
 
     public static async Task Spustit()
     {
-        string[] lines = { "Eva;30", "Jan;25", "Petr;41" };
-        File.WriteAllLines("lide.csv", lines);
-
-        foreach (string line in File.ReadAllLines("lide.csv"))
-        {
-            string[] parts = line.Split(';');
-            Console.WriteLine($"{parts[0]} je starý {parts[1]} let.");
-        }
+        using var stream = new FileStream("data.bin", FileMode.Create, FileAccess.Write);
+        byte[] data = { 72, 101, 106 };
+        stream.Write(data, 0, data.Length);
     }
 }

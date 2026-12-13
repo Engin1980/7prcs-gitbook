@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Klíčové slovo dynamic“
+// Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „Primary constructors“
 // Zdroj: techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -8,15 +8,19 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad36;
 
+class Person(string name, int age)
+{
+    public string Name { get; } = name;
+    public int Age => age;
+}
+
 public static class Priklad
 {
-    public const string Popis = "Klíčové slovo dynamic (specificke-konstrukce-c-rozsireni.md)";
+    public const string Popis = "Primary constructors (specificke-konstrukce-c-rozsireni.md)";
 
-    public static async Task Spustit()
+    public static Task Spustit()
     {
-        dynamic x = "text";
-        Console.WriteLine(x.Length);   // 4, ověří se za běhu
-        x = 42;
-        Console.WriteLine(x + 1);      // 43
+        Console.WriteLine("Tato ukázka obsahuje pouze deklarace typů, nic se nevypisuje.");
+        return Task.CompletedTask;
     }
 }

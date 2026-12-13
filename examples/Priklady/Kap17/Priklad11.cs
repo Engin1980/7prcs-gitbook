@@ -1,33 +1,22 @@
-// Ukázka z kapitoly „Asynchronní programování“, oddíl „SynchronizationContext“
-// Zdroj: techniky/asynchronni-programovani/asynchronni-programovani-rozsireni.md
-//
-// V kapitole je ukázka obslužné metody tlačítka ve WinForms. Konzolový projekt
-// WinForms nepoužívá, proto je ovládací prvek nahrazen jednoduchou třídou.
+// Ukázka z kapitoly „Asynchronní programování“, oddíl „Asynchronní metody v .NET knihovnách“
+// Zdroj: techniky/asynchronni-programovani/README.md
+using System.Globalization;
+using System.Text;
+using System.Diagnostics;
+using System.Text.Json;
+using System.Runtime.CompilerServices;
 
 namespace Kap17.Priklad11;
 
-class Popisek
-{
-    public string Text { get; set; } = "";
-}
-
 public static class Priklad
 {
-    public const string Popis = "SynchronizationContext (asynchronni-programovani-rozsireni.md)";
-
-    private static readonly Popisek label = new();
-
-    // v obslužné metodě tlačítka ve WinForms
-    private static async Task Button_Click(object? sender, EventArgs e)
-    {
-        string text = await File.ReadAllTextAsync("data.txt");
-        label.Text = text;     // ve WinForms bychom byli zpět na vlákně UI
-    }
+    public const string Popis = "Asynchronní metody v .NET knihovnách (README.md)";
 
     public static async Task Spustit()
     {
-        File.WriteAllText("data.txt", "Obsah souboru");
-        await Button_Click(null, EventArgs.Empty);
-        Console.WriteLine(label.Text);
+        File.WriteAllText("data.txt", "první řádek");
+
+        string text = await File.ReadAllTextAsync("data.txt");
+        Console.WriteLine(text.Length);
     }
 }

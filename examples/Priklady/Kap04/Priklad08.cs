@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Datové typy v C#“, oddíl „Vlastnosti, getter a setter“
+// Ukázka z kapitoly „Datové typy v C#“, oddíl „Členové datových typů“
 // Zdroj: datove-typy/datove-typy-v-c/README.md
 using System.Globalization;
 using System.Text;
@@ -8,24 +8,31 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad08;
 
-class Person
+class Account
 {
-    private int age;
+    private decimal balance;                    // pole
 
-    public int Age
+    public string Owner { get; set; }          // vlastnost
+
+    public Account(string owner, decimal initial) // konstruktor
     {
-        get { return age; }
-        set
-        {
-            if (value < 0) throw new ArgumentException("Věk nesmí být záporný.");
-            age = value;
-        }
+        Owner = owner;
+        balance = initial;
     }
+
+    public void Deposit(decimal amount)             // metoda
+    {
+        if (amount > 0) balance += amount;
+    }
+
+    public decimal Balance => balance;         // vlastnost jen pro čtení
+
+    public override string ToString() => $"{Owner}: {balance} Kč";
 }
 
 public static class Priklad
 {
-    public const string Popis = "Vlastnosti, getter a setter (README.md)";
+    public const string Popis = "Členové datových typů (README.md)";
 
     public static Task Spustit()
     {

@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Asynchronní programování“, oddíl „ValueTask a ValueTask\<T\>“
+// Ukázka z kapitoly „Asynchronní programování“, oddíl „Task.Run a jeho vhodné použití“
 // Zdroj: techniky/asynchronni-programovani/asynchronni-programovani-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -10,21 +10,18 @@ namespace Kap17.Priklad13;
 
 public static class Priklad
 {
-    public const string Popis = "ValueTask a ValueTask<T> (asynchronni-programovani-rozsireni.md)";
+    public const string Popis = "Task.Run a jeho vhodné použití (asynchronni-programovani-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        static ValueTask<int> GetValueAsync(Dictionary<int, int> cache, int key)
+        static long HeavyComputation()
         {
-            if (cache.TryGetValue(key, out int value))
-                return new ValueTask<int>(value);          // bez alokace úlohy
-            return new ValueTask<int>(LoadValueAsync(key));
+            long sum = 0;
+            for (int i = 0; i < 500_000_000; i++) sum += i;
+            return sum;
         }
 
-        static async Task<int> LoadValueAsync(int key)
-        {
-            await Task.Delay(100);
-            return key * 2;
-        }
+        long result = await Task.Run(() => HeavyComputation());
+        Console.WriteLine(result);
     }
 }

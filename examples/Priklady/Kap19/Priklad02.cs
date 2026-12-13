@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Práce se soubory“, oddíl „Třída File“
+// Ukázka z kapitoly „Práce se soubory“, oddíl „Třída Directory“
 // Zdroj: datove-typy/prace-se-soubory/README.md
 using System.Globalization;
 using System.Text;
@@ -10,15 +10,15 @@ namespace Kap19.Priklad02;
 
 public static class Priklad
 {
-    public const string Popis = "Třída File (README.md)";
+    public const string Popis = "Třída Directory (README.md)";
 
     public static async Task Spustit()
     {
-        File.WriteAllText("pozdrav.txt", "Ahoj, světe");           // vytvoří / přepíše
-        string text = File.ReadAllText("pozdrav.txt");
-        Console.WriteLine(text);                                     // Ahoj, světe
+        Directory.CreateDirectory("data");                       // nic se nestane, pokud už existuje
 
-        File.AppendAllText("pozdrav.txt", "\nDruhý řádek");          // přidá na konec
-        Console.WriteLine(File.Exists("pozdrav.txt"));               // True
+        foreach (string file in Directory.GetFiles("data", "*.txt"))
+        {
+            Console.WriteLine(file);
+        }
     }
 }

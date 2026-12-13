@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Anonymní typy“
+// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Any, All a Contains“
 // Zdroj: datove-typy/kolekce/kolekce-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -10,16 +10,14 @@ namespace Kap15.Priklad26;
 
 public static class Priklad
 {
-    public const string Popis = "Anonymní typy (kolekce-rozsireni.md)";
+    public const string Popis = "Any, All a Contains (kolekce-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        var students = Data.Studenti();   // data z úvodu do LINQ
+        var students = Data.Students();   // data z úvodu do LINQ
 
-        var selection = students.Select(s => new { s.Name, Adult = s.Age >= 21 });
-        foreach (var v in selection)
-        {
-            Console.WriteLine($"{v.Name}: {v.Adult}");
-        }
+        Console.WriteLine(students.Any(s => s.Average < 1.2));    // True
+        Console.WriteLine(students.All(s => s.Age >= 20));       // True
+        Console.WriteLine(students.Any());                       // True, kolekce není prázdná
     }
 }

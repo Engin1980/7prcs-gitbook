@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Delegáti a události“, oddíl „Vlastní typy argumentů událostí“
+// Ukázka z kapitoly „Delegáti a události“, oddíl „Zachycení proměnných (closures)“
 // Zdroj: techniky/delegati-a-udalosti/delegati-a-udalosti-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -8,36 +8,18 @@ using System.Runtime.CompilerServices;
 
 namespace Kap16.Priklad15;
 
-class OrderEventArgs : EventArgs
-{
-    public int Number { get; }
-    public decimal Amount { get; }
-
-    public OrderEventArgs(int number, decimal amount)
-    {
-        Number = number;
-        Amount = amount;
-    }
-}
-
-class Eshop
-{
-    public event EventHandler<OrderEventArgs>? OrderReceived;
-
-    protected virtual void OnOrderReceived(OrderEventArgs e) =>
-        OrderReceived?.Invoke(this, e);
-
-    public void Accept(int number, decimal amount) =>
-        OnOrderReceived(new OrderEventArgs(number, amount));
-}
-
 public static class Priklad
 {
-    public const string Popis = "Vlastní typy argumentů událostí (delegati-a-udalosti-rozsireni.md)";
+    public const string Popis = "Zachycení proměnných (closures) (delegati-a-udalosti-rozsireni.md)";
 
-    public static Task Spustit()
+    public static async Task Spustit()
     {
-        Console.WriteLine("Tato ukázka obsahuje pouze deklarace typů, nic se nevypisuje.");
-        return Task.CompletedTask;
+        var action = new List<Action>();
+        for (int i = 0; i < 3; i++)
+        {
+            int copy = i;                        // vlastní proměnná pro každý průchod
+            action.Add(() => Console.Write(copy + " "));
+        }
+        action.ForEach(a => a());   // 0 1 2 (bez kopie by se vypsalo 3 3 3)
     }
 }

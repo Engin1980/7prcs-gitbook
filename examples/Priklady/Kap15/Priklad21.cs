@@ -1,4 +1,4 @@
-// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „GroupBy a Join“
+// Ukázka z kapitoly „Kolekce a LINQ“, oddíl „Inicializace kolekcí a collection expressions“
 // Zdroj: datove-typy/kolekce/kolekce-rozsireni.md
 using System.Globalization;
 using System.Text;
@@ -10,20 +10,14 @@ namespace Kap15.Priklad21;
 
 public static class Priklad
 {
-    public const string Popis = "GroupBy a Join (kolekce-rozsireni.md)";
+    public const string Popis = "Inicializace kolekcí a collection expressions (kolekce-rozsireni.md)";
 
     public static async Task Spustit()
     {
-        var students = Data.Studenti();   // data z úvodu do LINQ
+        int[] a = [1, 2, 3];
+        List<int> b = [4, 5];
+        List<int> joined = [..a, ..b, 6];     // 1, 2, 3, 4, 5, 6
 
-        var subjects = new[] { ("Eva", "Matematika"), ("Jan", "Fyzika") };
-
-        var connection = students.Join(
-            subjects,
-            s => s.Name,                 // klíč z první kolekce
-            p => p.Item1,                 // klíč z druhé kolekce
-            (s, p) => $"{s.Name}: {p.Item2}");
-
-        Console.WriteLine(string.Join("; ", connection));   // Eva: Matematika; Jan: Fyzika
+        Console.WriteLine(string.Join(",", joined));
     }
 }

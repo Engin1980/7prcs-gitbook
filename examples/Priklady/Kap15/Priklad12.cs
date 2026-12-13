@@ -14,7 +14,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var students = Data.Studenti();   // data z úvodu do LINQ
+        var students = Data.Students();   // data z úvodu do LINQ
 
         // method syntax
         var a = students.Where(s => s.Average < 1.5).Select(s => s.Name);
