@@ -217,16 +217,7 @@ Pokud přetížíme `==`, musíme přetížit i `!=` a přepsat `Equals` a `GetH
 
 Přetížit lze jen některé operátory. Přehled ukazuje následující tabulka.
 
-| Skupina | Operátory | Poznámka |
-| --- | --- | --- |
-| Unární aritmetické a logické | `+x`, `-x`, `!x`, `~x` | |
-| Inkrement a dekrement | `++`, `--` | jeden zápis platí pro předponu i příponu |
-| Pravdivost | `true`, `false` | přetěžují se vždy společně |
-| Binární aritmetické | `+`, `-`, `*`, `/`, `%` | |
-| Bitové a logické | `&`, `\|`, `^` | |
-| Posuny | `<<`, `>>`, `>>>` | druhý operand je `int` |
-| Porovnání | `==` a `!=`, `<` a `>`, `<=` a `>=` | vždy v párech |
-| Konverze | `implicit`, `explicit` | vytvářejí konverzi typu |
+<table><thead><tr><th width="247">Skupina</th><th width="142">Operátory</th><th>Poznámka</th></tr></thead><tbody><tr><td>Unární aritmetické a logické</td><td><code>+x</code>, <code>-x</code>, <code>!x</code>, <code>~x</code></td><td></td></tr><tr><td>Inkrement a dekrement</td><td><code>++</code>, <code>--</code></td><td>jeden zápis platí pro předponu i příponu</td></tr><tr><td>Pravdivost</td><td><code>true</code>, <code>false</code></td><td>udávají přetížení při vyhodnocení na <code>true</code>/<code>false</code>, například uvnitř <code>if</code>  podmínky; přetěžují se vždy společně</td></tr><tr><td>Binární aritmetické</td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td><td></td></tr><tr><td>Bitové a logické</td><td><code>&#x26;</code>, <code>|</code>, <code>^</code></td><td></td></tr><tr><td>Posuny</td><td><code>&#x3C;&#x3C;</code>, <code>>></code>, <code>>>></code></td><td>druhý operand je <code>int</code></td></tr><tr><td>Porovnání</td><td><code>==</code> a <code>!=</code>, <code>&#x3C;</code> a <code>></code>, <code>&#x3C;=</code> a <code>>=</code></td><td>vždy v párech</td></tr><tr><td>Konverze</td><td><code>implicit</code>, <code>explicit</code></td><td>vytvářejí konverzi typu</td></tr></tbody></table>
 
 Operátory porovnání se přetěžují vždy po dvojicích: kdo definuje `==`, musí definovat i `!=`, a stejně tak `<` s `>` a `<=` s `>=`. Složené operátory jako `+=` se odvodí z binárních operátorů, takže jejich přetížení zvlášť většinou nepotřebujeme. Nejnovější verze jazyka umožňují definovat je i samostatně pro úsporu alokací. Operátory `&&` a `||` nelze přetížit přímo, ale vyhodnocují se pomocí přetížených `&`, `|`, `true` a `false`.
 
@@ -247,7 +238,7 @@ var seznam = new List<string>();      // List<string>
 Doporučujeme používat `var` tam, kde je typ zřejmý z pravé strany, a jinde psát typ výslovně kvůli čitelnosti.
 
 {% hint style="info" %}
-Je třeba si uvědomit, že `var` zachovává typovou bezpenčost. Typ proměnné je známý a jasně daný, jen se odvozuje v době kompilace z kontextu.
+Je třeba si uvědomit, že `var` zachovává typovou bezpečnost. Typ proměnné je známý a jasně daný, jen se odvozuje v době kompilace z kontextu.
 
 Je to rozdíl oproti kličovému slovu `dynamic` (které zde v opoře neuvádíme) a do kterého obecně lze vložit cokoliv.
 {% endhint %}
@@ -293,13 +284,13 @@ Ukázka využívá poslední bod: protože `JePrazdny` je statická metoda, `nul
 
 ## In, out a ref parametry, Params collections
 
-Parametry se standardně předávají **hodnotou**. To  znamená, že po pouštění funkce se původní volaná hodnota nemění.&#x20;
+Parametry se standardně předávají **hodnotou**. To znamená, že po pouštění funkce se původní volaná hodnota nemění.
 
-Pro jiné způsoby slouží modifikátory:&#x20;
+Pro jiné způsoby slouží modifikátory:
 
 * Parametr **`ref`** předá odkaz na proměnnou volajícího, takže metoda může její hodnotu změnit. Uvnitř metody tedy může dojít ke změně parametru a zároveň se tato změna vypropaguje ven z volané metody.
-* Parametr **`out`** slouží k vrácení další hodnoty a metoda jej musí nastavit.&#x20;
-* Parametr **`in`** předává odkaz pouze pro čtení, což se hodí u velkých struktur.&#x20;
+* Parametr **`out`** slouží k vrácení další hodnoty a metoda jej musí nastavit.
+* Parametr **`in`** předává odkaz pouze pro čtení, což se hodí u velkých struktur.
 
 Modifikátor se uvádí i při volání (kromě `in`).
 
@@ -330,7 +321,7 @@ Console.WriteLine(Soucet());             // 0
 ```
 
 {% hint style="warning" %}
-Parametry `ref`, `out` a `in` nelze použít v metodách označených `async` ani v iterátorech (`yield return`). Důvodem je, že asynchronní metoda se po `await` může obnovit později a na jiném vlákně, ale odkaz na proměnnou na zásobníku volajícího by v té době už nemusel být platný. Proto se těmto parametrům v moderním kódu snažíme vyhýbat a výsledky vracíme návratovou hodnotou, nejčastěji n-ticí nebo malým záznamem (`record`). Například místo `bool ZkusDelit(int a, int b, out int vysledek)` zvolíme `(bool Uspech, int Vysledek) ZkusDelit(int a, int b)`. Jak se `async` metody chovají, vysvětluje kapitola [Asynchronní programování](../asynchronni-programovani/README.md).
+Parametry `ref`, `out` a `in` nelze použít v metodách označených `async` ani v iterátorech (`yield return`). Důvodem je, že asynchronní metoda se po `await` může obnovit později a na jiném vlákně, ale odkaz na proměnnou na zásobníku volajícího by v té době už nemusel být platný. Proto se těmto parametrům v moderním kódu snažíme vyhýbat a výsledky vracíme návratovou hodnotou, nejčastěji n-ticí nebo malým záznamem (`record`). Například místo `bool ZkusDelit(int a, int b, out int vysledek)` zvolíme `(bool Uspech, int Vysledek) ZkusDelit(int a, int b)`. Jak se `async` metody chovají, vysvětluje kapitola [asynchronni-programovani](../asynchronni-programovani/ "mention").
 {% endhint %}
 
 ## Object a collection initializers
@@ -501,14 +492,7 @@ Console.WriteLine(Vetsi("a", "b"));      // b
 
 Bez omezení by kompilátor nevěděl, že typ `T` má metodu `CompareTo`, a ohlásil by chybu. Nejběžnější omezení shrnuje následující přehled s ukázkami.
 
-| Omezení | Význam |
-| --- | --- |
-| `where T : class` | `T` musí být referenční typ |
-| `where T : struct` | `T` musí být hodnotový typ, který nemůže být `null` |
-| `where T : new()` | `T` musí mít veřejný bezparametrický konstruktor |
-| `where T : Zvire` | `T` musí být třída `Zvire` nebo její potomek |
-| `where T : IComparable<T>` | `T` musí implementovat dané rozhraní |
-| `where T : notnull` | `T` nesmí být typ povolující `null` |
+<table><thead><tr><th width="270">Omezení</th><th>Význam</th></tr></thead><tbody><tr><td><code>where T : class</code></td><td><code>T</code> musí být referenční typ</td></tr><tr><td><code>where T : struct</code></td><td><code>T</code> musí být hodnotový typ, který nemůže být <code>null</code></td></tr><tr><td><code>where T : new()</code></td><td><code>T</code> musí mít veřejný bezparametrický konstruktor</td></tr><tr><td><code>where T : Zvire</code></td><td><code>T</code> musí být třída <code>Zvire</code> nebo její potomek</td></tr><tr><td><code>where T : IComparable&#x3C;T></code></td><td><code>T</code> musí implementovat dané rozhraní</td></tr><tr><td><code>where T : notnull</code></td><td><code>T</code> nesmí být typ povolující <code>null</code></td></tr></tbody></table>
 
 ```csharp
 // class a struct: omezení na druh typu
@@ -562,4 +546,4 @@ Třída `List<T>` variance nepodporuje, protože T se u ní vrací i přijímá.
 
 ## Shrnutí
 
-**N-tice** (`ValueTuple`) spojují více hodnot, mohou mít jména a lze je rozložit do proměnných (**deconstruction**). Pro práci s `null` slouží operátory `??`, `??=`, `?.`, `?[]` a `!`. Operátor `nameof` vrací název prvku jako text a `typeof` a `GetType()` informace o typu. **Přetěžování operátorů** a konverzní operátory `implicit` a `explicit` dávají vlastním typům přirozené chování. Klíčové slovo `var` odvozuje typ při překladu, **rozšiřující metody** doplňují typy o nové metody, parametry `ref`, `out`, `in` a `params` upravují způsob předávání argumentů. **Inicializátory** zkracují vytváření objektů a kolekcí, **indexery** umožňují zápis `objekt[i]`, operátory `^` a `..` zjednodušují práci s pozicemi a rozsahy. **Pattern matching** s `is`, `is not` a `switch` výrazy zjednodušuje podmíněnou logiku. **Generika** s omezeními `where` a **variancí** `in` a `out` umožňují psát typově bezpečný obecný kód. Další jazykové prvky najdete v [rozšiřující části](specificke-konstrukce-c-rozsireni.md).
+**N-tice** (`ValueTuple`) spojují více hodnot, mohou mít jména a lze je rozložit do proměnných (**deconstruction**). Pro práci s `null` slouží operátory `??`, `??=`, `?.`, `?[]` a `!`. Operátor `nameof` vrací název prvku jako text a `typeof` a `GetType()` informace o typu. **Přetěžování operátorů** a konverzní operátory `implicit` a `explicit` dávají vlastním typům přirozené chování. Klíčové slovo `var` odvozuje typ při překladu, **rozšiřující metody** doplňují typy o nové metody, parametry `ref`, `out`, `in` a `params` upravují způsob předávání argumentů. **Inicializátory** zkracují vytváření objektů a kolekcí, **indexery** umožňují zápis `objekt[i]`, operátory `^` a `..` zjednodušují práci s pozicemi a rozsahy. **Pattern matching** s `is`, `is not` a `switch` výrazy zjednodušuje podmíněnou logiku. **Generika** s omezeními `where` a **variancí** `in` a `out` umožňují psát typově bezpečný obecný kód. Další jazykové prvky najdete v [specificke-konstrukce-c-rozsireni.md](specificke-konstrukce-c-rozsireni.md "mention").
