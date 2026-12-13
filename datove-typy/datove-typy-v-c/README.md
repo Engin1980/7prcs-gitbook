@@ -8,9 +8,9 @@ Typ určuje, kolik paměti hodnota zabere, jak se interpretuje a které operace 
 
 ## Hodnotové a referenční typy
 
-Typy se v C# dělí do dvou základních skupin, které se liší tím, jak uchovávají data.&#x20;
+Typy se v C# dělí do dvou základních skupin, které se liší tím, jak uchovávají data.
 
-* **Hodnotové typy** (_value types_) obsahují přímo vlastní hodnotu. Patří mezi ně číselné typy, `bool`, `char`, výčty `enum` a struktury `struct`. Při přiřazení se hodnota **zkopíruje**, takže obě proměnné jsou nezávislé.&#x20;
+* **Hodnotové typy** (_value types_) obsahují přímo vlastní hodnotu. Patří mezi ně číselné typy, `bool`, `char`, výčty `enum` a struktury `struct`. Při přiřazení se hodnota **zkopíruje**, takže obě proměnné jsou nezávislé.
 * **Referenční typy** (_reference types_) uchovávají pouze **odkaz** na objekt umístěný jinde v paměti. Patří sem třídy, pole, rozhraní, delegáty a `string`. Při přiřazení se zkopíruje jen odkaz, takže obě proměnné ukazují na tentýž objekt.
 
 ```csharp
@@ -109,7 +109,7 @@ Typ **`char`** uchovává jeden znak v kódování UTF-16 (16 bitů). Literál z
 
 ### Datový typ enum
 
-**Výčtový typ** (`enum`) je sada pojmenovaných celočíselných konstant. Zlepšuje čitelnost a bezpečnost, protože místo čísla 2 zapíšeme `Den.Streda`.&#x20;
+**Výčtový typ** (`enum`) je sada pojmenovaných celočíselných konstant. Zlepšuje čitelnost a bezpečnost, protože místo čísla 2 zapíšeme `Den.Streda`.
 
 ```csharp
 enum Den { Pondeli, Utery, Streda, Ctvrtek, Patek, Sobota, Nedele }
@@ -159,7 +159,7 @@ Způsob, jak si přetečení nechat ohlásit, je popsáno v [datove-typy-v-c-roz
 
 ### Implicitní a explicitní konverze datových typů
 
-**Konverze** (*conversion*) je převod hodnoty z jednoho datového typu na jiný, například z `int` na `double` nebo z `double` na `int`. Potřebujeme ji, protože proměnná má pevný typ a výraz, ve kterém se typy míchají, musí mít jednoznačný výsledek. Konverze mohou být dvojího druhu, podle toho, zda při nich hrozí ztráta informace.
+**Konverze** (_conversion_) je převod hodnoty z jednoho datového typu na jiný, například z `int` na `double` nebo z `double` na `int`. Potřebujeme ji, protože proměnná má pevný typ a výraz, ve kterém se typy míchají, musí mít jednoznačný výsledek. Konverze mohou být dvojího druhu, podle toho, zda při nich hrozí ztráta informace.
 
 **Implicitní konverze** proběhne automaticky, pokud nemůže dojít ke ztrátě informace, například z `int` na `long` nebo z `int` na `double`. **Explicitní konverze** (přetypování, _cast_) je nutná tam, kde by ztráta nastat mohla, a zapisujeme ji typem v závorkách. Při převodu na menší typ se může hodnota zkrátit nebo se ztratí desetinná část.
 
@@ -288,7 +288,7 @@ Console.WriteLine(p.Hodnota);   // 1
 
 ### Metody
 
-**Metoda** je pojmenovaný blok kódu, který může přijímat parametry a vracet hodnotu. Je to stejný pojem jako v jiných jazycích. Metoda `Vloz` v příkladu nic nevrací (`void`) a upraví stav objektu.&#x20;
+**Metoda** je pojmenovaný blok kódu, který může přijímat parametry a vracet hodnotu. Je to stejný pojem jako v jiných jazycích. Metoda `Vloz` v příkladu nic nevrací (`void`) a upraví stav objektu.
 
 Stejnou metodu můžeme zapsat dvěma způsoby. Klasický zápis má tělo ve složených závorkách. Pokud tělo tvoří jediný výraz, můžeme použít zkrácený zápis s operátorem `=>` (**člen s výrazovým tělem**), který vypadá jako lambda výraz:
 
@@ -309,7 +309,7 @@ class Kalkulacka
 Obě metody dělají totéž a volají se stejně. Zkrácený zápis se hodí pro jednoduché metody, delší logiku s více příkazy ponecháme v klasickém zápisu.
 
 {% hint style="info" %}
-U metod se velmi často používá k  zápisu tzv. lambda výrazů. Poznáte je podle operátoru `=>`. Blíže bude tato oblast vysvětlena v [#lambda-vyrazy-a-anonymni-funkce](../../techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md#lambda-vyrazy-a-anonymni-funkce "mention").
+U metod se velmi často používá k zápisu tzv. lambda výrazů. Poznáte je podle operátoru `=>`. Blíže bude tato oblast vysvětlena v [lambda-vyrazy](../../techniky/lambda-vyrazy/ "mention").
 {% endhint %}
 
 ### Konstruktor
@@ -340,12 +340,12 @@ Console.WriteLine(ucet);   // Eva: 1250 Kč
 
 Dostupnost jednotlivých modifikátorů shrnuje následující tabulka.
 
-| Modifikátor | Ve stejné třídě | V jiné třídě stejného projektu | V potomkovi | V libovolné jiné třídě |
-| --- | --- | --- | --- | --- |
-| `public` | ano | ano | ano | ano |
-| `internal` | ano | ano | ano, ve stejném projektu | ne |
-| `protected` | ano | ne | ano | ne |
-| `private` | ano | ne | ne | ne |
+| Modifikátor | Ve stejné třídě | V jiné třídě stejného projektu | V potomkovi              | V libovolné jiné třídě |
+| ----------- | --------------- | ------------------------------ | ------------------------ | ---------------------- |
+| `public`    | ano             | ano                            | ano                      | ano                    |
+| `internal`  | ano             | ano                            | ano, ve stejném projektu | ne                     |
+| `protected` | ano             | ne                             | ano                      | ne                     |
+| `private`   | ano             | ne                             | ne                       | ne                     |
 
 Potomek je třída odvozená dědičností, které se věnuje kapitola [Dědičnost](../../dedicnost-1.md). Existují také kombinace `protected internal` (dostupné v rámci projektu a v potomcích) a `private protected` (dostupné v potomcích jen ve stejném projektu).
 
@@ -434,7 +434,7 @@ Každé volání konstruktoru zvýší sdílené statické počítadlo. Ke stati
 
 ### Statické třídy a statický konstruktor
 
-**Statická třída** (`static class`) obsahuje pouze statické členy a nelze z ní vytvořit instanci ani od ní dědit. Hodí se pro sady pomocných funkcí, například `Math` nebo `Console`.&#x20;
+**Statická třída** (`static class`) obsahuje pouze statické členy a nelze z ní vytvořit instanci ani od ní dědit. Hodí se pro sady pomocných funkcí, například `Math` nebo `Console`.
 
 **Statický konstruktor** je konstruktor označený `static`, který nemá parametry ani modifikátor přístupu a běhové prostředí jej zavolá automaticky jedenkrát, před prvním použitím typu. Slouží k inicializaci statických dat.
 

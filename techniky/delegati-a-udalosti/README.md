@@ -4,9 +4,9 @@ Někdy potřebujeme předat do metody jako parametr nikoli data, ale **chování
 
 ## Delegát (delegate)
 
-**Delegát** je typ, který představuje **odkaz na metodu** určitého tvaru, tedy s danými parametry a návratovým typem. Proměnná typu delegát pak může uchovávat jakoukoli metodu odpovídající tomuto tvaru, předávat se jako parametr a později se zavolat. Obdobou v jiných jazycích jsou ukazatele na funkce nebo funkcionální rozhraní. Delegát je typově bezpečný: kompilátor ohlídá, že přiřazená metoda má správný podpis.
+**Delegát** je typ, který představuje **odkaz na metodu** určitého tvaru, tedy s danými parametry a návratovým typem. Proměnná typu delegát pak může uchovávat jakoukoli metodu odpovídající tomuto tvaru, předávat se jako parametr a později se zavolat. Obdobou v jiných jazycích jsou ukazatele na funkce nebo funkcionální rozhraní. Delegát je typově bezpečný: kompilátor ohlídá, že přiřazená metoda má správnou signaturu - tedy že sedí datové typy a počet parametrů a také že odpovídá návratový typ.
 
-## Deklarace delegáta
+### Deklarace delegáta
 
 Delegát deklarujeme klíčovým slovem `delegate` a zapisujeme jako hlavičku metody bez těla. Určuje parametry a návratový typ metod, které lze přiřadit.
 
@@ -16,9 +16,9 @@ delegate int Operace(int a, int b);
 
 Delegát `Operace` představuje libovolnou metodu, která přijímá dva `int` a vrací `int`. Samotná deklarace je pouze popis typu, ještě na žádnou metodu neukazuje.
 
-## Vytvoření instance delegáta
+### Vytvoření instance delegáta
 
-Instanci delegáta získáme přiřazením názvu metody se shodným podpisem. Zápis s `new Operace(Secti)` je také možný, ale stručnější je přímé přiřazení.
+Instanci delegáta získáme přiřazením názvu metody se shodným podpisem.
 
 ```csharp
 static int Secti(int a, int b) => a + b;
@@ -30,21 +30,27 @@ op = Vynasob;                // přesměrujeme na jinou metodu
 
 Proměnná `op` nyní může odkazovat na kteroukoli z obou metod, protože mají shodný podpis. Metoda s jiným podpisem by způsobila chybu kompilace.
 
-## Volání delegáta
+{% hint style="info" %}
+Zápis `Operace op = new Operace(Secti)` je také možný, ale stručnější je přímé přiřazení.
+{% endhint %}
+
+### Volání delegáta
 
 Delegáta voláme jako běžnou metodu, případně zápisem `op.Invoke(...)`. Pokud může být `null`, je bezpečné použít `op?.Invoke(...)`.
 
 ```csharp
 Operace op = Secti;
-Console.WriteLine(op(3, 4));     // 7
+int x = op(3, 4);     // 7
+int y = op.Invoke(3, 4); // 7
 
 op = Vynasob;
-Console.WriteLine(op(3, 4));     // 12
+x = op(3, 4); // 12
+y = op.Invoke(3, 4);  // 12
 ```
 
 Stejný řádek `op(3, 4)` tedy provede podle aktuálního obsahu proměnné různé výpočty. V tom spočívá užitečnost delegátů.
 
-## Předávání metod jako parametrů
+### Předávání metod jako parametrů
 
 Delegát lze použít jako parametr metody. Metoda tak dostane chování od volajícího a nemusí vědět, co přesně se provede. Typickým příkladem je metoda, která na každý prvek pole použije zadanou operaci.
 
@@ -65,7 +71,7 @@ ProvedNaVsech(new[] { 1, 2, 3 }, x => x + 100);     // 101, 102, 103
 
 Druhé volání používá **lambda výraz** `x => x + 100`, tedy funkci bez názvu zapsanou přímo v místě použití. Lambdy jsou v praxi nejběžnější způsob, jak delegáta vytvořit.
 
-## Multicast delegáti
+### Multicast delegáti
 
 Delegát může odkazovat na **více metod současně**. Přidáváme je operátorem `+=` a odebíráme operátorem `-=`. Při volání se provedou postupně v pořadí přidání. Takovému delegátu se říká **multicast**. Pokud má návratovou hodnotu, vrátí se hodnota poslední metody.
 
@@ -80,7 +86,7 @@ oznameni();   // První, Druhý, Třetí
 
 Jedno volání provede všechny tři akce. Tento mechanismus využívají události: jeden zdroj upozorní libovolný počet odběratelů.
 
-## Vestavěné delegáty Action a Func
+### Vestavěné delegáty Action a Func
 
 Knihovna .NET obsahuje generické delegáty pro většinu případů, takže vlastní deklarace většinou nepotřebujeme. **`Action`** představuje metodu **bez návratové hodnoty** (`void`) s až šestnácti parametry (`Action<int, string>`). **`Func`** představuje metodu **s návratovou hodnotou**, přičemž poslední typový parametr je návratový typ (`Func<int, int, int>` přijímá dva `int` a vrací `int`).
 
@@ -96,7 +102,9 @@ Func<double> nahodne = () => Random.Shared.NextDouble();
 
 Delegáty `Action` a `Func` využívá například LINQ: parametr metody `Where` je ve skutečnosti `Func<T, bool>`.
 
-## Predikát Predicate\<T\>
+todoai: tady připiš podrobnější vysvětlení Action a Func s popisem jejich parametrů a variant.
+
+### Predikát Predicate\<T>
 
 **`Predicate<T>`** je delegát, který přijímá jeden parametr a vrací `bool`. Určuje, zda hodnota splňuje podmínku. Používají jej například metody `List<T>.Find` nebo `RemoveAll`.
 
@@ -113,7 +121,7 @@ Funkčně je ekvivalentní `Func<T, bool>`, ale má svůj vlastní název, a pro
 
 ## Události (events)
 
-**Událost** (*event*) je mechanismus, kterým objekt, **vydavatel** (*publisher*), oznamuje ostatním objektům, **odběratelům** (*subscribers*), že se něco stalo. Vydavatel neví, kdo jeho události odebírá a kolik jich je, jen oznámení vyvolá. Odběratelé se přihlásí a v reakci se zavolá jejich metoda. Je to implementace návrhového vzoru *Observer*. Klasickým příkladem je kliknutí na tlačítko: tlačítko nezná, co má aplikace dělat, jen vyvolá událost `Click`.
+**Událost** (_event_) je mechanismus, kterým objekt, **vydavatel** (_publisher_), oznamuje ostatním objektům, **odběratelům** (_subscribers_), že se něco stalo. Vydavatel neví, kdo jeho události odebírá a kolik jich je, jen oznámení vyvolá. Odběratelé se přihlásí a v reakci se zavolá jejich metoda. Je to implementace návrhového vzoru _Observer_. Klasickým příkladem je kliknutí na tlačítko: tlačítko nezná, co má aplikace dělat, jen vyvolá událost `Click`.
 
 ```mermaid
 sequenceDiagram
@@ -143,13 +151,16 @@ class Teplomer
         set
         {
             teplota = value;
-            TeplotaZmenena?.Invoke(teplota);   // vyvolání události
+            if (TeplotaZmenena != null)        // vyvolání události
+                TeplotaZmenena(teplota);
+            
+            TeplotaZmenena?.Invoke(teplota);   // rychlejší vyvolání události
         }
     }
 }
 ```
 
-Událost je typu `Action<double>`, takže odběratelé dostanou novou teplotu. Otazník označuje, že událost může být `null`, pokud ji nikdo neodebírá.
+Událost je typu `Action<double>`, takže odběratelé dostanou novou teplotu, která se posílá jako parametr. Otazník označuje, že událost může být `null`, pokud ji nikdo neodebírá.
 
 ### Vyvolání události
 
@@ -179,7 +190,7 @@ teplomer.Teplota = 20;   // reaguje už jen druhý odběratel
 
 Odhlásit lze jen pojmenovanou metodu, nikoli lambdu zapsanou přímo, protože by nešlo určit, která instance se má odebrat. Zapomenuté odhlášení může způsobit, že vydavatel udržuje při životě objekty, které už nepotřebujeme. Více v rozšiřující části.
 
-## EventHandler a EventHandler\<TEventArgs\>
+### EventHandler a EventHandler\<TEventArgs>
 
 Pro události existuje ustálená konvence. Delegát **`EventHandler`** má dva parametry: `object? sender` (kdo událost vyvolal) a `EventArgs e` (data události). Varianta **`EventHandler<TEventArgs>`** nese vlastní typ dat. Knihovní třídy, WinForms i WPF tuto konvenci dodržují, proto ji dodržujeme i my.
 
@@ -207,7 +218,7 @@ t.Zmer(22.5);   // Nově 22,5 °C
 
 Vydavatel předává sebe sama jako `sender` a data jako objekt odvozený od `EventArgs`. Odběratel tak může zjistit, který objekt událost vyvolal, a využít další informace o ní. Název události bývá v minulém čase (`TeplotaZmenena`, `Clicked`), vyvolávající metodu často pojmenováváme `OnTeplotaZmenena`.
 
-## Vztah mezi delegátem a událostí
+### Vztah mezi delegátem a událostí
 
 Událost je v podstatě **delegát s omezeným přístupem**. Veřejný delegát by mohl kdokoli zvenčí zavolat, přepsat přiřazením `=` a tím odstranit ostatní odběratele. Událost vnější kód dovoluje pouze přihlásit (`+=`) a odhlásit (`-=`), zatímco volání a nulování jsou vyhrazeny vlastní třídě. Událost tak chrání vydavatele před zásahy zvenčí.
 

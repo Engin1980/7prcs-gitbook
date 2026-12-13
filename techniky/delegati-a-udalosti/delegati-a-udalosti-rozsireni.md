@@ -1,8 +1,8 @@
-# Delegáti a události - Extended
+# Delegáti a události - rozšíření
 
 > Rozšiřující část je nepovinná a slouží pouze jako další informační zdroj pro studenty.
 
-Tato část navazuje na [základní část](README.md) a není nezbytným minimem. Podíváme se na anonymní metody, zachycení proměnných, volbu mezi vlastním delegátem a typy `Action` a `Func`, vlastní argumenty událostí, bezpečné vyvolávání a správu odběratelů.
+Tato část navazuje na [základní část](./) a není nezbytným minimem. Podíváme se na anonymní metody, zachycení proměnných, volbu mezi vlastním delegátem a typy `Action` a `Func`, vlastní argumenty událostí, bezpečné vyvolávání a správu odběratelů.
 
 ## Anonymní metody
 
@@ -20,7 +20,7 @@ Obě varianty dělají totéž, lambda je jen kratší.
 
 ## Zachycení proměnných (closures)
 
-Lambda výraz nebo anonymní metoda může používat lokální proměnné okolní metody. Říkáme, že je **zachytí** (*closure*). Zachycená proměnná přitom nezaniká s koncem metody, dokud je delegát používán, a lambda vidí její **aktuální hodnotu**, nikoli kopii z okamžiku vytvoření.
+Lambda výraz nebo anonymní metoda může používat lokální proměnné okolní metody. Říkáme, že je **zachytí** (_closure_). Zachycená proměnná přitom nezaniká s koncem metody, dokud je delegát používán, a lambda vidí její **aktuální hodnotu**, nikoli kopii z okamžiku vytvoření.
 
 ```csharp
 int pocitadlo = 0;
@@ -80,7 +80,7 @@ Vyvolání události je zabaleno do chráněné virtuální metody `OnObjednavka
 
 ## Bezpečné vyvolávání událostí
 
-Pokud událost nemá odběratele, je `null`, a proto ji vyvoláváme pomocí `?.Invoke(...)`. V programech s více vlákny by se mohl odběratel odhlásit mezi kontrolou a vyvoláním. Zápis `?.Invoke` je proti tomu bezpečný, protože si hodnotu delegáta před voláním zkopíruje do pomocné proměnné. Přesto je třeba pamatovat na dvě věci. Odběratelé se volají postupně a pokud jeden z nich vyvolá výjimku, další už se nezavolají. Pokud na tom záleží, můžeme projít odběratele jednotlivě metodou `GetInvocationList()` a výjimky zpracovat.
+Pokud událost nemá odběratele, je `null`, a proto ji vyvoláváme pomocí s ochranou (`if (event ≠ null) ...`) nebo `event?.Invoke(...)`. V programech s více vlákny by se však u varianty `if` mohl odběratel odhlásit mezi kontrolou a vyvoláním. Zápis `?.Invoke` je proti tomu bezpečný, protože si hodnotu delegáta před voláním zkopíruje do pomocné proměnné. Přesto je třeba pamatovat na dvě věci. Odběratelé se volají postupně a pokud jeden z nich vyvolá výjimku, další už se nezavolají. Pokud na tom záleží, můžeme projít odběratele jednotlivě metodou `GetInvocationList()` a výjimky zpracovat.
 
 ```csharp
 foreach (EventHandler<ObjednavkaEventArgs> odberatel
@@ -95,7 +95,7 @@ Tento postup se používá jen tam, kde je odolnost vůči chybě odběratelů d
 
 ## Odhlášení odběratelů a správa životního cyklu
 
-Vydavatel drží na své odběratele odkazy. Proto pokud se odběratel neodhlásí a vydavatel žije déle než on, **odběratel nemůže být uvolněn z paměti**, ačkoli jej už nepotřebujeme. Jde o typický zdroj úniků paměti (*memory leaks*). Odběratele je proto třeba odhlásit, když přestane být potřeba, například při zavření okna nebo v metodě `Dispose`.
+Vydavatel drží na své odběratele odkazy. Proto pokud se odběratel neodhlásí a vydavatel žije déle než on, **odběratel nemůže být uvolněn z paměti**, ačkoli jej už nepotřebujeme. Jde o typický zdroj úniků paměti (_memory leaks_). Odběratele je proto třeba odhlásit, když přestane být potřeba, například při zavření okna nebo v metodě `Dispose`.
 
 ```csharp
 class Okno : IDisposable
@@ -118,7 +118,7 @@ Odhlášení je možné jen u pojmenované metody, proto se pro dlouhodobé odb�
 
 ## Slabé události (Weak Events)
 
-**Slabá událost** (*weak event*) je vzor, ve kterém vydavatel drží na odběratele jen **slabý odkaz** (*weak reference*), který Garbage Collector nebere v úvahu, takže zapomenuté odhlášení nezpůsobí únik paměti. Platforma .NET nabízí podporu například ve WPF třídou `WeakEventManager`. Jde o specializované řešení pro dlouhodobé vydavatele s mnoha krátkodobými odběrateli, které potřebujeme zřídka. Zpravidla stačí důsledně odhlašovat.
+**Slabá událost** (_weak event_) je vzor, ve kterém vydavatel drží na odběratele jen **slabý odkaz** (_weak reference_), který Garbage Collector nebere v úvahu, takže zapomenuté odhlášení nezpůsobí únik paměti. Platforma .NET nabízí podporu například ve WPF třídou `WeakEventManager`. Jde o specializované řešení pro dlouhodobé vydavatele s mnoha krátkodobými odběrateli, které potřebujeme zřídka. Zpravidla stačí důsledně odhlašovat.
 
 ## Shrnutí
 
