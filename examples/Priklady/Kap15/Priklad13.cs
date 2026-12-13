@@ -14,14 +14,14 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var studenti = Data.Studenti();   // data z úvodu do LINQ
+        var students = Data.Studenti();   // data z úvodu do LINQ
 
-        var nejlepsi = studenti
-            .Where(s => s.Vek == 20)
-            .OrderBy(s => s.Prumer)
-            .Select(s => s.Jmeno)
+        var best = students
+            .Where(s => s.Age == 20)
+            .OrderBy(s => s.Average)
+            .Select(s => s.Name)
             .ToList();
 
-        Console.WriteLine(string.Join(", ", nejlepsi));   // Anna, Eva
+        Console.WriteLine(string.Join(", ", best));   // Anna, Eva
     }
 }

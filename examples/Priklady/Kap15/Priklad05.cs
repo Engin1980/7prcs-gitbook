@@ -14,16 +14,16 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var fronta = new Queue<string>();
-        fronta.Enqueue("první");
-        fronta.Enqueue("druhý");
-        Console.WriteLine(fronta.Dequeue());   // první
-        Console.WriteLine(fronta.Peek());      // druhý, jen nahlédnutí
+        var queue = new Queue<string>();
+        queue.Enqueue("první");
+        queue.Enqueue("druhý");
+        Console.WriteLine(queue.Dequeue());   // první
+        Console.WriteLine(queue.Peek());      // druhý, jen nahlédnutí
 
-        var zasobnik = new Stack<string>();
-        zasobnik.Push("a");
-        zasobnik.Push("b");
-        Console.WriteLine(zasobnik.Pop());     // b
-        Console.WriteLine(zasobnik.Peek());    // a
+        var stack = new Stack<string>();
+        stack.Push("a");
+        stack.Push("b");
+        Console.WriteLine(stack.Pop());     // b
+        Console.WriteLine(stack.Peek());    // a
     }
 }

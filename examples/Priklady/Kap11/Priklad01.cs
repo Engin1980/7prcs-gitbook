@@ -8,10 +8,10 @@ using System.Runtime.CompilerServices;
 
 namespace Kap11.Priklad01;
 
-interface IPojmenovany
+interface INamed
 {
-    string Jmeno { get; }
-    string Predstav();
+    string Name { get; }
+    string Introduce();
 }
 
 public static class Priklad

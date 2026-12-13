@@ -14,7 +14,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static double Odmocnina(double x)
+        static double SquareRoot(double x)
         {
             if (x < 0)
                 throw new ArgumentOutOfRangeException(nameof(x), "Hodnota nesmí být záporná.");
@@ -24,7 +24,7 @@ public static class Priklad
 
         try
         {
-            Odmocnina(-4);
+            SquareRoot(-4);
         }
         catch (ArgumentOutOfRangeException ex)
         {

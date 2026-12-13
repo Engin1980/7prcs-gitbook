@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        using (var zapis = new StreamWriter("a.txt"))
+        using (var writer = new StreamWriter("a.txt"))
         {
-            zapis.WriteLine("Ahoj");
+            writer.WriteLine("Ahoj");
         }   // zde se soubor uzavře
 
-        using var cteni = new StreamReader("a.txt");   // uzavře se na konci metody
-        Console.WriteLine(cteni.ReadToEnd());
+        using var reader = new StreamReader("a.txt");   // uzavře se na konci metody
+        Console.WriteLine(reader.ReadToEnd());
     }
 }

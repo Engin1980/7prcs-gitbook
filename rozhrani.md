@@ -1,6 +1,6 @@
 # Rozhraní
 
-Dědičnost jsme omezili na jednoho předka, ale často potřebujeme vyjádřit, že se dva nesouvisející typy umějí chovat stejně. Například třída `Auto` i třída `Letadlo` umějí „jet“, ale nemají společného předka, který by tuto schopnost definoval. K tomu slouží **rozhraní** (_interface_): čistý popis toho, co typ nabízí, bez toho, jak to dělá. V této kapitole si ukážeme, k čemu rozhraní slouží, jak se deklaruje a implementuje, jak se používá a jak lze jedním typem implementovat rozhraní více. Porovnáme je s abstraktní třídou a ukážeme, jak rozhraní umožňuje zacházet s různými objekty jednotně. Závěrečná část stručně přibližuje explicitní implementaci, výchozí implementace metod a dědičnost rozhraní.
+Dědičnost jsme omezili na jednoho předka, ale často potřebujeme vyjádřit, že se dva nesouvisející typy umějí chovat stejně. Například třída `Car` i třída `Airplane` umějí „jet“, ale nemají společného předka, který by tuto schopnost definoval. K tomu slouží **rozhraní** (_interface_): čistý popis toho, co typ nabízí, bez toho, jak to dělá. V této kapitole si ukážeme, k čemu rozhraní slouží, jak se deklaruje a implementuje, jak se používá a jak lze jedním typem implementovat rozhraní více. Porovnáme je s abstraktní třídou a ukážeme, jak rozhraní umožňuje zacházet s různými objekty jednotně. Závěrečná část stručně přibližuje explicitní implementaci, výchozí implementace metod a dědičnost rozhraní.
 
 ## Princip rozhraní
 
@@ -11,42 +11,42 @@ Dědičnost jsme omezili na jednoho předka, ale často potřebujeme vyjádřit,
 Rozhraní deklarujeme klíčovým slovem `interface`. Podle konvence jeho název začíná velkým písmenem `I`. Členy (metody, vlastnosti, události, indexery) se uvádějí pouze jako hlavičky bez těla a jsou implicitně veřejné.
 
 ```csharp
-interface IPojmenovany
+interface INamed
 {
-    string Jmeno { get; }
-    string Predstav();
+    string Name { get; }
+    string Introduce();
 }
 ```
 
-Rozhraní `IPojmenovany` předepisuje vlastnost `Jmeno` a metodu `Predstav`. Nemá žádná pole a nelze z něj vytvářet instance.
+Rozhraní `INamed` předepisuje vlastnost `Name` a metodu `Introduce`. Nemá žádná pole a nelze z něj vytvářet instance.
 
 ## Implementace rozhraní
 
 Třída rozhraní **implementuje** tak, že jej uvede za dvojtečkou a poskytne všechny jeho členy jako veřejné. Pokud některý člen chybí, kompilátor ohlásí chybu.
 
 ```csharp
-class Student : IPojmenovany
+class Student : INamed
 {
-    public string Jmeno { get; }
+    public string Name { get; }
 
-    public Student(string jmeno)
+    public Student(string name)
     {
-        Jmeno = jmeno;
+        Name = name;
     }
 
-    public string Predstav() => $"Jsem student {Jmeno}.";
+    public string Introduce() => $"Jsem student {Name}.";
 }
 
-class Ucitel : IPojmenovany
+class Teacher : INamed
 {
-    public string Jmeno { get; }
+    public string Name { get; }
 
-    public Ucitel(string jmeno)
+    public Teacher(string name)
     {
-        Jmeno = jmeno;
+        Name = name;
     }
 
-    public string Predstav() => $"Jsem učitel {Jmeno}.";
+    public string Introduce() => $"Jsem učitel {Name}.";
 }
 ```
 
@@ -57,25 +57,25 @@ Obě třídy splňují stejný kontrakt, ale každá ho implementuje po svém. S
 Proměnná může mít **typ rozhraní** a odkazovat na libovolný objekt, který toto rozhraní implementuje. Rozhraní tak používáme jako typ parametrů, návratových hodnot nebo prvků kolekcí.
 
 ```csharp
-static void Pozdrav(IPojmenovany osoba)
+static void Greeting(INamed person)
 {
-    Console.WriteLine(osoba.Predstav());
+    Console.WriteLine(person.Introduce());
 }
 
-IPojmenovany a = new Student("Eva");
-IPojmenovany b = new Ucitel("Jan");
+INamed a = new Student("Eva");
+INamed b = new Teacher("Jan");
 
-Pozdrav(a);   // Jsem student Eva.
-Pozdrav(b);   // Jsem učitel Jan.
+Greeting(a);   // Jsem student Eva.
+Greeting(b);   // Jsem učitel Jan.
 ```
 
-Metoda `Pozdrav` nezná konkrétní třídu. Pracuje jen s tím, co slibuje rozhraní, a proto ji lze použít pro libovolný typ, který rozhraní implementuje, včetně těch, které vzniknou později.
+Metoda `Greeting` nezná konkrétní třídu. Pracuje jen s tím, co slibuje rozhraní, a proto ji lze použít pro libovolný typ, který rozhraní implementuje, včetně těch, které vzniknou později.
 
 ```mermaid
 flowchart TB
-    I["«interface» IPojmenovany"]
+    I["«interface» INamed"]
     S["Student"] -.->|"implementuje"| I
-    U["Ucitel"] -.->|"implementuje"| I
+    U["Teacher"] -.->|"implementuje"| I
 ```
 
 ## Vícenásobná implementace rozhraní
@@ -83,17 +83,17 @@ flowchart TB
 Zatímco dědit lze pouze od jedné třídy, rozhraní může typ implementovat **libovolný počet**. Rozhraní se uvádějí za dvojtečkou oddělená čárkou, případně až za předkem.
 
 ```csharp
-interface IPlaticiNaVysku { void Leti(); }
-interface IVyrobce { string Znacka { get; } }
+interface IFlyer { void Fly(); }
+interface IManufacturer { string Brand { get; } }
 
-class Dron : IPlaticiNaVysku, IVyrobce
+class Drone : IFlyer, IManufacturer
 {
-    public string Znacka => "DJI";
-    public void Leti() => Console.WriteLine("Dron letí.");
+    public string Brand => "DJI";
+    public void Fly() => Console.WriteLine("Dron letí.");
 }
 ```
 
-Třída `Dron` tak splňuje dva kontrakty najednou. Tím se v C# obchází nepřítomnost vícenásobné dědičnosti.
+Třída `Drone` tak splňuje dva kontrakty najednou. Tím se v C# obchází nepřítomnost vícenásobné dědičnosti.
 
 {% hint style="info" %}
 Pokud chceme zároveň dědit i zároveň implementovat rozhraní, za dvojtečkou musí být nejdříve uvedena třída-předek, potom oddělené čárkami požadovaná rozhraní.
@@ -118,16 +118,16 @@ Abstraktní třídu zvolíme, pokud potomci sdílejí společný kód a stav a t
 Díky rozhraní lze s různými objekty zacházet jednotně a nechat každý reagovat podle vlastní implementace, což je jedna z podob **polymorfismu**. Dobře se uplatňuje v kolekcích.
 
 ```csharp
-var lide = new List<IPojmenovany>
+var people = new List<INamed>
 {
     new Student("Eva"),
-    new Ucitel("Jan"),
+    new Teacher("Jan"),
     new Student("Petr")
 };
 
-foreach (IPojmenovany clovek in lide)
+foreach (INamed human in people)
 {
-    Console.WriteLine(clovek.Predstav());
+    Console.WriteLine(human.Introduce());
 }
 ```
 
@@ -138,31 +138,31 @@ Seznam obsahuje objekty různých tříd, ale všechny je lze projít stejným k
 Pokud třída implementuje dvě rozhraní se stejně pojmenovanou metodou, lze použít **explicitní implementaci**, ve které se člen zapíše s názvem rozhraní a **dostupný je jen přes proměnnou typu rozhraní**.
 
 ```csharp
-interface IA { void Vypis(); }
-interface IB { void Vypis(); }
+interface IA { void Print(); }
+interface IB { void Print(); }
 
 class C : IA, IB
 {
-    void IA.Vypis() => Console.WriteLine("Z rozhraní A");
-    void IB.Vypis() => Console.WriteLine("Z rozhraní B");
+    void IA.Print() => Console.WriteLine("Z rozhraní A");
+    void IB.Print() => Console.WriteLine("Z rozhraní B");
 }
 
 IA a = new C();
-a.Vypis();   // Z rozhraní A
+a.Print();   // Z rozhraní A
 ```
 
 Od novějších verzí C# může rozhraní obsahovat i **výchozí implementaci** metody, kterou třídy mohou, ale nemusí přepsat. Hodí se pro rozšíření stávajícího rozhraní bez nutnosti upravovat všechny jeho implementace. Rozhraní může také **dědit** od jiných rozhraní a pak požaduje i jejich členy.
 
 ```csharp
-interface IPozdrav
+interface IGreeter
 {
-    string Jmeno { get; }
-    string Pozdrav() => $"Ahoj, {Jmeno}!";   // výchozí implementace
+    string Name { get; }
+    string Greeting() => $"Ahoj, {Name}!";   // výchozí implementace
 }
 
-interface IZamestnanec : IPojmenovany        // dědičnost rozhraní
+interface IEmployee : INamed        // dědičnost rozhraní
 {
-    decimal Plat { get; }
+    decimal Salary { get; }
 }
 ```
 

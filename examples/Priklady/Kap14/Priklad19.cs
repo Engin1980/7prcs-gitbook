@@ -14,7 +14,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static string Popis(object o) => o switch
+        static string Description(object o) => o switch
         {
             int n when n < 0 => "záporné číslo",
             int n => $"číslo {n}",
@@ -23,7 +23,7 @@ public static class Priklad
             _ => "něco jiného"
         };
 
-        Console.WriteLine(Popis(-5));        // záporné číslo
-        Console.WriteLine(Popis("Ahoj"));    // text délky 4
+        Console.WriteLine(Description(-5));        // záporné číslo
+        Console.WriteLine(Description("Ahoj"));    // text délky 4
     }
 }

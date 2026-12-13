@@ -11,36 +11,36 @@
 Dědičnost se zapisuje dvojtečkou za názvem třídy. Třída, ze které se dědí, je **základní třída** (_base class_, předek), třída dědící je **odvozená třída** (_derived class_, potomek). C# podporuje pouze **jednoduchou dědičnost**: třída může mít nejvýše jednoho přímého předka, ale může implementovat libovolný počet rozhraní (viz kapitola [rozhrani.md](rozhrani.md "mention")). Pokud předka neuvedeme, třída dědí implicitně od typu `object`.
 
 ```csharp
-class Zvire
+class Animal
 {
-    public string Jmeno { get; set; } = "";
+    public string Name { get; set; } = "";
 
-    public void Dycha()
+    public void Breathe()
     {
-        Console.WriteLine($"{Jmeno} dýchá.");
+        Console.WriteLine($"{Name} dýchá.");
     }
 }
 
-class Pes : Zvire
+class Dog : Animal
 {
-    public void Steka()
+    public void Bark()
     {
-        Console.WriteLine($"{Jmeno} štěká.");
+        Console.WriteLine($"{Name} štěká.");
     }
 }
 
-var pes = new Pes { Jmeno = "Rex" };
-pes.Dycha();   // zděděná metoda
-pes.Steka();   // vlastní metoda
+var dog = new Dog { Name = "Rex" };
+dog.Breathe();   // zděděná metoda
+dog.Bark();   // vlastní metoda
 ```
 
-Třída `Pes` zdědila vlastnost `Jmeno` i metodu `Dycha` a přidala vlastní metodu `Steka`. Instanci potomka lze použít všude, kde se očekává předek, protože každý pes je zvíře.
+Třída `Dog` zdědila vlastnost `Name` i metodu `Breathe` a přidala vlastní metodu `Bark`. Instanci potomka lze použít všude, kde se očekává předek, protože každý pes je zvíře.
 
 ```mermaid
 flowchart TB
-    O["object"] --> Z["Zvire"]
-    Z --> P["Pes"]
-    Z --> K["Kocka"]
+    O["object"] --> Z["Animal"]
+    Z --> P["Dog"]
+    Z --> K["Cat"]
 ```
 
 ## Klíčové slovo "base"
@@ -48,45 +48,45 @@ flowchart TB
 Klíčové slovo **`base`** odkazuje na základní třídu z kódu odvozené třídy. Používá se k volání metody předka, kterou potomek upravuje, nebo k volání konstruktoru předka (viz dále).
 
 ```csharp
-class Zvire
+class Animal
 {
-    public virtual void Predstav()
+    public virtual void Introduce()
     {
         Console.WriteLine("Jsem zvíře.");
     }
 }
 
-class Pes : Zvire
+class Dog : Animal
 {
-    public override void Predstav()
+    public override void Introduce()
     {
-        base.Predstav();               // nejprve provede kód předka
+        base.Introduce();               // nejprve provede kód předka
         Console.WriteLine("A jsem pes.");
     }
 }
 ```
 
-Metoda `Predstav` psa nejprve zavolá verzi předka a poté přidá vlastní výpis. Vysvětlení slov `virtual` a `override` následuje v dalších oddílech.
+Metoda `Introduce` psa nejprve zavolá verzi předka a poté přidá vlastní výpis. Vysvětlení slov `virtual` a `override` následuje v dalších oddílech.
 
 ## Klíčové slovo "protected"
 
 Modifikátor přístupu **`protected`** zpřístupní člen ve třídě samotné a v jejích potomcích, ale ne zvenčí. Je tedy mezistupněm mezi `private` (jen vlastní třída) a `public` (kdokoliv).
 
 ```csharp
-class Zamestnanec
+class Employee
 {
-    protected decimal zaklad = 30000;
+    protected decimal baseValue = 30000;
 }
 
-class Manazer : Zamestnanec
+class Manager : Employee
 {
-    public decimal Plat() => zaklad * 2;    // přístup z potomka je povolen
+    public decimal Salary() => baseValue * 2;    // přístup z potomka je povolen
 }
 
-// new Zamestnanec().zaklad;                 // chyba kompilace, zvenčí není dostupné
+// new Employee().baseValue;                 // chyba kompilace, zvenčí není dostupné
 ```
 
-Potomek má k poli `zaklad` přístup, ale kód mimo hierarchii ne. Doporučení je neposkytovat potomkům více, než je nutné, a raději využívat chráněné metody a nabízet pro přístup zvenku pro potomka vlastnosti než pole (field).
+Potomek má k poli `baseValue` přístup, ale kód mimo hierarchii ne. Doporučení je neposkytovat potomkům více, než je nutné, a raději využívat chráněné metody a nabízet pro přístup zvenku pro potomka vlastnosti než pole (field).
 
 ## Konstruktor v dědičnosti
 
@@ -95,63 +95,63 @@ Potomek má k poli `zaklad` přístup, ale kód mimo hierarchii ne. Doporučení
 Konstruktory se nedědí, ale při vytvoření objektu se vždy zavolají postupně: nejprve konstruktor předka, potom konstruktor potomka. Pokud předek nabízí bezparametrický konstruktor, volá se automaticky. Pokud má pouze konstruktor s parametry, musí jej potomek zavolat explicitně pomocí `: base(...)` v hlavičce svého konstruktoru.
 
 ```csharp
-class Zvire
+class Animal
 {
-    public string Jmeno { get; }
+    public string Name { get; }
 
-    public Zvire(string jmeno)
+    public Animal(string name)
     {
-        Jmeno = jmeno;
-        Console.WriteLine("Konstruktor Zvire");
+        Name = name;
+        Console.WriteLine("Konstruktor Animal");
     }
 }
 
-class Pes : Zvire
+class Dog : Animal
 {
-    public string Plemeno { get; }
+    public string Breed { get; }
 
-    public Pes(string jmeno, string plemeno) : base(jmeno)
+    public Dog(string name, string breed) : base(name)
     {
-        Plemeno = plemeno;
-        Console.WriteLine("Konstruktor Pes");
+        Breed = breed;
+        Console.WriteLine("Konstruktor Dog");
     }
 }
 
-var rex = new Pes("Rex", "Vlčák");
-// Konstruktor Zvire
-// Konstruktor Pes
+var rex = new Dog("Rex", "Vlčák");
+// Konstruktor Animal
+// Konstruktor Dog
 ```
 
-Výpis ukazuje pořadí: nejprve se provede konstruktor předka, který inicializuje jméno, a teprve poté konstruktor potomka. Pokud bychom v hlavičce `: base(jmeno)` vynechali, kompilátor ohlásí chybu, protože třída `Zvire` bezparametrický konstruktor nemá.
+Výpis ukazuje pořadí: nejprve se provede konstruktor předka, který inicializuje jméno, a teprve poté konstruktor potomka. Pokud bychom v hlavičce `: base(name)` vynechali, kompilátor ohlásí chybu, protože třída `Animal` bezparametrický konstruktor nemá.
 
 ## Virtuální metody a přepisování
 
 Aby potomek mohl změnit chování metody předka, musí být metoda v předkovi označena **`virtual`**. Potomek ji pak **přepíše** klíčovým slovem **`override`**. V C# je to na rozdíl od Javy nutné výslovně: metody nejsou ve výchozím stavu virtuální a bez `virtual` je přepisovat nelze.
 
 ```csharp
-class Zvire
+class Animal
 {
-    public virtual string Zvuk() => "...";
+    public virtual string Sound() => "...";
 }
 
-class Pes : Zvire
+class Dog : Animal
 {
-    public override string Zvuk() => "Haf";
+    public override string Sound() => "Haf";
 }
 
-class Kocka : Zvire
+class Cat : Animal
 {
-    public override string Zvuk() => "Mňau";
+    public override string Sound() => "Mňau";
 }
 
-Zvire[] zvirata = { new Pes(), new Kocka(), new Zvire() };
-foreach (Zvire z in zvirata)
+Animal[] animals = { new Dog(), new Cat(), new Animal() };
+foreach (Animal z in animals)
 {
-    Console.WriteLine(z.Zvuk());   // Haf, Mňau, ...
+    Console.WriteLine(z.Sound());   // Haf, Mňau, ...
 }
 ```
 
-Proměnná `z` je typu `Zvire`, ale zavolá se verze metody podle skutečného typu objektu. Tomuto chování, **polymorfismu**, se věnuje samostatná kapitola [polymorfismus.md](polymorfismus.md "mention").
+Proměnná `z` je typu `Animal`, ale zavolá se verze metody podle skutečného typu objektu. Tomuto chování, **polymorfismu**, se věnuje samostatná kapitola [polymorfismus.md](polymorfismus.md "mention").
 
 {% hint style="warning" %}
 Častá chyba přechodu z Javy: zapomenutí `virtual` v předkovi nebo `override` v potomkovi. Bez `override` kompilátor vydá varování, že metoda předka je skryta (viz dále).
@@ -162,32 +162,32 @@ Proměnná `z` je typu `Zvire`, ale zavolá se verze metody podle skutečného t
 **Abstraktní třída** (`abstract class`) je třída, ze které nelze vytvořit instanci. Slouží jako společný základ pro odvozené třídy a může obsahovat běžné členy i **abstraktní metody**. Abstraktní metoda nemá tělo a její implementaci musí poskytnout každý konkrétní potomek pomocí `override`. Vyjadřuje tak povinnost, kterou potomek musí splnit.
 
 ```csharp
-abstract class Tvar
+abstract class Shape
 {
-    public string Nazev { get; set; } = "";
+    public string Title { get; set; } = "";
 
-    public abstract double Obsah();                    // bez těla
+    public abstract double Area();                    // bez těla
 
-    public void Vypis()
+    public void Print()
     {
-        Console.WriteLine($"{Nazev}: {Obsah()}");
+        Console.WriteLine($"{Title}: {Area()}");
     }
 }
 
-class Obdelnik : Tvar
+class Rectangle : Shape
 {
     public double A { get; set; }
     public double B { get; set; }
 
-    public override double Obsah() => A * B;
+    public override double Area() => A * B;
 }
 
-// var t = new Tvar();   // chyba kompilace, abstraktní třídu nelze vytvořit
-var o = new Obdelnik { Nazev = "Obdélník", A = 3, B = 4 };
-o.Vypis();   // Obdélník: 12
+// var t = new Shape();   // chyba kompilace, abstraktní třídu nelze vytvořit
+var o = new Rectangle { Title = "Obdélník", A = 3, B = 4 };
+o.Print();   // Obdélník: 12
 ```
 
-Metoda `Vypis` je společná všem tvarům a využívá metodu `Obsah`, kterou každý tvar definuje po svém. Abstraktní třídu používáme, když předek představuje obecný pojem, jehož instance nedává smysl.
+Metoda `Print` je společná všem tvarům a využívá metodu `Content`, kterou každý tvar definuje po svém. Abstraktní třídu používáme, když předek představuje obecný pojem, jehož instance nedává smysl.
 
 {% hint style="info" %}
 Abstraktní metodu typicky vytvářite v situaci, kdy zjistíte, že potřebujete zajistit, aby potomci měli všichni společnou metodu (proto ji definujete v předkovi), ale pak nevíte, co do ní napsat, protože smysluplný kód jí dá právě až potomek.
@@ -205,23 +205,23 @@ Zápis `new` u členu **skryje** člen předka: nejde o přepsání, a volaná v
 
 Klíčové slovo **`sealed`** u třídy zakáže další dědění a u přepsané metody zakáže další přepisování. Je vhodné pro třídy, které nejsou určeny k rozšiřování (například `string` je zapečetěný).&#x20;
 
-Dědičnost může být **víceúrovňová**, tedy `Pes` dědí od `Savec`, ten od `Zvire`, přičemž potomek získává členy všech předků. K členům základní třídy se dostaneme pomocí `base`, nebo přetypováním na typ předka.
+Dědičnost může být **víceúrovňová**, tedy `Dog` dědí od `Savec`, ten od `Animal`, přičemž potomek získává členy všech předků. K členům základní třídy se dostaneme pomocí `base`, nebo přetypováním na typ předka.
 
 Dědičnost zavádí silnou vazbu mezi třídami, a proto se někdy hodí upřednostnit **kompozici** (vztah „má“) před dědičností (vztah „je“). Dědičnost volíme tehdy, když potomek skutečně _je_ speciálním případem předka a může jej plně nahradit. Pokud potřebujeme jen využít cizí funkčnost, zvolíme kompozici, jak jsme si ukázali v kapitole o referenčních typech.
 
 ```csharp
-class Osoba
+class Person
 {
-    public string Jmeno { get; }
+    public string Name { get; }
 
-    public Osoba() : this("Neznámý") { }          // řetězení konstruktorů
-    public Osoba(string jmeno) { Jmeno = jmeno; }
+    public Person() : this("Neznámý") { }          // řetězení konstruktorů
+    public Person(string name) { Name = name; }
 }
 
-sealed class Student : Osoba { }
+sealed class Student : Person { }
 // class Doktorand : Student { }   // chyba kompilace, Student je zapečetěný
 ```
 
 ## Shrnutí
 
-**Dědičnost** zapisujeme dvojtečkou (`class Pes : Zvire`) a C# povoluje pouze jednoho přímého předka. Klíčové slovo **`base`** odkazuje na předka a `protected` zpřístupňuje členy potomkům. Konstruktory se nedědí, ale volají se v pořadí od předka k potomkovi a konstruktor předka s parametry zavoláme pomocí `: base(...)`. Metody, které lze upravit, musí být **`virtual`** a potomek je přepíše pomocí **`override`**. **Abstraktní třída** nelze instanciovat a může obsahovat **abstraktní metody** bez těla, které musí potomci implementovat. Mezi další možnosti patří řetězení konstruktorů (`this`), skrývání členů (`new`), zapečetění (`sealed`), víceúrovňová dědičnost a úvaha, zda místo dědičnosti nepoužít kompozici.
+**Dědičnost** zapisujeme dvojtečkou (`class Dog : Animal`) a C# povoluje pouze jednoho přímého předka. Klíčové slovo **`base`** odkazuje na předka a `protected` zpřístupňuje členy potomkům. Konstruktory se nedědí, ale volají se v pořadí od předka k potomkovi a konstruktor předka s parametry zavoláme pomocí `: base(...)`. Metody, které lze upravit, musí být **`virtual`** a potomek je přepíše pomocí **`override`**. **Abstraktní třída** nelze instanciovat a může obsahovat **abstraktní metody** bez těla, které musí potomci implementovat. Mezi další možnosti patří řetězení konstruktorů (`this`), skrývání členů (`new`), zapečetění (`sealed`), víceúrovňová dědičnost a úvaha, zda místo dědičnosti nepoužít kompozici.

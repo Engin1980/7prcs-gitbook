@@ -8,24 +8,24 @@ using System.Runtime.CompilerServices;
 
 namespace Kap10.Priklad06;
 
-abstract class Tvar
+abstract class Shape
 {
-    public string Nazev { get; set; } = "";
+    public string Title { get; set; } = "";
 
-    public abstract double Obsah();                    // bez těla
+    public abstract double Area();                    // bez těla
 
-    public void Vypis()
+    public void Print()
     {
-        Console.WriteLine($"{Nazev}: {Obsah()}");
+        Console.WriteLine($"{Title}: {Area()}");
     }
 }
 
-class Obdelnik : Tvar
+class Rectangle : Shape
 {
     public double A { get; set; }
     public double B { get; set; }
 
-    public override double Obsah() => A * B;
+    public override double Area() => A * B;
 }
 
 public static class Priklad
@@ -34,8 +34,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        // var t = new Tvar();   // chyba kompilace, abstraktní třídu nelze vytvořit
-        var o = new Obdelnik { Nazev = "Obdélník", A = 3, B = 4 };
-        o.Vypis();   // Obdélník: 12
+        // var t = new Shape();   // chyba kompilace, abstraktní třídu nelze vytvořit
+        var o = new Rectangle { Title = "Obdélník", A = 3, B = 4 };
+        o.Print();   // Obdélník: 12
     }
 }

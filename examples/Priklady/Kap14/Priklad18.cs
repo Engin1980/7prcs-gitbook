@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int[] pole = { 10, 20, 30, 40, 50 };
+        int[] array = { 10, 20, 30, 40, 50 };
 
-        Console.WriteLine(pole[^1]);                         // 50
-        Console.WriteLine(string.Join(",", pole[1..3]));     // 20,30
-        Console.WriteLine(string.Join(",", pole[..2]));      // 10,20
-        Console.WriteLine(string.Join(",", pole[^2..]));     // 40,50
+        Console.WriteLine(array[^1]);                         // 50
+        Console.WriteLine(string.Join(",", array[1..3]));     // 20,30
+        Console.WriteLine(string.Join(",", array[..2]));      // 10,20
+        Console.WriteLine(string.Join(",", array[^2..]));     // 40,50
 
         string s = "Programování";
         Console.WriteLine(s[..7]);                           // Program

@@ -27,12 +27,12 @@ public static class Priklad
             Console.Write(c + " ");   // 0 2 4 6 8 10
         }
 
-        static IEnumerable<string> PrvniDva(IEnumerable<string> zdroj)
+        static IEnumerable<string> PrvniDva(IEnumerable<string> source)
         {
-            int pocet = 0;
-            foreach (string s in zdroj)
+            int count = 0;
+            foreach (string s in source)
             {
-                if (pocet++ == 2) yield break;
+                if (count++ == 2) yield break;
                 yield return s;
             }
         }

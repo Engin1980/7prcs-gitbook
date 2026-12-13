@@ -8,25 +8,25 @@ using System.Runtime.CompilerServices;
 
 namespace Kap10.Priklad04;
 
-class Zvire
+class Animal
 {
-    public string Jmeno { get; }
+    public string Name { get; }
 
-    public Zvire(string jmeno)
+    public Animal(string name)
     {
-        Jmeno = jmeno;
-        Console.WriteLine("Konstruktor Zvire");
+        Name = name;
+        Console.WriteLine("Konstruktor Animal");
     }
 }
 
-class Pes : Zvire
+class Dog : Animal
 {
-    public string Plemeno { get; }
+    public string Breed { get; }
 
-    public Pes(string jmeno, string plemeno) : base(jmeno)
+    public Dog(string name, string breed) : base(name)
     {
-        Plemeno = plemeno;
-        Console.WriteLine("Konstruktor Pes");
+        Breed = breed;
+        Console.WriteLine("Konstruktor Dog");
     }
 }
 
@@ -36,8 +36,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var rex = new Pes("Rex", "Vlčák");
-        // Konstruktor Zvire
-        // Konstruktor Pes
+        var rex = new Dog("Rex", "Vlčák");
+        // Konstruktor Animal
+        // Konstruktor Dog
     }
 }

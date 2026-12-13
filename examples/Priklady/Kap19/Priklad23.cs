@@ -16,11 +16,11 @@ public static class Priklad
     {
         File.WriteAllLines("velky.log", new[] { "INFO start", "ERROR chyba 1", "ERROR chyba 2" });
 
-        int pocet = 0;
-        foreach (string radek in File.ReadLines("velky.log"))
+        int count = 0;
+        foreach (string line in File.ReadLines("velky.log"))
         {
-            if (radek.Contains("ERROR")) pocet++;
+            if (line.Contains("ERROR")) count++;
         }
-        Console.WriteLine(pocet);
+        Console.WriteLine(count);
     }
 }

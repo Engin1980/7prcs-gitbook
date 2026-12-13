@@ -15,11 +15,11 @@ public static class Priklad
     public static async Task Spustit()
     {
         Console.Write("Zadejte věk: ");
-        string? vstup = Console.ReadLine();
+        string? input = Console.ReadLine();
 
-        if (int.TryParse(vstup, out int vek))
+        if (int.TryParse(input, out int age))
         {
-            Console.WriteLine($"Za rok vám bude {vek + 1}.");
+            Console.WriteLine($"Za rok vám bude {age + 1}.");
         }
         else
         {

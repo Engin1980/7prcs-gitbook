@@ -8,12 +8,12 @@ using System.Runtime.CompilerServices;
 
 namespace Kap05.Priklad05;
 
-struct Bod
+struct Point
 {
     public int X { get; }
     public int Y { get; }
 
-    public Bod(int x, int y)
+    public Point(int x, int y)
     {
         X = x;
         Y = y;
@@ -26,8 +26,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var p = new Bod(3, 4);
-        var q = new Bod();      // výchozí konstruktor, X = 0, Y = 0
+        var p = new Point(3, 4);
+        var q = new Point();      // výchozí konstruktor, X = 0, Y = 0
         Console.WriteLine($"{p.X}, {p.Y}");   // 3, 4
     }
 }

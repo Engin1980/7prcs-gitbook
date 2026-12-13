@@ -1,7 +1,7 @@
 // Ukázka z kapitoly „Specifické konstrukce C#“, oddíl „File-scoped namespaces“
 // Zdroj: techniky/specificke-konstrukce-c/specificke-konstrukce-c-rozsireni.md
 
-// Zápis `namespace MojeAplikace;` bez složených závorek platí pro celý soubor.
+// Zápis `namespace MyApp;` bez složených závorek platí pro celý file.
 // Tento soubor jej používá hned v následující řádce.
 namespace Kap14.Priklad31;
 

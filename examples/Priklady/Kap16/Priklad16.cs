@@ -9,16 +9,16 @@ namespace Kap16.Priklad16;
 
 class Eshop
 {
-    public event EventHandler<ObjednavkaEventArgs>? ObjednavkaPrijata;
+    public event EventHandler<OrderEventArgs>? OrderReceived;
 
-    public void Prijmi(int cislo, decimal castka)
+    public void Accept(int number, decimal amount)
     {
-        var e = new ObjednavkaEventArgs(cislo, castka);
+        var e = new OrderEventArgs(number, amount);
 
-        foreach (EventHandler<ObjednavkaEventArgs> odberatel
-            in ObjednavkaPrijata?.GetInvocationList() ?? Array.Empty<Delegate>())
+        foreach (EventHandler<OrderEventArgs> subscriber
+            in OrderReceived?.GetInvocationList() ?? Array.Empty<Delegate>())
         {
-            try { odberatel(this, e); }
+            try { subscriber(this, e); }
             catch (Exception ex) { Console.WriteLine(ex.Message); }
         }
     }
@@ -31,9 +31,9 @@ public static class Priklad
     public static async Task Spustit()
     {
         var eshop = new Eshop();
-        eshop.ObjednavkaPrijata += (s, e) => throw new InvalidOperationException("První odběratel selhal.");
-        eshop.ObjednavkaPrijata += (s, e) => Console.WriteLine($"Objednávka {e.Cislo}: {e.Castka} Kč");
+        eshop.OrderReceived += (s, e) => throw new InvalidOperationException("První odběratel selhal.");
+        eshop.OrderReceived += (s, e) => Console.WriteLine($"Objednávka {e.Number}: {e.Amount} Kč");
 
-        eshop.Prijmi(1, 250m);   // druhý odběratel se zavolá i přes chybu prvního
+        eshop.Accept(1, 250m);   // druhý odběratel se zavolá i přes chybu prvního
     }
 }

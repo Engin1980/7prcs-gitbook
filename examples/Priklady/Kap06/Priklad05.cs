@@ -5,7 +5,7 @@ using System.Text;
 using System.Diagnostics;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
-using Kap06.Priklad01;   // Osoba z dřívější ukázky
+using Kap06.Priklad01;   // Person z dřívější ukázky
 
 namespace Kap06.Priklad05;
 
@@ -15,12 +15,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Osoba? nikdo = null;
-        Console.WriteLine(nikdo == null);        // True
+        Person? nobody = null;
+        Console.WriteLine(nobody == null);        // True
 
-        if (nikdo != null)
+        if (nobody != null)
         {
-            nikdo.Predstav();                    // bezpečné, volá se jen při existenci objektu
+            nobody.Introduce();                    // bezpečné, volá se jen při existenci objektu
         }
     }
 }

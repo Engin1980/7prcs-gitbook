@@ -9,11 +9,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int sazba = 10;
-        Func<int, int> sDph = cena => cena + cena * sazba / 100;
+        int rate = 10;
+        Func<int, int> withVat = price => price + price * rate / 100;
 
-        Console.WriteLine(sDph(100));   // 110
-        sazba = 20;
-        Console.WriteLine(sDph(100));   // 120, lambda vidí novou hodnotu
+        Console.WriteLine(withVat(100));   // 110
+        rate = 20;
+        Console.WriteLine(withVat(100));   // 120, lambda vidí novou hodnotu
     }
 }

@@ -14,9 +14,9 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var praha = TimeZoneInfo.FindSystemTimeZoneById("Europe/Prague");
-        var neexistujici = new DateTime(2025, 3, 30, 2, 30, 0);   // hodina při přechodu vynechána
+        var prague = TimeZoneInfo.FindSystemTimeZoneById("Europe/Prague");
+        var nonexistent = new DateTime(2025, 3, 30, 2, 30, 0);   // hodina při přechodu vynechána
 
-        Console.WriteLine(praha.IsInvalidTime(neexistujici));     // True
+        Console.WriteLine(prague.IsInvalidTime(nonexistent));     // True
     }
 }

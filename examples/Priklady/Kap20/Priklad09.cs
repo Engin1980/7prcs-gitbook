@@ -11,24 +11,24 @@ public static class Priklad
     public static async Task Spustit()
     {
         // expression lambda jako delegát i jako strom výrazů
-        Func<int, bool> jakoDelegat = c => c > 10;
-        Expression<Func<int, bool>> jakoStrom = c => c > 10;
+        Func<int, bool> asDelegate = c => c > 10;
+        Expression<Func<int, bool>> asExpressionTree = c => c > 10;
 
-        Console.WriteLine(jakoDelegat(15));   // True
-        Console.WriteLine(jakoStrom);         // c => (c > 10)
+        Console.WriteLine(asDelegate(15));   // True
+        Console.WriteLine(asExpressionTree);         // c => (c > 10)
 
         // statement lambda: více příkazů, jen jako delegát
-        Func<int, int> faktorial = n =>
+        Func<int, int> factorial = n =>
         {
-            int vysledek = 1;
+            int result = 1;
             for (int i = 2; i <= n; i++)
             {
-                vysledek *= i;
+                result *= i;
             }
-            return vysledek;
+            return result;
         };
 
-        Console.WriteLine(faktorial(5));      // 120
+        Console.WriteLine(factorial(5));      // 120
         // Expression<Func<int, int>> chyba = n => { return n; };   // chyba kompilace
     }
 }

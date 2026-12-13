@@ -8,16 +8,16 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad13;
 
-static class Matematika
+static class MathHelper
 {
-    public static readonly double[] Mocniny;
+    public static readonly double[] Powers;
 
-    static Matematika()
+    static MathHelper()
     {
-        Mocniny = new double[] { 1, 2, 4, 8 };
+        Powers = new double[] { 1, 2, 4, 8 };
     }
 
-    public static double Dvojnasobek(double x) => x * 2;
+    public static double Doubled(double x) => x * 2;
 }
 
 public static class Priklad

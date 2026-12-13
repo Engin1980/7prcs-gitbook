@@ -14,11 +14,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int velke = int.MaxValue;
+        int large = int.MaxValue;
 
         try
         {
-            int vysledek = checked(velke + 1);
+            int result = checked(large + 1);
         }
         catch (OverflowException)
         {

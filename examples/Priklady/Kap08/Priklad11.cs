@@ -14,9 +14,9 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        double cena = 1234.5678;
-        Console.WriteLine($"{cena:F2}");       // 1234,57 (dvě desetinná místa)
-        Console.WriteLine($"{cena:N0}");       // 1 235 (oddělené tisíce)
+        double price = 1234.5678;
+        Console.WriteLine($"{price:F2}");       // 1234,57 (dvě desetinná místa)
+        Console.WriteLine($"{price:N0}");       // 1 235 (oddělené tisíce)
         Console.WriteLine($"{0.256:P1}");      // 25,6 % (procenta)
         Console.WriteLine($"[{"Eva",8}]");     // [     Eva] (zarovnání doprava)
         Console.WriteLine($"[{"Eva",-8}]");    // [Eva     ] (zarovnání doleva)

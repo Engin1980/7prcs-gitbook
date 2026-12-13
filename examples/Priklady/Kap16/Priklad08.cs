@@ -8,19 +8,19 @@ using System.Runtime.CompilerServices;
 
 namespace Kap16.Priklad08;
 
-class Teplomer
+class Thermometer
 {
-    public event Action<double>? TeplotaZmenena;
+    public event Action<double>? TemperatureChanged;
 
-    private double teplota;
+    private double temperature;
 
-    public double Teplota
+    public double Temperature
     {
-        get => teplota;
+        get => temperature;
         set
         {
-            teplota = value;
-            TeplotaZmenena?.Invoke(teplota);   // vyvolání události
+            temperature = value;
+            TemperatureChanged?.Invoke(temperature);   // vyvolání události
         }
     }
 }

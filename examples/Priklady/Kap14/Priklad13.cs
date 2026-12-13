@@ -8,9 +8,9 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad13;
 
-static class RetezecRozsireni
+static class StringExtensions
 {
-    public static int PocetSlov(this string text) =>
+    public static int WordCount(this string text) =>
         text.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
 }
 
@@ -20,6 +20,6 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Console.WriteLine("Ahoj krásný světe".PocetSlov());   // 3
+        Console.WriteLine("Ahoj krásný světe".WordCount());   // 3
     }
 }

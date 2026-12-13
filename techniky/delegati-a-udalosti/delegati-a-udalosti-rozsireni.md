@@ -9,11 +9,11 @@ Tato část navazuje na [základní část](./) a není nezbytným minimem. Pod�
 **Anonymní metoda** je blok kódu bez názvu, který se přiřadí delegátu. Zapisuje se klíčovým slovem `delegate` a pochází ze starších verzí jazyka. Dnes ji ve většině případů nahrazuje stručnější lambda výraz, ale narazíme na ni ve starším kódu.
 
 ```csharp
-Func<int, int> staraVerze = delegate (int x) { return x * 2; };
-Func<int, int> novaVerze = x => x * 2;
+Func<int, int> oldVersion = delegate (int x) { return x * 2; };
+Func<int, int> newVersion = x => x * 2;
 
-Console.WriteLine(staraVerze(4));   // 8
-Console.WriteLine(novaVerze(4));    // 8
+Console.WriteLine(oldVersion(4));   // 8
+Console.WriteLine(newVersion(4));    // 8
 ```
 
 Obě varianty dělají totéž, lambda je jen kratší.
@@ -23,24 +23,24 @@ Obě varianty dělají totéž, lambda je jen kratší.
 Lambda výraz nebo anonymní metoda může používat lokální proměnné okolní metody. Říkáme, že je **zachytí** (_closure_). Zachycená proměnná přitom nezaniká s koncem metody, dokud je delegát používán, a lambda vidí její **aktuální hodnotu**, nikoli kopii z okamžiku vytvoření.
 
 ```csharp
-int pocitadlo = 0;
-Action zvys = () => pocitadlo++;
+int counter = 0;
+Action increase = () => counter++;
 
-zvys();
-zvys();
-Console.WriteLine(pocitadlo);   // 2, lambda změnila původní proměnnou
+increase();
+increase();
+Console.WriteLine(counter);   // 2, lambda změnila původní proměnnou
 ```
 
 Je třeba dát pozor na zachycení proměnné cyklu `for`: všechny lambdy sdílejí tutéž proměnnou, a po skončení cyklu tedy vidí její konečnou hodnotu. U cyklu `foreach` se proměnná pro každý průchod vytváří znovu, takže se problém nevyskytuje.
 
 ```csharp
-var akce = new List<Action>();
+var action = new List<Action>();
 for (int i = 0; i < 3; i++)
 {
-    int kopie = i;                        // vlastní proměnná pro každý průchod
-    akce.Add(() => Console.Write(kopie + " "));
+    int copy = i;                        // vlastní proměnná pro každý průchod
+    action.Add(() => Console.Write(copy + " "));
 }
-akce.ForEach(a => a());   // 0 1 2 (bez kopie by se vypsalo 3 3 3)
+action.ForEach(a => a());   // 0 1 2 (bez kopie by se vypsalo 3 3 3)
 ```
 
 ## Vlastní delegáti versus Action a Func
@@ -52,41 +52,41 @@ V běžném kódu stačí `Action` a `Func`. Vlastní delegát se vyplatí tehdy
 Pokud chceme s událostí předat další data, vytvoříme třídu odvozenou od `EventArgs`. Konvence doporučuje, aby jméno končilo na `EventArgs` a aby data byla jen pro čtení, protože s objektem pracují všichni odběratelé.
 
 ```csharp
-class ObjednavkaEventArgs : EventArgs
+class OrderEventArgs : EventArgs
 {
-    public int Cislo { get; }
-    public decimal Castka { get; }
+    public int Number { get; }
+    public decimal Amount { get; }
 
-    public ObjednavkaEventArgs(int cislo, decimal castka)
+    public OrderEventArgs(int number, decimal amount)
     {
-        Cislo = cislo;
-        Castka = castka;
+        Number = number;
+        Amount = amount;
     }
 }
 
 class Eshop
 {
-    public event EventHandler<ObjednavkaEventArgs>? ObjednavkaPrijata;
+    public event EventHandler<OrderEventArgs>? OrderReceived;
 
-    protected virtual void OnObjednavkaPrijata(ObjednavkaEventArgs e) =>
-        ObjednavkaPrijata?.Invoke(this, e);
+    protected virtual void OnOrderReceived(OrderEventArgs e) =>
+        OrderReceived?.Invoke(this, e);
 
-    public void Prijmi(int cislo, decimal castka) =>
-        OnObjednavkaPrijata(new ObjednavkaEventArgs(cislo, castka));
+    public void Accept(int number, decimal amount) =>
+        OnOrderReceived(new OrderEventArgs(number, amount));
 }
 ```
 
-Vyvolání události je zabaleno do chráněné virtuální metody `OnObjednavkaPrijata`, kterou může odvozená třída přepsat nebo využít. Jde o běžnou konvenci.
+Vyvolání události je zabaleno do chráněné virtuální metody `OnOrderReceived`, kterou může odvozená třída přepsat nebo využít. Jde o běžnou konvenci.
 
 ## Bezpečné vyvolávání událostí
 
 Pokud událost nemá odběratele, je `null`, a proto ji vyvoláváme pomocí s ochranou (`if (event ≠ null) ...`) nebo `event?.Invoke(...)`. V programech s více vlákny by se však u varianty `if` mohl odběratel odhlásit mezi kontrolou a vyvoláním. Zápis `?.Invoke` je proti tomu bezpečný, protože si hodnotu delegáta před voláním zkopíruje do pomocné proměnné. Přesto je třeba pamatovat na dvě věci. Odběratelé se volají postupně a pokud jeden z nich vyvolá výjimku, další už se nezavolají. Pokud na tom záleží, můžeme projít odběratele jednotlivě metodou `GetInvocationList()` a výjimky zpracovat.
 
 ```csharp
-foreach (EventHandler<ObjednavkaEventArgs> odberatel
-    in ObjednavkaPrijata?.GetInvocationList() ?? Array.Empty<Delegate>())
+foreach (EventHandler<OrderEventArgs> subscriber
+    in OrderReceived?.GetInvocationList() ?? Array.Empty<Delegate>())
 {
-    try { odberatel(this, e); }
+    try { subscriber(this, e); }
     catch (Exception ex) { Console.WriteLine(ex.Message); }
 }
 ```
@@ -98,19 +98,19 @@ Tento postup se používá jen tam, kde je odolnost vůči chybě odběratelů d
 Vydavatel drží na své odběratele odkazy. Proto pokud se odběratel neodhlásí a vydavatel žije déle než on, **odběratel nemůže být uvolněn z paměti**, ačkoli jej už nepotřebujeme. Jde o typický zdroj úniků paměti (_memory leaks_). Odběratele je proto třeba odhlásit, když přestane být potřeba, například při zavření okna nebo v metodě `Dispose`.
 
 ```csharp
-class Okno : IDisposable
+class Window : IDisposable
 {
-    private readonly Teplomer teplomer;
+    private readonly Thermometer thermometer;
 
-    public Okno(Teplomer teplomer)
+    public Window(Thermometer thermometer)
     {
-        this.teplomer = teplomer;
-        teplomer.TeplotaZmenena += Reaguj;      // přihlášení
+        this.thermometer = thermometer;
+        thermometer.TemperatureChanged += React;      // přihlášení
     }
 
-    private void Reaguj(double t) => Console.WriteLine(t);
+    private void React(double t) => Console.WriteLine(t);
 
-    public void Dispose() => teplomer.TeplotaZmenena -= Reaguj;   // odhlášení
+    public void Dispose() => thermometer.TemperatureChanged -= React;   // odhlášení
 }
 ```
 

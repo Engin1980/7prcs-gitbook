@@ -14,15 +14,15 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string jmeno = "Eva";
-        // jmeno = null;          // varování: null do typu, který null nepřipouští
+        string name = "Eva";
+        // name = null;          // varování: null do typu, který null nepřipouští
 
-        string? prezdivka = null; // povoleno, otazník značí možný null
-        // int delka = prezdivka.Length;   // varování: možný null
+        string? nickname = null; // povoleno, otazník značí možný null
+        // int length = nickname.Length;   // varování: možný null
 
-        if (prezdivka != null)
+        if (nickname != null)
         {
-            Console.WriteLine(prezdivka.Length);   // kompilátor ví, že tady null není
+            Console.WriteLine(nickname.Length);   // kompilátor ví, že tady null není
         }
     }
 }

@@ -8,18 +8,18 @@ using System.Runtime.CompilerServices;
 
 namespace Kap05.Priklad06;
 
-readonly struct Bod
+readonly struct Point
 {
     public int X { get; }
     public int Y { get; }
 
-    public Bod(int x, int y)
+    public Point(int x, int y)
     {
         X = x;
         Y = y;
     }
 
-    public Bod Posun(int dx, int dy) => new Bod(X + dx, Y + dy);
+    public Point Shift(int dx, int dy) => new Point(X + dx, Y + dy);
 }
 
 public static class Priklad

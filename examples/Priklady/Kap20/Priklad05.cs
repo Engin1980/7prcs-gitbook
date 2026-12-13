@@ -9,21 +9,21 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var teploty = new List<double> { 21.5, 18.0, 25.3, 30.1, 12.7 };
+        var temperatures = new List<double> { 21.5, 18.0, 25.3, 30.1, 12.7 };
 
         // parametr metody FindAll je delegát Predicate<double>
-        var tepla = teploty.FindAll(t => t > 20);
-        Console.WriteLine(string.Join(", ", tepla));   // 21,5, 25,3, 30,1
+        var warm = temperatures.FindAll(t => t > 20);
+        Console.WriteLine(string.Join(", ", warm));   // 21,5, 25,3, 30,1
 
         // vlastní metoda, která přijímá lambdu
-        static void Opakuj(int pocet, Action akce)
+        static void Repeat(int count, Action action)
         {
-            for (int i = 0; i < pocet; i++)
+            for (int i = 0; i < count; i++)
             {
-                akce();
+                action();
             }
         }
 
-        Opakuj(3, () => Console.WriteLine("Ahoj"));
+        Repeat(3, () => Console.WriteLine("Ahoj"));
     }
 }

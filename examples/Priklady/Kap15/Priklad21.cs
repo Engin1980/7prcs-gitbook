@@ -14,16 +14,16 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var studenti = Data.Studenti();   // data z úvodu do LINQ
+        var students = Data.Studenti();   // data z úvodu do LINQ
 
-        var predmety = new[] { ("Eva", "Matematika"), ("Jan", "Fyzika") };
+        var subjects = new[] { ("Eva", "Matematika"), ("Jan", "Fyzika") };
 
-        var spojeni = studenti.Join(
-            predmety,
-            s => s.Jmeno,                 // klíč z první kolekce
+        var connection = students.Join(
+            subjects,
+            s => s.Name,                 // klíč z první kolekce
             p => p.Item1,                 // klíč z druhé kolekce
-            (s, p) => $"{s.Jmeno}: {p.Item2}");
+            (s, p) => $"{s.Name}: {p.Item2}");
 
-        Console.WriteLine(string.Join("; ", spojeni));   // Eva: Matematika; Jan: Fyzika
+        Console.WriteLine(string.Join("; ", connection));   // Eva: Matematika; Jan: Fyzika
     }
 }

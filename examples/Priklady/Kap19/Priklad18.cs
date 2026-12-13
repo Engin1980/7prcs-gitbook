@@ -16,7 +16,7 @@ public static class Priklad
     {
         Console.WriteLine(Path.GetFullPath("data.txt"));
         string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        string nastaveni = Path.Combine(appData, "MojeAplikace", "nastaveni.json");
-        Console.WriteLine(nastaveni);
+        string settings = Path.Combine(appData, "MojeAplikace", "nastaveni.json");
+        Console.WriteLine(settings);
     }
 }

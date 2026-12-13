@@ -16,8 +16,8 @@ public static class Priklad
     {
         int[] a = [1, 2, 3];
         List<int> b = [4, 5];
-        List<int> spojene = [..a, ..b, 6];     // 1, 2, 3, 4, 5, 6
+        List<int> joined = [..a, ..b, 6];     // 1, 2, 3, 4, 5, 6
 
-        Console.WriteLine(string.Join(",", spojene));
+        Console.WriteLine(string.Join(",", joined));
     }
 }

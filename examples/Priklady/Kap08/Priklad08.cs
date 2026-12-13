@@ -14,9 +14,9 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string radek = "Eva;Jan;Petr";
-        string[] jmena = radek.Split(';');
-        Console.WriteLine(jmena.Length);               // 3
-        Console.WriteLine(string.Join(", ", jmena));   // Eva, Jan, Petr
+        string line = "Eva;Jan;Petr";
+        string[] names = line.Split(';');
+        Console.WriteLine(names.Length);               // 3
+        Console.WriteLine(string.Join(", ", names));   // Eva, Jan, Petr
     }
 }

@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 
 namespace Kap19.Priklad21;
 
-record Osoba(string Jmeno, int Vek);
+record Person(string Name, int Age);
 
 public static class Priklad
 {
@@ -16,14 +16,14 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var osoba = new Osoba("Eva", 30);
-        var moznosti = new JsonSerializerOptions { WriteIndented = true };
+        var person = new Person("Eva", 30);
+        var options = new JsonSerializerOptions { WriteIndented = true };
 
-        string json = JsonSerializer.Serialize(osoba, moznosti);
+        string json = JsonSerializer.Serialize(person, options);
         File.WriteAllText("osoba.json", json);
 
-        string nacteny = File.ReadAllText("osoba.json");
-        Osoba? zpet = JsonSerializer.Deserialize<Osoba>(nacteny);
-        Console.WriteLine(zpet?.Jmeno);   // Eva
+        string loaded = File.ReadAllText("osoba.json");
+        Person? back = JsonSerializer.Deserialize<Person>(loaded);
+        Console.WriteLine(back?.Name);   // Eva
     }
 }

@@ -20,6 +20,6 @@ public static class Priklad
         Console.WriteLine(t.UtcDateTime);      // 14.03.2025 8:00:00
         Console.WriteLine(t.Offset);           // 01:00:00
 
-        var ted = DateTimeOffset.Now;
+        var now = DateTimeOffset.Now;
     }
 }

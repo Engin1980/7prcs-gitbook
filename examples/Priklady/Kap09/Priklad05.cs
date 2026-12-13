@@ -14,14 +14,14 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var zacatek = new DateTime(2025, 3, 14, 8, 0, 0);
-        var konec = new DateTime(2025, 3, 15, 10, 30, 0);
+        var start = new DateTime(2025, 3, 14, 8, 0, 0);
+        var end = new DateTime(2025, 3, 15, 10, 30, 0);
 
-        TimeSpan rozdil = konec - zacatek;
-        Console.WriteLine(rozdil);                  // 1.02:30:00
-        Console.WriteLine(rozdil.Hours);            // 2, pouze složka hodin
-        Console.WriteLine(rozdil.TotalHours);       // 26,5, celkový počet hodin
+        TimeSpan difference = end - start;
+        Console.WriteLine(difference);                  // 1.02:30:00
+        Console.WriteLine(difference.Hours);            // 2, pouze složka hodin
+        Console.WriteLine(difference.TotalHours);       // 26,5, celkový počet hodin
 
-        DateTime pozdeji = zacatek + TimeSpan.FromMinutes(90);   // 9:30
+        DateTime later = start + TimeSpan.FromMinutes(90);   // 9:30
     }
 }

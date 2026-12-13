@@ -14,8 +14,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var cislo = 42;                       // int
-        var seznam = new List<string>();      // List<string>
-        // cislo = "text";                    // chyba kompilace, cislo je int
+        var number = 42;                       // int
+        var list = new List<string>();      // List<string>
+        // number = "text";                    // chyba kompilace, number je int
     }
 }

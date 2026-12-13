@@ -8,20 +8,20 @@ using System.Runtime.CompilerServices;
 
 namespace Kap06.Priklad09;
 
-class Objednavka
+class Order
 {
-    private class Polozka
+    private class Item
     {
-        public string Nazev { get; set; } = "";
-        public int Pocet { get; set; }
+        public string Title { get; set; } = "";
+        public int Count { get; set; }
     }
 
-    private readonly List<Polozka> polozky = new();
+    private readonly List<Item> items = new();
 
-    public void Pridej(string nazev, int pocet) =>
-        polozky.Add(new Polozka { Nazev = nazev, Pocet = pocet });
+    public void Add(string title, int count) =>
+        items.Add(new Item { Title = title, Count = count });
 
-    public int CelkemKusu() => polozky.Sum(p => p.Pocet);
+    public int TotalCount() => items.Sum(p => p.Count);
 }
 
 public static class Priklad

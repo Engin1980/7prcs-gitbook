@@ -14,10 +14,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var osoba = new Osoba { Jmeno = "Eva", Vek = 30 };
+        var person = new Person { Name = "Eva", Age = 30 };
 
-        var cisla = new List<int> { 1, 2, 3 };
-        var slovnik = new Dictionary<string, int>
+        var numbers = new List<int> { 1, 2, 3 };
+        var dictionary = new Dictionary<string, int>
         {
             ["jedna"] = 1,
             ["dva"] = 2

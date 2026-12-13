@@ -20,7 +20,7 @@ public static class Priklad
             sb.Append(i).Append(", ");
         }
         sb.Append("konec");
-        string vysledek = sb.ToString();
-        Console.WriteLine(vysledek);   // 1, 2, 3, 4, 5, konec
+        string result = sb.ToString();
+        Console.WriteLine(result);   // 1, 2, 3, 4, 5, konec
     }
 }

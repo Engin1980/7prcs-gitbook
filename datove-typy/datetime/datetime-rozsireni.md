@@ -25,10 +25,10 @@ Při porovnání a odečítání `DateTime` se hodnota `Kind` **neuvažuje**. Ho
 
 ```csharp
 DateTime utc = DateTime.UtcNow;
-DateTime mistni = utc.ToLocalTime();
+DateTime local = utc.ToLocalTime();
 
 Console.WriteLine(utc.ToString("HH:mm"));      // např. 08:30
-Console.WriteLine(mistni.ToString("HH:mm"));   // např. 09:30 (v zimě v ČR)
+Console.WriteLine(local.ToString("HH:mm"));   // např. 09:30 (v zimě v ČR)
 ```
 
 Metody převodu správně fungují jen u hodnot s určeným `Kind`; pro `Unspecified` se předpokládá místní čas.
@@ -44,7 +44,7 @@ Console.WriteLine(t);                  // 14.03.2025 9:00:00 +01:00
 Console.WriteLine(t.UtcDateTime);      // 14.03.2025 8:00:00
 Console.WriteLine(t.Offset);           // 01:00:00
 
-var ted = DateTimeOffset.Now;
+var now = DateTimeOffset.Now;
 ```
 
 Dva `DateTimeOffset` jsou si rovny, pokud označují stejný okamžik, i když mají různé posuny. Posun však neurčuje časové pásmo, protože neobsahuje pravidla pro letní čas.
@@ -56,9 +56,9 @@ Dva `DateTimeOffset` jsou si rovny, pokud označují stejný okamžik, i když m
 ```csharp
 var utc = new DateTime(2025, 7, 1, 12, 0, 0, DateTimeKind.Utc);
 
-TimeZoneInfo praha = TimeZoneInfo.FindSystemTimeZoneById("Europe/Prague");
-DateTime vPraze = TimeZoneInfo.ConvertTimeFromUtc(utc, praha);
-Console.WriteLine(vPraze);   // 1.7.2025 14:00:00 (letní čas, UTC+2)
+TimeZoneInfo prague = TimeZoneInfo.FindSystemTimeZoneById("Europe/Prague");
+DateTime inPrague = TimeZoneInfo.ConvertTimeFromUtc(utc, prague);
+Console.WriteLine(inPrague);   // 1.7.2025 14:00:00 (letní čas, UTC+2)
 ```
 
 Identifikátory pásem se na Windows (`Central Europe Standard Time`) a Linuxu (`Europe/Prague`) historicky lišily; moderní .NET umí obě podoby převádět. Aktuální seznam pásem lze zjistit voláním `TimeZoneInfo.GetSystemTimeZones()`.
@@ -68,10 +68,10 @@ Identifikátory pásem se na Windows (`Central Europe Standard Time`) a Linuxu (
 Při přechodu na letní čas se hodiny jednou ročně posunou o hodinu dopředu, takže určitá hodina neexistuje, a podruhé o hodinu zpět, takže se hodina opakuje. Z toho plyne, že přičtení 24 hodin nemusí znamenat „stejný čas následující den“ a že některé místní časy jsou neplatné nebo nejednoznačné. Takové případy lze zjistit metodami `TimeZoneInfo.IsInvalidTime` a `IsAmbiguousTime`.
 
 ```csharp
-var praha = TimeZoneInfo.FindSystemTimeZoneById("Europe/Prague");
-var neexistujici = new DateTime(2025, 3, 30, 2, 30, 0);   // hodina při přechodu vynechána
+var prague = TimeZoneInfo.FindSystemTimeZoneById("Europe/Prague");
+var nonexistent = new DateTime(2025, 3, 30, 2, 30, 0);   // hodina při přechodu vynechána
 
-Console.WriteLine(praha.IsInvalidTime(neexistujici));     // True
+Console.WriteLine(prague.IsInvalidTime(nonexistent));     // True
 ```
 
 Nejbezpečnější je počítat v UTC, kde žádné skoky nenastávají, a na místní čas převádět až při výpisu.
@@ -88,10 +88,10 @@ bool ok = DateTime.TryParseExact(
     "yyyy-MM-dd HH:mm",
     CultureInfo.InvariantCulture,
     DateTimeStyles.None,
-    out DateTime vysledek);
+    out DateTime result);
 
 Console.WriteLine(ok);                              // True
-Console.WriteLine(vysledek.ToString("d.M.yyyy"));   // 14.3.2025
+Console.WriteLine(result.ToString("d.M.yyyy"));   // 14.3.2025
 ```
 
 Pro textový zápis, který se předává mezi systémy, použijeme neutrální kulturu a pevný formát. Například text `03/04/2025` může být 3. dubna i 4. března, podle kultury.

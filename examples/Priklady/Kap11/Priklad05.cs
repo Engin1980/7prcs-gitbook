@@ -16,16 +16,16 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var lide = new List<IPojmenovany>
+        var people = new List<INamed>
         {
             new Student("Eva"),
-            new Ucitel("Jan"),
+            new Teacher("Jan"),
             new Student("Petr")
         };
 
-        foreach (IPojmenovany clovek in lide)
+        foreach (INamed human in people)
         {
-            Console.WriteLine(clovek.Predstav());
+            Console.WriteLine(human.Introduce());
         }
     }
 }

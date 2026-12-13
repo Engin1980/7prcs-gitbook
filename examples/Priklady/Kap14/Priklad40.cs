@@ -14,11 +14,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static void Loguj(string zprava,
-            [CallerMemberName] string metoda = "",
-            [CallerLineNumber] int radek = 0)
+        static void Log(string message,
+            [CallerMemberName] string method = "",
+            [CallerLineNumber] int line = 0)
         {
-            Console.WriteLine($"{metoda}:{radek} {zprava}");
+            Console.WriteLine($"{method}:{line} {message}");
         }
     }
 }

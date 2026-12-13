@@ -5,13 +5,13 @@ using System.Text;
 using System.Diagnostics;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
-using Kap12.Priklad04;   // Pes z dřívější ukázky
+using Kap12.Priklad04;   // Dog z dřívější ukázky
 
 namespace Kap12.Priklad06;
 
-class Kocka : Zvire
+class Cat : Animal
 {
-    public override string Zvuk() => "Mňau";
+    public override string Sound() => "Mňau";
 }
 
 public static class Priklad
@@ -20,14 +20,14 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Zvire z = new Kocka();
+        Animal z = new Cat();
 
-        Pes? a = z as Pes;          // null, objekt není pes
+        Dog? a = z as Dog;          // null, objekt není pes
         Console.WriteLine(a == null);   // True
 
-        // Pes b = (Pes)z;          // InvalidCastException za běhu
+        // Dog b = (Dog)z;          // InvalidCastException za běhu
 
-        Zvire jine = new Pes();
-        Pes c = (Pes)jine;          // v pořádku, objekt skutečně je pes
+        Animal other = new Dog();
+        Dog c = (Dog)other;          // v pořádku, objekt skutečně je pes
     }
 }

@@ -9,28 +9,28 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int prah = 20;
-        var teploty = new List<double> { 21.5, 18.0, 25.3, 30.1, 12.7 };
+        int threshold = 20;
+        var temperatures = new List<double> { 21.5, 18.0, 25.3, 30.1, 12.7 };
 
-        var nad = teploty.FindAll(t => t > prah);
-        Console.WriteLine(nad.Count);   // 3
+        var above = temperatures.FindAll(t => t > threshold);
+        Console.WriteLine(above.Count);   // 3
 
-        prah = 25;                      // změníme zachycenou proměnnou
-        nad = teploty.FindAll(t => t > prah);
-        Console.WriteLine(nad.Count);   // 2
+        threshold = 25;                      // změníme zachycenou proměnnou
+        above = temperatures.FindAll(t => t > threshold);
+        Console.WriteLine(above.Count);   // 2
 
         // počítadlo, které si pamatuje stav mezi voláními
-        static Func<int> VytvorPocitadlo()
+        static Func<int> CreateCounter()
         {
-            int hodnota = 0;
-            return () => ++hodnota;
+            int value = 0;
+            return () => ++value;
         }
 
-        var prvni = VytvorPocitadlo();
-        var druhe = VytvorPocitadlo();
+        var first = CreateCounter();
+        var second = CreateCounter();
 
-        Console.WriteLine(prvni());   // 1
-        Console.WriteLine(prvni());   // 2
-        Console.WriteLine(druhe());   // 1, každé počítadlo má vlastní proměnnou
+        Console.WriteLine(first());   // 1
+        Console.WriteLine(first());   // 2
+        Console.WriteLine(second());   // 1, každé počítadlo má vlastní proměnnou
     }
 }

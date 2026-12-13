@@ -14,7 +14,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static string Znamka(int body) => body switch
+        static string Grade(int body) => body switch
         {
             >= 90 => "A",
             >= 75 => "B",

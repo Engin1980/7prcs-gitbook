@@ -8,27 +8,27 @@ using System.Runtime.CompilerServices;
 
 namespace Kap16.Priklad15;
 
-class ObjednavkaEventArgs : EventArgs
+class OrderEventArgs : EventArgs
 {
-    public int Cislo { get; }
-    public decimal Castka { get; }
+    public int Number { get; }
+    public decimal Amount { get; }
 
-    public ObjednavkaEventArgs(int cislo, decimal castka)
+    public OrderEventArgs(int number, decimal amount)
     {
-        Cislo = cislo;
-        Castka = castka;
+        Number = number;
+        Amount = amount;
     }
 }
 
 class Eshop
 {
-    public event EventHandler<ObjednavkaEventArgs>? ObjednavkaPrijata;
+    public event EventHandler<OrderEventArgs>? OrderReceived;
 
-    protected virtual void OnObjednavkaPrijata(ObjednavkaEventArgs e) =>
-        ObjednavkaPrijata?.Invoke(this, e);
+    protected virtual void OnOrderReceived(OrderEventArgs e) =>
+        OrderReceived?.Invoke(this, e);
 
-    public void Prijmi(int cislo, decimal castka) =>
-        OnObjednavkaPrijata(new ObjednavkaEventArgs(cislo, castka));
+    public void Accept(int number, decimal amount) =>
+        OnOrderReceived(new OrderEventArgs(number, amount));
 }
 
 public static class Priklad

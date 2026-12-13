@@ -8,13 +8,13 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad11;
 
-readonly struct Teplota
+readonly struct Temperature
 {
     public double Celsius { get; }
-    public Teplota(double c) { Celsius = c; }
+    public Temperature(double c) { Celsius = c; }
 
-    public static implicit operator Teplota(double c) => new(c);
-    public static explicit operator double(Teplota t) => t.Celsius;
+    public static implicit operator Temperature(double c) => new(c);
+    public static explicit operator double(Temperature t) => t.Celsius;
 }
 
 public static class Priklad
@@ -23,7 +23,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Teplota t = 21.5;           // implicitní konverze z double
+        Temperature t = 21.5;           // implicitní konverze z double
         double d = (double)t;       // explicitní zpět
     }
 }

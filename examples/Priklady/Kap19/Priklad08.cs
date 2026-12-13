@@ -14,13 +14,13 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string[] radky = { "Eva;30", "Jan;25", "Petr;41" };
-        File.WriteAllLines("lide.csv", radky);
+        string[] lines = { "Eva;30", "Jan;25", "Petr;41" };
+        File.WriteAllLines("lide.csv", lines);
 
-        foreach (string radek in File.ReadAllLines("lide.csv"))
+        foreach (string line in File.ReadAllLines("lide.csv"))
         {
-            string[] casti = radek.Split(';');
-            Console.WriteLine($"{casti[0]} je starý {casti[1]} let.");
+            string[] parts = line.Split(';');
+            Console.WriteLine($"{parts[0]} je starý {parts[1]} let.");
         }
     }
 }

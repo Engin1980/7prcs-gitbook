@@ -13,15 +13,15 @@ Tato část navazuje na [základní část](./) a není nezbytným minimem. Vysv
 **`Task.Run`** spustí zadaný kód na vlákně z fondu vláken a vrací úlohu, na kterou lze čekat. Je určen pro **výpočetně náročnou práci** (_CPU-bound_), která by jinak zablokovala důležité vlákno, například vlákno uživatelského rozhraní. Pro operace, které jen čekají na vnější zdroj (_I/O-bound_), jej nepotřebujeme, protože pro ně existují přirozeně asynchronní metody.
 
 ```csharp
-static long NarocnyVypocet()
+static long HeavyComputation()
 {
-    long soucet = 0;
-    for (int i = 0; i < 500_000_000; i++) soucet += i;
-    return soucet;
+    long sum = 0;
+    for (int i = 0; i < 500_000_000; i++) sum += i;
+    return sum;
 }
 
-long vysledek = await Task.Run(() => NarocnyVypocet());
-Console.WriteLine(vysledek);
+long result = await Task.Run(() => HeavyComputation());
+Console.WriteLine(result);
 ```
 
 Výpočet probíhá na vlákně z fondu a volající vlákno zůstane volné. `Task.Run` však neuspíší samotný výpočet, jen jej přesune. V knihovnách a v kódu serverů jím běžně „neobalujeme“ asynchronní metody, protože tím žádný užitek nevznikne.
@@ -35,7 +35,7 @@ Výpočet probíhá na vlákně z fondu a volající vlákno zůstane volné. `T
 private async void Button_Click(object sender, EventArgs e)
 {
     string text = await File.ReadAllTextAsync("data.txt");
-    popisek.Text = text;     // jsme zpět na vlákně UI, přístup je bezpečný
+    label.Text = text;     // jsme zpět na vlákně UI, přístup je bezpečný
 }
 ```
 
@@ -57,7 +57,7 @@ Po `ConfigureAwait(false)` se nesmíme dotýkat ovládacích prvků, protože ne
 **`IAsyncEnumerable<T>`** představuje posloupnost, jejíž prvky přicházejí asynchronně, například stránky z webového API nebo řádky velkého souboru. Prochází se cyklem **`await foreach`**, který na každý další prvek čeká neblokujícím způsobem.
 
 ```csharp
-static async IAsyncEnumerable<int> GenerujAsync()
+static async IAsyncEnumerable<int> GenerateAsync()
 {
     for (int i = 1; i <= 3; i++)
     {
@@ -66,9 +66,9 @@ static async IAsyncEnumerable<int> GenerujAsync()
     }
 }
 
-await foreach (int cislo in GenerujAsync())
+await foreach (int number in GenerateAsync())
 {
-    Console.WriteLine(cislo);   // 1, 2, 3 s odstupem 300 ms
+    Console.WriteLine(number);   // 1, 2, 3 s odstupem 300 ms
 }
 ```
 
@@ -77,51 +77,51 @@ Metoda kombinuje `async` a `yield return`: prvky předává postupně, jakmile j
 Složitější příklad: chceme stáhnout pět webových stránek najednou a každou uložit do souboru **v pořadí, v jakém se stahování dokončí**, nikoli v pořadí, v jakém jsme je zahájili. Metoda zahájí všechna stahování, v cyklu čeká pomocí `Task.WhenAny` na tu nejrychlejší a každou hotovou stránku předá spotřebiteli pomocí `yield return`. Spotřebitel ji ihned uloží, zatímco ostatní stránky se dál stahují.
 
 ```csharp
-static async Task<(string Adresa, string Text)> StahniAsync(HttpClient klient, string adresa)
+static async Task<(string Address, string Text)> DownloadAsync(HttpClient client, string address)
 {
-    string text = await klient.GetStringAsync(adresa);
-    return (adresa, text);
+    string text = await client.GetStringAsync(address);
+    return (address, text);
 }
 
-static async IAsyncEnumerable<(string Adresa, string Text)> StahujAsync(IEnumerable<string> adresy, int maximum)
+static async IAsyncEnumerable<(string Address, string Text)> DownloadAllAsync(IEnumerable<string> addresses, int maximum)
 {
-    using var klient = new HttpClient();
-    var ulohy = adresy.Select(a => StahniAsync(klient, a)).ToList();
-    int pocet = 0;
+    using var client = new HttpClient();
+    var tasks = addresses.Select(a => DownloadAsync(client, a)).ToList();
+    int count = 0;
 
-    while (ulohy.Count > 0)
+    while (tasks.Count > 0)
     {
-        if (pocet >= maximum)
+        if (count >= maximum)
         {
             yield break;                         // předčasný konec posloupnosti
         }
 
-        Task<(string Adresa, string Text)> hotova = await Task.WhenAny(ulohy);
-        ulohy.Remove(hotova);
-        pocet++;
-        yield return await hotova;               // předáme další hotovou stránku
+        Task<(string Address, string Text)> completed = await Task.WhenAny(tasks);
+        tasks.Remove(completed);
+        count++;
+        yield return await completed;               // předáme další hotovou stránku
     }
 }
 
-var adresy = new[]
+var addresses = new[]
 {
     "https://example.com", "https://www.microsoft.com", "https://learn.microsoft.com",
     "https://dotnet.microsoft.com", "https://www.wikipedia.org"
 };
 
-int poradi = 0;
-await foreach (var (adresa, text) in StahujAsync(adresy, maximum: 5))
+int position = 0;
+await foreach (var (address, text) in DownloadAllAsync(addresses, maximum: 5))
 {
-    poradi++;
-    await File.WriteAllTextAsync($"stranka{poradi}.html", text);
-    Console.WriteLine($"{poradi}. uloženo: {adresa} ({text.Length} znaků)");
+    position++;
+    await File.WriteAllTextAsync($"stranka{position}.html", text);
+    Console.WriteLine($"{position}. uloženo: {address} ({text.Length} znaků)");
 }
 ```
 
 Příkaz **`yield return`** vrátí spotřebiteli jeden prvek a metoda se na tomto místě pozastaví, dokud si spotřebitel nevyžádá další. Příkaz **`yield break`** posloupnost ukončí, aniž by se došlo na konec metody. V ukázce jej využijeme k tomu, aby metoda skončila po zadaném počtu stránek, přestože některá stahování ještě běží. Pořadí vypsaných adres se může při každém spuštění lišit, protože závisí na rychlosti serverů. Stejné příkazy `yield return` a `yield break` lze použít i v běžné (synchronní) metodě, která vrací `IEnumerable<T>`:
 
 ```csharp
-static IEnumerable<int> SudaCisla(int limit)
+static IEnumerable<int> EvenNumbers(int limit)
 {
     for (int i = 0; i <= limit; i += 2)
     {
@@ -134,7 +134,7 @@ static IEnumerable<int> SudaCisla(int limit)
     }
 }
 
-Console.WriteLine(string.Join(", ", SudaCisla(100)));   // 0, 2, 4, 6, 8, 10
+Console.WriteLine(string.Join(", ", EvenNumbers(100)));   // 0, 2, 4, 6, 8, 10
 ```
 
 ## ValueTask a ValueTask\<T>
@@ -142,17 +142,17 @@ Console.WriteLine(string.Join(", ", SudaCisla(100)));   // 0, 2, 4, 6, 8, 10
 **`ValueTask<T>`** je struktura, která může nést buď hotový výsledek, nebo úlohu. U metod, které často dokončí synchronně, například při přečtení hodnoty z vyrovnávací paměti, tak umožní vyhnout se alokaci objektu `Task` na haldě. Je to optimalizace pro často volaný kód. Má omezení: na `ValueTask` lze čekat jen jednou a nesmí se čekat souběžně z více míst. Pokud si nejsme jisti, použijeme běžný `Task`.
 
 ```csharp
-static ValueTask<int> VratHodnotuAsync(Dictionary<int, int> cache, int klic)
+static ValueTask<int> GetValueAsync(Dictionary<int, int> cache, int key)
 {
-    if (cache.TryGetValue(klic, out int hodnota))
-        return new ValueTask<int>(hodnota);          // bez alokace úlohy
-    return new ValueTask<int>(NacistAsync(klic));
+    if (cache.TryGetValue(key, out int value))
+        return new ValueTask<int>(value);          // bez alokace úlohy
+    return new ValueTask<int>(LoadValueAsync(key));
 }
 
-static async Task<int> NacistAsync(int klic)
+static async Task<int> LoadValueAsync(int key)
 {
     await Task.Delay(100);
-    return klic * 2;
+    return key * 2;
 }
 ```
 
@@ -161,14 +161,14 @@ static async Task<int> NacistAsync(int klic)
 Souběžné provádění vede ke dvěma typickým problémům. **Souběh** (_race condition_) vzniká, když více úloh současně čte a zapisuje společná data a výsledek závisí na náhodném pořadí provedení. **Uváznutí** (_deadlock_) vzniká, když na sebe úlohy navzájem čekají a žádná nemůže pokračovat.
 
 ```csharp
-int pocet = 0;
-var ulohy = Enumerable.Range(0, 1000)
-    .Select(_ => Task.Run(() => pocet++));      // nebezpečné: souběh
-await Task.WhenAll(ulohy);
-Console.WriteLine(pocet);                        // často méně než 1000
+int count = 0;
+var tasks = Enumerable.Range(0, 1000)
+    .Select(_ => Task.Run(() => count++));      // nebezpečné: souběh
+await Task.WhenAll(tasks);
+Console.WriteLine(count);                        // často méně než 1000
 ```
 
-Operace `pocet++` není nedělitelná: dvě úlohy mohou přečíst stejnou hodnotu a obě zapsat tu samou zvýšenou o jedna, takže se jedna změna ztratí. Řešením je sdílená data chránit zámkem (`lock`), použít atomické operace (`Interlocked.Increment`) nebo se sdílení vyhnout. Typický deadlock vznikne, když v aplikaci s grafickým rozhraním blokujeme čekání pomocí `.Result` na úlohu, jejíž pokračování se potřebuje vrátit na vlákno, které právě blokujeme. Proto se držíme pravidla „async až dolů“.
+Operace `count++` není nedělitelná: dvě úlohy mohou přečíst stejnou hodnotu a obě zapsat tu samou zvýšenou o jedna, takže se jedna změna ztratí. Řešením je sdílená data chránit zámkem (`lock`), použít atomické operace (`Interlocked.Increment`) nebo se sdílení vyhnout. Typický deadlock vznikne, když v aplikaci s grafickým rozhraním blokujeme čekání pomocí `.Result` na úlohu, jejíž pokračování se potřebuje vrátit na vlákno, které právě blokujeme. Proto se držíme pravidla „async až dolů“.
 
 Tyto asynchronní přístupy (lock, atomické operace, ...) však překračují rámec této studijní opory.
 

@@ -14,11 +14,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static Task NactiAsync() => Task.FromException(new IOException("Soubor nelze načíst."));
+        static Task LoadAsync() => Task.FromException(new IOException("Soubor nelze načíst."));
 
         try
         {
-            await NactiAsync();
+            await LoadAsync();
         }
         catch (IOException ex)
         {

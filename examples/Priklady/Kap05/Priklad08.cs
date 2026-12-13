@@ -5,7 +5,7 @@ using System.Text;
 using System.Diagnostics;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
-using Kap05.Priklad06;   // Bod z dřívější ukázky
+using Kap05.Priklad06;   // Point z dřívější ukázky
 
 namespace Kap05.Priklad08;
 
@@ -15,8 +15,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var a = new Bod(1, 2);
-        var b = new Bod(1, 2);
+        var a = new Point(1, 2);
+        var b = new Point(1, 2);
         Console.WriteLine(a.Equals(b));   // True, stejné hodnoty
         // Console.WriteLine(a == b);     // chyba kompilace, operátor == není definován
     }

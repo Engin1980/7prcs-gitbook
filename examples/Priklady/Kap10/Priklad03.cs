@@ -8,14 +8,14 @@ using System.Runtime.CompilerServices;
 
 namespace Kap10.Priklad03;
 
-class Zamestnanec
+class Employee
 {
-    protected decimal zaklad = 30000;
+    protected decimal baseValue = 30000;
 }
 
-class Manazer : Zamestnanec
+class Manager : Employee
 {
-    public decimal Plat() => zaklad * 2;    // přístup z potomka je povolen
+    public decimal Salary() => baseValue * 2;    // přístup z potomka je povolen
 }
 
 public static class Priklad
@@ -24,6 +24,6 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        // new Zamestnanec().zaklad;                 // chyba kompilace, zvenčí není dostupné
+        // new Employee().baseValue;                 // chyba kompilace, zvenčí není dostupné
     }
 }

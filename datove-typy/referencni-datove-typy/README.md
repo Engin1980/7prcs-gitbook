@@ -13,7 +13,7 @@ flowchart LR
         B["o2 (odkaz)"]
     end
     subgraph H["Halda"]
-        C["Objekt Osoba: Jmeno = Eva"]
+        C["Objekt Person: Name = Eva"]
     end
     A --> C
     B --> C
@@ -98,62 +98,62 @@ nullable_type_annotation
 **Třída** je předpis, který popisuje, jaká data (pole, vlastnosti) a jaké chování (metody) budou mít objekty daného typu. **Objekt** neboli **instance třídy** je konkrétní realizace tohoto předpisu vytvořená za běhu programu. Z jedné třídy lze vytvořit libovolný počet instancí a každá má vlastní data. Principy tříd známe z Javy, proto si ukážeme jen zápis v C#.
 
 ```csharp
-class Osoba
+class Person
 {
-    public string Jmeno { get; set; } = "";
-    public int Vek { get; set; }
+    public string Name { get; set; } = "";
+    public int Age { get; set; }
 
-    public void Predstav()
+    public void Introduce()
     {
-        Console.WriteLine($"Jmenuji se {Jmeno} a je mi {Vek} let.");
+        Console.WriteLine($"Jmenuji se {Name} a je mi {Age} let.");
     }
 }
 ```
 
-Třída `Osoba` má dvě vlastnosti a jednu metodu. Samotná deklarace ještě žádný objekt nevytváří, jen popisuje, jak bude vypadat.
+Třída `Person` má dvě vlastnosti a jednu metodu. Samotná deklarace ještě žádný objekt nevytváří, jen popisuje, jak bude vypadat.
 
 ## Vytvoření instance pomocí operátoru new
 
 Instanci vytvoříme operátorem **`new`**, který na haldě vyhradí paměť, zavolá konstruktor třídy a vrátí odkaz na nový objekt. Hodnoty vlastností lze nastavit hned při vytvoření pomocí **inicializátoru objektu**.
 
 ```csharp
-Osoba eva = new Osoba();
-eva.Jmeno = "Eva";
-eva.Vek = 30;
-eva.Predstav();      // Jmenuji se Eva a je mi 30 let.
+Person eva = new Person();
+eva.Name = "Eva";
+eva.Age = 30;
+eva.Introduce();      // Jmenuji se Eva a je mi 30 let.
 
-var jan = new Osoba { Jmeno = "Jan", Vek = 25 };   // inicializátor objektu
-jan.Predstav();
+var jan = new Person { Name = "Jan", Age = 25 };   // inicializátor objektu
+jan.Introduce();
 ```
 
-První způsob nejprve vytvoří objekt a poté nastaví vlastnosti, druhý zápis to provede jedním výrazem. Od nové verze jazyka lze typ za `new` vynechat, pokud je znám z deklarace: `Osoba petr = new() { Jmeno = "Petr" };`.
+První způsob nejprve vytvoří objekt a poté nastaví vlastnosti, druhý zápis to provede jedním výrazem. Od nové verze jazyka lze typ za `new` vynechat, pokud je znám z deklarace: `Person petr = new() { Name = "Petr" };`.
 
 ## Reference a práce s referencemi
 
 Proměnná referenčního typu obsahuje pouze odkaz. Přiřazením jedné proměnné do druhé se tedy **kopíruje odkaz**, nikoli objekt, takže obě proměnné poté ukazují na tentýž objekt. Změna provedená přes jednu proměnnou je viditelná i přes druhou.
 
 ```csharp
-var a = new Osoba { Jmeno = "Eva", Vek = 30 };
+var a = new Person { Name = "Eva", Age = 30 };
 var b = a;               // b ukazuje na stejný objekt
-b.Vek = 31;
+b.Age = 31;
 
-Console.WriteLine(a.Vek);   // 31, objekt je jediný
+Console.WriteLine(a.Age);   // 31, objekt je jediný
 
-b = new Osoba { Jmeno = "Jan", Vek = 25 };   // b nyní ukazuje na jiný objekt
-Console.WriteLine(a.Jmeno);   // Eva, původní objekt zůstal beze změny
+b = new Person { Name = "Jan", Age = 25 };   // b nyní ukazuje na jiný objekt
+Console.WriteLine(a.Name);   // Eva, původní objekt zůstal beze změny
 ```
 
-Přiřazení `b = new Osoba...` změnilo pouze to, na co ukazuje `b`. Původní objekt zůstal, protože na něj stále ukazuje `a`. Totéž platí při předávání do metod: metoda dostane kopii odkazu, a proto může změnit **obsah** objektu, ale nemůže změnit, na co ukazuje proměnná volajícího.
+Přiřazení `b = new Person...` změnilo pouze to, na co ukazuje `b`. Původní objekt zůstal, protože na něj stále ukazuje `a`. Totéž platí při předávání do metod: metoda dostane kopii odkazu, a proto může změnit **obsah** objektu, ale nemůže změnit, na co ukazuje proměnná volajícího.
 
 ```csharp
-static void Zestarni(Osoba o)
+static void AgeUp(Person o)
 {
-    o.Vek++;                          // změna objektu se projeví venku
-    o = new Osoba { Vek = 99 };       // změna lokálního odkazu se nepromítne
+    o.Age++;                          // změna objektu se projeví venku
+    o = new Person { Age = 99 };       // změna lokálního odkazu se nepromítne
 }
 
-Zestarni(a);
-Console.WriteLine(a.Vek);   // 32
+AgeUp(a);
+Console.WriteLine(a.Age);   // 32
 ```
 
 První řádek metody změnil objekt, na který ukazuje i `a`. Druhý řádek jen přesměroval lokální parametr `o` na nový objekt, což volajícího neovlivní.
@@ -167,12 +167,12 @@ První řádek metody změnil objekt, na který ukazuje i `a`. Druhý řádek je
 Hodnota **`null`** znamená, že proměnná referenčního typu **neukazuje na žádný objekt**. Je to výchozí hodnota referenčních polí a vlastností, pokud jim nepřiřadíme jiný objekt. Pokus pracovat s členem objektu přes `null` odkaz skončí chybou za běhu, o které bude řeč v rozšiřující části.
 
 ```csharp
-Osoba? nikdo = null;
-Console.WriteLine(nikdo == null);        // True
+Person? nobody = null;
+Console.WriteLine(nobody == null);        // True
 
-if (nikdo != null)
+if (nobody != null)
 {
-    nikdo.Predstav();                    // bezpečné, volá se jen při existenci objektu
+    nobody.Introduce();                    // bezpečné, volá se jen při existenci objektu
 }
 ```
 
@@ -180,18 +180,18 @@ Před použitím odkazu, který může být `null`, proto jeho hodnotu testujeme
 
 ## Nullable Reference Types
 
-Chyby způsobené `null` patří mezi nejčastější v celém programování. Od verze C# 8 proto existuje mechanismus **nullable reference types** (NRT), který tyto chyby pomáhá odhalit už při překladu. Když je zapnutý (v šabloně nových projektů je zapnutý, viz `<Nullable>enable</Nullable>` v `.csproj`), platí jednoduché pravidlo: proměnná referenčního typu **bez otazníku** (`string`, `Osoba`) nesmí obsahovat `null`, a proměnná **s otazníkem** (`string?`, `Osoba?`) smí. Kompilátor pak hlídá, zda s hodnotou, která může být `null`, nepracujeme bez kontroly, a vypisuje varování.
+Chyby způsobené `null` patří mezi nejčastější v celém programování. Od verze C# 8 proto existuje mechanismus **nullable reference types** (NRT), který tyto chyby pomáhá odhalit už při překladu. Když je zapnutý (v šabloně nových projektů je zapnutý, viz `<Nullable>enable</Nullable>` v `.csproj`), platí jednoduché pravidlo: proměnná referenčního typu **bez otazníku** (`string`, `Person`) nesmí obsahovat `null`, a proměnná **s otazníkem** (`string?`, `Person?`) smí. Kompilátor pak hlídá, zda s hodnotou, která může být `null`, nepracujeme bez kontroly, a vypisuje varování.
 
 ```csharp
-string jmeno = "Eva";
-// jmeno = null;          // varování: null do typu, který null nepřipouští
+string name = "Eva";
+// name = null;          // varování: null do typu, který null nepřipouští
 
-string? prezdivka = null; // povoleno, otazník značí možný null
-// int delka = prezdivka.Length;   // varování: možný null
+string? nickname = null; // povoleno, otazník značí možný null
+// int length = nickname.Length;   // varování: možný null
 
-if (prezdivka != null)
+if (nickname != null)
 {
-    Console.WriteLine(prezdivka.Length);   // kompilátor ví, že tady null není
+    Console.WriteLine(nickname.Length);   // kompilátor ví, že tady null není
 }
 ```
 

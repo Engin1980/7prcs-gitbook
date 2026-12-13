@@ -8,16 +8,16 @@ using System.Runtime.CompilerServices;
 
 namespace Kap06.Priklad07;
 
-class Produkt
+class Product
 {
-    public string Nazev { get; set; } = "";          // výchozí hodnota
-    public decimal Cena { get; private set; }        // zapisovat lze jen uvnitř třídy
+    public string Title { get; set; } = "";          // výchozí hodnota
+    public decimal Price { get; private set; }        // zapisovat lze jen uvnitř třídy
     public int Id { get; }                           // jen pro čtení, nastaví se v konstruktoru
 
-    public Produkt(int id, decimal cena)
+    public Product(int id, decimal price)
     {
         Id = id;
-        Cena = cena;
+        Price = price;
     }
 }
 

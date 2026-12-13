@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 
 namespace Kap05.Priklad03;
 
-struct Bod
+struct Point
 {
     public int X;
     public int Y;
@@ -20,8 +20,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Bod a = new Bod { X = 1, Y = 2 };
-        Bod b = a;          // kopie celé struktury
+        Point a = new Point { X = 1, Y = 2 };
+        Point b = a;          // kopie celé struktury
         b.X = 100;
 
         Console.WriteLine(a.X);   // 1

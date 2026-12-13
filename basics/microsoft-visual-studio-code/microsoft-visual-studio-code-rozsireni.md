@@ -27,13 +27,13 @@ Další přehled refaktoringu a rychlých akcí najdeme v dokumentaci [Refactori
 **.NET CLI** (_Command Line Interface_) je nástroj příkazové řádky `dotnet`, který je součástí .NET SDK. Umožňuje provést vše, co děláme v prostředí, bez grafického rozhraní. Je nezbytný při práci ve Visual Studio Code, na serverech a v automatizovaných postupech. Nejčastější příkazy ukazuje následující ukázka:
 
 ```powershell
-dotnet new console -n PrvniProgram
-cd PrvniProgram
+dotnet new console -n FirstProgram
+cd FirstProgram
 dotnet build
 dotnet run
 ```
 
-První příkaz vytvoří nový konzolový projekt ve složce `PrvniProgram`, druhý se do složky přesune, třetí projekt sestaví a poslední jej sestaví (pokud je třeba) a spustí. Seznam dostupných šablon zobrazí `dotnet new list`, nápovědu k libovolnému příkazu `dotnet <příkaz> --help` a nainstalovanou verzi SDK `dotnet --version`. Řešení vytvoříme příkazem `dotnet new sln` a projekt do něj přidáme příkazem `dotnet sln add`. Příkazy jsou na Windows, Linuxu i macOS stejné.
+První příkaz vytvoří nový konzolový projekt ve složce `FirstProgram`, druhý se do složky přesune, třetí projekt sestaví a poslední jej sestaví (pokud je třeba) a spustí. Seznam dostupných šablon zobrazí `dotnet new list`, nápovědu k libovolnému příkazu `dotnet <příkaz> --help` a nainstalovanou verzi SDK `dotnet --version`. Řešení vytvoříme příkazem `dotnet new sln` a projekt do něj přidáme příkazem `dotnet sln add`. Příkazy jsou na Windows, Linuxu i macOS stejné.
 
 {% hint style="info" %}
 Podrobný přehled příkazů najdeme v dokumentaci [.NET CLI overview](https://learn.microsoft.com/en-us/dotnet/core/tools/) a první kroky v návodu [Create a .NET console application using Visual Studio Code](https://learn.microsoft.com/en-us/dotnet/core/tutorials/with-visual-studio-code).
@@ -43,7 +43,7 @@ Podrobný přehled příkazů najdeme v dokumentaci [.NET CLI overview](https://
 
 Soubor `.csproj` je textový soubor ve formátu XML, který popisuje projekt: pro jakou verzi .NET se překládá, jaký je typ výstupu a které balíčky používá. Soubory `.cs` se do něj nemusí vypisovat, protože se do projektu zahrnou automaticky ze složky. Typický soubor konzolového projektu vypadá takto:
 
-{% code title="PrvniProgram.csproj" %}
+{% code title="FirstProgram.csproj" %}
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
 

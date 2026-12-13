@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static string BezpecnaCesta(string zakladni, string pozadovana)
+        static string SafePath(string baseDir, string requested)
         {
-            string cela = Path.GetFullPath(Path.Combine(zakladni, pozadovana));
-            if (!cela.StartsWith(Path.GetFullPath(zakladni)))
+            string full = Path.GetFullPath(Path.Combine(baseDir, requested));
+            if (!full.StartsWith(Path.GetFullPath(baseDir)))
                 throw new UnauthorizedAccessException("Cesta vede mimo povolenou složku.");
-            return cela;
+            return full;
         }
     }
 }

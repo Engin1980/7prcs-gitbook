@@ -14,7 +14,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string? vstup = Console.ReadLine();
-        int delka = vstup!.Length;   // slibujeme kompilátoru, že vstup není null
+        string? input = Console.ReadLine();
+        int length = input!.Length;   // slibujeme kompilátoru, že vstup není null
     }
 }

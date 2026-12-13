@@ -14,15 +14,15 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static async Task<int> SectiAsync(int a, int b)
+        static async Task<int> AddUpAsync(int a, int b)
         {
             await Task.Delay(500);
             return a + b;
         }
 
-        int soucet = await SectiAsync(2, 3);
-        Console.WriteLine(soucet);          // 5
+        int sum = await AddUpAsync(2, 3);
+        Console.WriteLine(sum);          // 5
 
-        // int spatne = SectiAsync(2, 3).Result;   // blokuje, hrozí deadlock
+        // int spatne = AddUpAsync(2, 3).Result;   // blokuje, hrozí deadlock
     }
 }

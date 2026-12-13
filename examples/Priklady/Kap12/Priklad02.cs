@@ -8,19 +8,19 @@ using System.Runtime.CompilerServices;
 
 namespace Kap12.Priklad02;
 
-interface IPlatebniMetoda
+interface IPaymentMethod
 {
-    string Zaplat(decimal castka);
+    string Pay(decimal amount);
 }
 
-class Karta : IPlatebniMetoda
+class Card : IPaymentMethod
 {
-    public string Zaplat(decimal castka) => $"Zaplaceno kartou: {castka} Kč";
+    public string Pay(decimal amount) => $"Zaplaceno kartou: {amount} Kč";
 }
 
-class Hotovost : IPlatebniMetoda
+class Cash : IPaymentMethod
 {
-    public string Zaplat(decimal castka) => $"Zaplaceno v hotovosti: {castka} Kč";
+    public string Pay(decimal amount) => $"Zaplaceno v hotovosti: {amount} Kč";
 }
 
 public static class Priklad
@@ -29,10 +29,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static void Pokladna(IPlatebniMetoda metoda) =>
-            Console.WriteLine(metoda.Zaplat(250m));
+        static void Checkout(IPaymentMethod method) =>
+            Console.WriteLine(method.Pay(250m));
 
-        Pokladna(new Karta());      // Zaplaceno kartou: 250 Kč
-        Pokladna(new Hotovost());   // Zaplaceno v hotovosti: 250 Kč
+        Checkout(new Card());      // Zaplaceno kartou: 250 Kč
+        Checkout(new Cash());   // Zaplaceno v hotovosti: 250 Kč
     }
 }

@@ -9,15 +9,15 @@ using Kap11.Priklad01;   // rozhraní IPojmenovany z předchozí ukázky
 
 namespace Kap11.Priklad07;
 
-interface IPozdrav
+interface IGreeter
 {
-    string Jmeno { get; }
-    string Pozdrav() => $"Ahoj, {Jmeno}!";   // výchozí implementace
+    string Name { get; }
+    string Greeting() => $"Ahoj, {Name}!";   // výchozí implementace
 }
 
-interface IZamestnanec : IPojmenovany        // dědičnost rozhraní
+interface IEmployee : INamed        // dědičnost rozhraní
 {
-    decimal Plat { get; }
+    decimal Salary { get; }
 }
 
 public static class Priklad

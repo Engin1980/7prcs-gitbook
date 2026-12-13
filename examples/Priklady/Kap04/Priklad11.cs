@@ -8,14 +8,14 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad11;
 
-class Kruh
+class Circle
 {
     public const double Pi = 3.14159;    // konstanta
-    public readonly double Polomer;      // nastavitelné jen v konstruktoru
+    public readonly double Radius;      // nastavitelné jen v konstruktoru
 
-    public Kruh(double polomer)
+    public Circle(double radius)
     {
-        Polomer = polomer;
+        Radius = radius;
     }
 }
 

@@ -14,14 +14,14 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        using var pamet = new MemoryStream();
-        using (var zapis = new StreamWriter(pamet, leaveOpen: true))
+        using var memory = new MemoryStream();
+        using (var writer = new StreamWriter(memory, leaveOpen: true))
         {
-            zapis.Write("Text v paměti");
+            writer.Write("Text v paměti");
         }
 
-        pamet.Position = 0;                            // přetočíme na začátek
-        using var cteni = new StreamReader(pamet);
-        Console.WriteLine(cteni.ReadToEnd());          // Text v paměti
+        memory.Position = 0;                            // přetočíme na začátek
+        using var reader = new StreamReader(memory);
+        Console.WriteLine(reader.ReadToEnd());          // Text v paměti
     }
 }

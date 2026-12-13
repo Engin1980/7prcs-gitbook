@@ -9,9 +9,9 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Func<int, int> druhaMocnina = c => c * c;
+        Func<int, int> square = c => c * c;
 
-        Func<int, string> popis = c =>
+        Func<int, string> description = c =>
         {
             if (c < 0)
             {
@@ -21,8 +21,8 @@ public static class Priklad
             return c % 2 == 0 ? "sudé" : "liché";
         };
 
-        Console.WriteLine(druhaMocnina(7));   // 49
-        Console.WriteLine(popis(-3));         // záporné
-        Console.WriteLine(popis(8));          // sudé
+        Console.WriteLine(square(7));   // 49
+        Console.WriteLine(description(-3));         // záporné
+        Console.WriteLine(description(8));          // sudé
     }
 }

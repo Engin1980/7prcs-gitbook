@@ -16,8 +16,8 @@ public static class Priklad
     {
         var utc = new DateTime(2025, 7, 1, 12, 0, 0, DateTimeKind.Utc);
 
-        TimeZoneInfo praha = TimeZoneInfo.FindSystemTimeZoneById("Europe/Prague");
-        DateTime vPraze = TimeZoneInfo.ConvertTimeFromUtc(utc, praha);
-        Console.WriteLine(vPraze);   // 1.7.2025 14:00:00 (letní čas, UTC+2)
+        TimeZoneInfo prague = TimeZoneInfo.FindSystemTimeZoneById("Europe/Prague");
+        DateTime inPrague = TimeZoneInfo.ConvertTimeFromUtc(utc, prague);
+        Console.WriteLine(inPrague);   // 1.7.2025 14:00:00 (letní čas, UTC+2)
     }
 }

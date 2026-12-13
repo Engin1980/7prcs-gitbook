@@ -14,11 +14,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string? prezdivka = null;
-        int? delka = prezdivka?.Length;          // null, nevznikne výjimka
-        Console.WriteLine(delka ?? 0);           // 0
+        string? nickname = null;
+        int? length = nickname?.Length;          // null, nevznikne výjimka
+        Console.WriteLine(length ?? 0);           // 0
 
-        int[]? pole = null;
-        int? prvni = pole?[0];                   // null
+        int[]? array = null;
+        int? first = array?[0];                   // null
     }
 }

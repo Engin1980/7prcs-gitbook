@@ -23,11 +23,11 @@ Vstup od uživatele nemůžeme považovat za správný. Metoda **`TryParse`** pr
 
 ```csharp
 Console.Write("Zadejte věk: ");
-string? vstup = Console.ReadLine();
+string? input = Console.ReadLine();
 
-if (int.TryParse(vstup, out int vek))
+if (int.TryParse(input, out int age))
 {
-    Console.WriteLine($"Za rok vám bude {vek + 1}.");
+    Console.WriteLine($"Za rok vám bude {age + 1}.");
 }
 else
 {
@@ -35,7 +35,7 @@ else
 }
 ```
 
-Proměnná `vek` je deklarována přímo v hlavičce volání. Pokud převod selže, obsahuje hodnotu `0` a my na to reagujeme větví `else`. Výjimkám se budeme věnovat v samostatné kapitole, ale u vstupů od uživatele je `TryParse` vhodnější volbou, protože neplatný vstup je očekávaný případ, nikoli výjimečná chyba.
+Proměnná `age` je deklarována přímo v hlavičce volání. Pokud převod selže, obsahuje hodnotu `0` a my na to reagujeme větví `else`. Výjimkám se budeme věnovat v samostatné kapitole, ale u vstupů od uživatele je `TryParse` vhodnější volbou, protože neplatný vstup je očekávaný případ, nikoli výjimečná chyba.
 
 {% hint style="info" %}
 Metoda `TryParse` je postavena na výstupním parametru. Tato problematika je vysvětlena v [specificke-konstrukce-c](../../techniky/specificke-konstrukce-c/ "mention").
@@ -46,11 +46,11 @@ Metoda `TryParse` je postavena na výstupním parametru. Tato problematika je vy
 Jak jsme viděli v základní části, přetečení celočíselného typu se standardně neohlásí. Blok nebo výraz označený **`checked`** způsobí, že přetečení vyvolá výjimku `OverflowException`. Opačné chování zajišťuje `unchecked`.
 
 ```csharp
-int velke = int.MaxValue;
+int large = int.MaxValue;
 
 try
 {
-    int vysledek = checked(velke + 1);
+    int result = checked(large + 1);
 }
 catch (OverflowException)
 {
@@ -65,22 +65,22 @@ Kontrolu lze zapnout pro celý projekt vlastností `CheckForOverflowUnderflow` v
 **Neměnný** (_immutable_) typ je takový, jehož objekt se po vytvoření nezmění. Jakákoli „změna“ vytvoří nový objekt. Příkladem je `string` nebo `DateTime`. Neměnnost zjednodušuje uvažování o programu, protože hodnotu nikdo nemůže nečekaně upravit, a umožňuje bezpečné sdílení objektu mezi více místy programu. Vlastní neměnný typ vytvoříme tak, že všechna pole označíme `readonly` a vlastnosti necháme jen pro čtení, případně `init`.
 
 ```csharp
-class Bod
+class Point
 {
     public int X { get; }
     public int Y { get; }
 
-    public Bod(int x, int y)
+    public Point(int x, int y)
     {
         X = x;
         Y = y;
     }
 
-    public Bod PosunoutX(int dx) => new Bod(X + dx, Y);   // vrací nový objekt
+    public Point ShiftX(int dx) => new Point(X + dx, Y);   // vrací nový objekt
 }
 ```
 
-Metoda `PosunoutX` nezmění původní bod, ale vrátí nový. K neměnným typům se vrátíme u záznamů (`record`) [record.md](../record.md "mention").
+Metoda `ShiftX` nezmění původní bod, ale vrátí nový. K neměnným typům se vrátíme u záznamů (`record`) [record.md](../record.md "mention").
 
 ## Bitové operátory
 
@@ -103,19 +103,19 @@ Výčet s atributem **`[Flags]`** dovoluje kombinovat více hodnot současně. J
 
 ```csharp
 [Flags]
-enum Prava
+enum Permissions
 {
-    Zadna = 0,
-    Cteni = 1,
-    Zapis = 2,
-    Spusteni = 4
+    None = 0,
+    Read = 1,
+    Write = 2,
+    StartedAt = 4
 }
 
-Prava p = Prava.Cteni | Prava.Zapis;
-Console.WriteLine(p);                         // Cteni, Zapis
-Console.WriteLine(p.HasFlag(Prava.Zapis));    // True
-p &= ~Prava.Zapis;                            // odebrání příznaku
-Console.WriteLine(p);                         // Cteni
+Permissions p = Permissions.Read | Permissions.Write;
+Console.WriteLine(p);                         // Read, Write
+Console.WriteLine(p.HasFlag(Permissions.Write));    // True
+p &= ~Permissions.Write;                            // odebrání příznaku
+Console.WriteLine(p);                         // Read
 ```
 
 Příznak přidáme operátorem `|`, odebereme operátorem `& ~` a ověříme metodou `HasFlag`. Díky atributu `[Flags]` výpis kombinace (například při výstupu na konzoli) zobrazí všechny názvy.
@@ -134,10 +134,10 @@ Při porovnání objektů rozlišujeme dva pojmy.&#x20;
 U hodnotových typů porovnávání pomocí `==` srovnává hodnoty. U tříd se standardně srovnávají reference, pokud typ neurčí jinak, takže dva různé objekty se shodnými daty nejsou rovny. Typ `string` je výjimkou, protože má operátor `==` předefinovaný tak, že porovnává obsah.
 
 ```csharp
-class Osoba { public string Jmeno { get; set; } = ""; }
+class Person { public string Name { get; set; } = ""; }
 
-var o1 = new Osoba { Jmeno = "Eva" };
-var o2 = new Osoba { Jmeno = "Eva" };
+var o1 = new Person { Name = "Eva" };
+var o2 = new Person { Name = "Eva" };
 var o3 = o1;
 
 Console.WriteLine(o1 == o2);                   // False, různé objekty

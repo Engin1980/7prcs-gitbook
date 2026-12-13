@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static (int Min, int Max) NajdiExtremy(int[] cisla) => (cisla.Min(), cisla.Max());
-        (string Jmeno, int Vek) osoba = ("Eva", 30);
+        static (int Min, int Max) FindExtremes(int[] numbers) => (numbers.Min(), numbers.Max());
+        (string Name, int Age) person = ("Eva", 30);
 
-        var (min, max) = NajdiExtremy(new[] { 4, 9, 2, 7 });
+        var (min, max) = FindExtremes(new[] { 4, 9, 2, 7 });
         Console.WriteLine(min);    // 2
 
-        var (jmeno, _) = osoba;    // druhý prvek ignorujeme
+        var (name, _) = person;    // druhý prvek ignorujeme
     }
 }

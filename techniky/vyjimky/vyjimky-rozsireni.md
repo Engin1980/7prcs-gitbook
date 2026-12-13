@@ -9,17 +9,17 @@ Tato část navazuje na [základní část](README.md) a není nezbytným minime
 Blok `try` lze vložit do jiného bloku `try`, `catch` i `finally`. Vnitřní blok zpracuje chyby, které umí vyřešit, a ostatní nechá projít do vnějšího bloku. Hodí se, když část operace smí selhat, aniž by se muselo přerušit celé zpracování.
 
 ```csharp
-foreach (string soubor in new[] { "a.txt", "b.txt" })
+foreach (string file in new[] { "a.txt", "b.txt" })
 {
     try
     {
         try
         {
-            Console.WriteLine(File.ReadAllText(soubor).Length);
+            Console.WriteLine(File.ReadAllText(file).Length);
         }
         catch (FileNotFoundException)
         {
-            Console.WriteLine($"{soubor} chybí, pokračujeme.");
+            Console.WriteLine($"{file} chybí, pokračujeme.");
         }
     }
     catch (Exception ex)
@@ -39,7 +39,7 @@ Za blokem `catch` lze uvést podmínku **`when`**. Blok se provede jen tehdy, je
 ```csharp
 try
 {
-    Stahni("https://example.com");
+    Download("https://example.com");
 }
 catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
 {
@@ -58,11 +58,11 @@ První větev reaguje jen na chybu 404, druhá na všechny ostatní chyby tohoto
 Vyskytne-li se chyba na nižší úrovni, je vhodné vyvolat výjimku srozumitelnou pro vyšší vrstvu a původní chybu v ní uchovat jako **vnitřní výjimku** (`InnerException`). Zachová se tak příčina, ze které lze dohledat skutečný zdroj problému.
 
 ```csharp
-static string NactiNastaveni(string cesta)
+static string LoadSettings(string path)
 {
     try
     {
-        return File.ReadAllText(cesta);
+        return File.ReadAllText(path);
     }
     catch (IOException ex)
     {
@@ -80,7 +80,7 @@ Pokud výjimku zachytíme a potřebujeme ji poslat dál, například po zapsán�
 ```csharp
 try
 {
-    Zpracuj();
+    Process();
 }
 catch (Exception ex)
 {
@@ -99,8 +99,8 @@ Chybu lze signalizovat výjimkou, nebo návratovou hodnotou, například `bool` 
 Několik zásad se v praxi osvědčilo. Zachycujeme nejkonkrétnější typ výjimky a vyhýbáme se obecnému `catch (Exception)`, kromě míst na nejvyšší úrovni aplikace. Blok `catch` nenecháváme prázdný. Výjimky nepoužíváme k řízení běžného toku programu. K úklidu prostředků používáme `finally` nebo příkaz `using`. Vlastní výjimky dědíme od `Exception`, ne od `ApplicationException`. Zprávy píšeme tak, aby jasně říkaly, co se stalo, a neobsahují citlivé údaje, jako jsou hesla.
 
 ```csharp
-using var soubor = new StreamReader("data.txt");   // soubor se uzavře i při výjimce
-string? radek = soubor.ReadLine();
+using var file = new StreamReader("data.txt");   // soubor se uzavře i při výjimce
+string? line = file.ReadLine();
 ```
 
 Příkaz `using` zajistí uvolnění prostředku i v případě výjimky, bez ručního psaní `finally`.
@@ -112,7 +112,7 @@ Výjimka vzniklá v metodě `async` se neposílá přímo volajícímu, ale ulo�
 ```csharp
 try
 {
-    await NactiAsync();
+    await LoadAsync();
 }
 catch (IOException ex)
 {

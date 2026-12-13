@@ -5,7 +5,7 @@ using System.Text;
 using System.Diagnostics;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
-using Kap14.Priklad28;   // Uzivatel z dřívější ukázky
+using Kap14.Priklad28;   // User z dřívější ukázky
 
 namespace Kap14.Priklad29;
 
@@ -15,7 +15,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static string Typ(Uzivatel u) => u switch
+        static string Kind(User u) => u switch
         {
             { Email: null } => "bez e-mailu",
             { Email: var e } when e.EndsWith("@firma.cz") => "interní",

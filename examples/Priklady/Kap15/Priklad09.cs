@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var cisla = new List<int> { 12, 8, 20 };
+        var numbers = new List<int> { 12, 8, 20 };
 
-        foreach (int c in cisla)
+        foreach (int c in numbers)
         {
             Console.WriteLine(c);
         }
-        // foreach (int c in cisla) cisla.Remove(c);   // InvalidOperationException
+        // foreach (int c in numbers) numbers.Remove(c);   // InvalidOperationException
     }
 }

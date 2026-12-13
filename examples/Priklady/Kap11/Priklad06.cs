@@ -8,14 +8,14 @@ using System.Runtime.CompilerServices;
 
 namespace Kap11.Priklad06;
 
-interface IA { void Vypis(); }
+interface IA { void Print(); }
 
-interface IB { void Vypis(); }
+interface IB { void Print(); }
 
 class C : IA, IB
 {
-    void IA.Vypis() => Console.WriteLine("Z rozhraní A");
-    void IB.Vypis() => Console.WriteLine("Z rozhraní B");
+    void IA.Print() => Console.WriteLine("Z rozhraní A");
+    void IB.Print() => Console.WriteLine("Z rozhraní B");
 }
 
 public static class Priklad
@@ -25,6 +25,6 @@ public static class Priklad
     public static async Task Spustit()
     {
         IA a = new C();
-        a.Vypis();   // Z rozhraní A
+        a.Print();   // Z rozhraní A
     }
 }

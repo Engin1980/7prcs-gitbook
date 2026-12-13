@@ -15,10 +15,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static int Secti(int a, int b) => a + b;
-        static int Vynasob(int a, int b) => a * b;
+        static int AddUp(int a, int b) => a + b;
+        static int Multiply(int a, int b) => a * b;
 
-        Operace op = Secti;          // delegát ukazuje na metodu Secti
-        op = Vynasob;                // přesměrujeme na jinou metodu
+        Operation op = AddUp;          // delegát ukazuje na metodu AddUp
+        op = Multiply;                // přesměrujeme na jinou metodu
     }
 }

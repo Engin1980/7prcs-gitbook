@@ -14,10 +14,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var cisla = new List<int> { 5, 12, 8, 20, 3 };
-        int prvniVetsi = cisla.Find(c => c > 10);            // 12
-        List<int> vetsi = cisla.FindAll(c => c > 7);         // 12, 8, 20
-        cisla.RemoveAll(c => c < 6);                         // odstraní 5 a 3
-        Console.WriteLine(string.Join(",", cisla));          // 12,8,20
+        var numbers = new List<int> { 5, 12, 8, 20, 3 };
+        int firstGreater = numbers.Find(c => c > 10);            // 12
+        List<int> greater = numbers.FindAll(c => c > 7);         // 12, 8, 20
+        numbers.RemoveAll(c => c < 6);                         // odstraní 5 a 3
+        Console.WriteLine(string.Join(",", numbers));          // 12,8,20
     }
 }

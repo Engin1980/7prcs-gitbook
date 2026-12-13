@@ -8,19 +8,19 @@ using System.Runtime.CompilerServices;
 
 namespace Kap16.Priklad10;
 
-class TeplotaEventArgs : EventArgs
+class TemperatureEventArgs : EventArgs
 {
-    public double Teplota { get; }
-    public TeplotaEventArgs(double teplota) => Teplota = teplota;
+    public double Temperature { get; }
+    public TemperatureEventArgs(double temperature) => Temperature = temperature;
 }
 
-class Teplomer2
+class Thermometer2
 {
-    public event EventHandler<TeplotaEventArgs>? TeplotaZmenena;
+    public event EventHandler<TemperatureEventArgs>? TemperatureChanged;
 
-    public void Zmer(double hodnota)
+    public void Measure(double value)
     {
-        TeplotaZmenena?.Invoke(this, new TeplotaEventArgs(hodnota));
+        TemperatureChanged?.Invoke(this, new TemperatureEventArgs(value));
     }
 }
 
@@ -30,8 +30,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var t = new Teplomer2();
-        t.TeplotaZmenena += (sender, e) => Console.WriteLine($"Nově {e.Teplota} °C");
-        t.Zmer(22.5);   // Nově 22,5 °C
+        var t = new Thermometer2();
+        t.TemperatureChanged += (sender, e) => Console.WriteLine($"Nově {e.Temperature} °C");
+        t.Measure(22.5);   // Nově 22,5 °C
     }
 }

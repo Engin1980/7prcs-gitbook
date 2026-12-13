@@ -8,16 +8,16 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad12;
 
-class Pocitadlo
+class Counter
 {
-    public static int Vytvoreno { get; private set; }
+    public static int Created { get; private set; }
 
-    public Pocitadlo()
+    public Counter()
     {
-        Vytvoreno++;
+        Created++;
     }
 
-    public static string Popis() => $"Vytvořeno objektů: {Vytvoreno}";
+    public static string Description() => $"Vytvořeno objektů: {Created}";
 }
 
 public static class Priklad
@@ -26,8 +26,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        new Pocitadlo();
-        new Pocitadlo();
-        Console.WriteLine(Pocitadlo.Popis());   // Vytvořeno objektů: 2
+        new Counter();
+        new Counter();
+        Console.WriteLine(Counter.Description());   // Vytvořeno objektů: 2
     }
 }

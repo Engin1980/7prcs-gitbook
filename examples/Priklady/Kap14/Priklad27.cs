@@ -8,11 +8,11 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad27;
 
-class Kruh
+class Circle
 {
-    public double R { get; init; }
-    public double Obsah => Math.PI * R * R;           // vlastnost
-    public string Popis() => $"Kruh o poloměru {R}";  // metoda
+    public double Radius { get; init; }
+    public double Area => Math.PI * Radius * Radius;           // vlastnost
+    public string Description() => $"Kruh o poloměru {Radius}";  // metoda
 }
 
 public static class Priklad

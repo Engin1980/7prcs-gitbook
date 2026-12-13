@@ -14,8 +14,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int velke = int.MaxValue;
-        velke++;
-        Console.WriteLine(velke);   // -2147483648, přetečení bez ohlášení chyby
+        int large = int.MaxValue;
+        large++;
+        Console.WriteLine(large);   // -2147483648, přetečení bez ohlášení chyby
     }
 }

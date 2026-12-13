@@ -8,9 +8,9 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad22;
 
-class Krabice<T>
+class Box<T>
 {
-    public T Obsah { get; set; } = default!;
+    public T Content { get; set; } = default!;
 }
 
 public static class Priklad
@@ -19,16 +19,16 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static void Vymen<T>(ref T a, ref T b)
+        static void Swap<T>(ref T a, ref T b)
         {
             (a, b) = (b, a);
         }
 
         int x = 1, y = 2;
-        Vymen(ref x, ref y);
+        Swap(ref x, ref y);
         Console.WriteLine($"{x}, {y}");   // 2, 1
 
 
-        var k = new Krabice<string> { Obsah = "dárek" };
+        var k = new Box<string> { Content = "dárek" };
     }
 }

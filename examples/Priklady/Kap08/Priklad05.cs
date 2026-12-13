@@ -14,10 +14,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string veta = "Programování v jazyce C#";
-        Console.WriteLine(veta.Contains("jazyce"));     // True
-        Console.WriteLine(veta.StartsWith("Prog"));     // True
-        Console.WriteLine(veta.IndexOf("v"));           // 12
-        Console.WriteLine(veta.IndexOf("Java"));        // -1, nenalezeno
+        string sentence = "Programování v jazyce C#";
+        Console.WriteLine(sentence.Contains("jazyce"));     // True
+        Console.WriteLine(sentence.StartsWith("Prog"));     // True
+        Console.WriteLine(sentence.IndexOf("v"));           // 12
+        Console.WriteLine(sentence.IndexOf("Java"));        // -1, nenalezeno
     }
 }

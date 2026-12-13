@@ -14,9 +14,9 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        if (DateTime.TryParse("14.3.2025 9:30", out DateTime vysledek))
+        if (DateTime.TryParse("14.3.2025 9:30", out DateTime result))
         {
-            Console.WriteLine(vysledek.Month);   // 3
+            Console.WriteLine(result.Month);   // 3
         }
         else
         {

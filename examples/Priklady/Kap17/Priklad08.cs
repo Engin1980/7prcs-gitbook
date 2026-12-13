@@ -14,7 +14,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static async Task SelhAsync()
+        static async Task FailAsync()
         {
             await Task.Delay(100);
             throw new InvalidOperationException("Něco se pokazilo.");
@@ -22,7 +22,7 @@ public static class Priklad
 
         try
         {
-            await SelhAsync();
+            await FailAsync();
         }
         catch (InvalidOperationException ex)
         {

@@ -14,14 +14,14 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static void Zpracuj() => throw new IOException("Soubor nelze zpracovat.");
+        static void Process() => throw new IOException("Soubor nelze zpracovat.");
 
         // špatně: chyba zmizí beze stopy
-        try { Zpracuj(); }
+        try { Process(); }
         catch (Exception) { }
 
         // lépe: zachytíme konkrétní chybu a reagujeme na ni
-        try { Zpracuj(); }
+        try { Process(); }
         catch (IOException ex)
         {
             Console.WriteLine($"Chyba při práci se souborem: {ex.Message}");

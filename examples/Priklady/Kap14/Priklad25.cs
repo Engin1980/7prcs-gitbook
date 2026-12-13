@@ -14,13 +14,13 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static int SoucetCtvercu(int[] cisla)
+        static int SumOfSquares(int[] numbers)
         {
-            int soucet = 0;
-            foreach (int c in cisla) soucet += Ctverec(c);
-            return soucet;
+            int sum = 0;
+            foreach (int c in numbers) sum += Square(c);
+            return sum;
 
-            static int Ctverec(int x) => x * x;
+            static int Square(int x) => x * x;
         }
     }
 }

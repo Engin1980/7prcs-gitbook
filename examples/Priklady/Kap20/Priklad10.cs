@@ -16,17 +16,17 @@ public static class Priklad
         var b = (int x, int y) => x + y;
 
         // modifikátory vyžadují explicitní typy
-        var zvys = (ref int h) => h++;
+        var increase = (ref int h) => h++;
 
-        int cislo = 5;
-        zvys(ref cislo);
-        Console.WriteLine(cislo);   // 6
+        int number = 5;
+        increase(ref number);
+        Console.WriteLine(number);   // 6
 
         // výchozí hodnota parametru (C# 12) a nevyužité parametry
-        var pozdrav = (string jmeno = "světe") => $"Ahoj, {jmeno}!";
-        Console.WriteLine(pozdrav());          // Ahoj, světe!
-        Console.WriteLine(pozdrav("Petře"));   // Ahoj, Petře!
+        var greeting = (string name = "světe") => $"Ahoj, {name}!";
+        Console.WriteLine(greeting());          // Ahoj, světe!
+        Console.WriteLine(greeting("Petře"));   // Ahoj, Petře!
 
-        Func<int, int, int> jenPrvni = (x, _) => x;   // druhý parametr ignorujeme
+        Func<int, int, int> firstOnly = (x, _) => x;   // druhý parametr ignorujeme
     }
 }

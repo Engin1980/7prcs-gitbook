@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad20;
 
-class Osoba { public string Jmeno { get; set; } = ""; }
+class Person { public string Name { get; set; } = ""; }
 
 public static class Priklad
 {
@@ -16,8 +16,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var o1 = new Osoba { Jmeno = "Eva" };
-        var o2 = new Osoba { Jmeno = "Eva" };
+        var o1 = new Person { Name = "Eva" };
+        var o2 = new Person { Name = "Eva" };
         var o3 = o1;
 
         Console.WriteLine(o1 == o2);                   // False, různé objekty

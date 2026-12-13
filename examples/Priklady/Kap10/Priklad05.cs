@@ -8,19 +8,19 @@ using System.Runtime.CompilerServices;
 
 namespace Kap10.Priklad05;
 
-class Zvire
+class Animal
 {
-    public virtual string Zvuk() => "...";
+    public virtual string Sound() => "...";
 }
 
-class Pes : Zvire
+class Dog : Animal
 {
-    public override string Zvuk() => "Haf";
+    public override string Sound() => "Haf";
 }
 
-class Kocka : Zvire
+class Cat : Animal
 {
-    public override string Zvuk() => "Mňau";
+    public override string Sound() => "Mňau";
 }
 
 public static class Priklad
@@ -29,10 +29,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Zvire[] zvirata = { new Pes(), new Kocka(), new Zvire() };
-        foreach (Zvire z in zvirata)
+        Animal[] animals = { new Dog(), new Cat(), new Animal() };
+        foreach (Animal z in animals)
         {
-            Console.WriteLine(z.Zvuk());   // Haf, Mňau, ...
+            Console.WriteLine(z.Sound());   // Haf, Mňau, ...
         }
     }
 }

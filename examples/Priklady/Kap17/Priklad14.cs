@@ -14,10 +14,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int pocet = 0;
-        var ulohy = Enumerable.Range(0, 1000)
-            .Select(_ => Task.Run(() => pocet++));      // nebezpečné: souběh
-        await Task.WhenAll(ulohy);
-        Console.WriteLine(pocet);                        // často méně než 1000
+        int count = 0;
+        var tasks = Enumerable.Range(0, 1000)
+            .Select(_ => Task.Run(() => count++));      // nebezpečné: souběh
+        await Task.WhenAll(tasks);
+        Console.WriteLine(count);                        // často méně než 1000
     }
 }

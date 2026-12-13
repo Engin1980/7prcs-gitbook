@@ -14,11 +14,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Action oznameni = null!;
-        oznameni += () => Console.WriteLine("První");
-        oznameni += () => Console.WriteLine("Druhý");
-        oznameni += () => Console.WriteLine("Třetí");
+        Action notification = null!;
+        notification += () => Console.WriteLine("První");
+        notification += () => Console.WriteLine("Druhý");
+        notification += () => Console.WriteLine("Třetí");
 
-        oznameni();   // První, Druhý, Třetí
+        notification();   // První, Druhý, Třetí
     }
 }

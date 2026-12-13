@@ -14,17 +14,17 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static ValueTask<int> VratHodnotuAsync(Dictionary<int, int> cache, int klic)
+        static ValueTask<int> GetValueAsync(Dictionary<int, int> cache, int key)
         {
-            if (cache.TryGetValue(klic, out int hodnota))
-                return new ValueTask<int>(hodnota);          // bez alokace úlohy
-            return new ValueTask<int>(NacistAsync(klic));
+            if (cache.TryGetValue(key, out int value))
+                return new ValueTask<int>(value);          // bez alokace úlohy
+            return new ValueTask<int>(LoadValueAsync(key));
         }
 
-        static async Task<int> NacistAsync(int klic)
+        static async Task<int> LoadValueAsync(int key)
         {
             await Task.Delay(100);
-            return klic * 2;
+            return key * 2;
         }
     }
 }

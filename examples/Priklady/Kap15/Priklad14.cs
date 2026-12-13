@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var studenti = Data.Studenti();   // data z úvodu do LINQ
+        var students = Data.Studenti();   // data z úvodu do LINQ
 
-        Console.WriteLine(studenti.Count());                        // 4
-        Console.WriteLine(studenti.Count(s => s.Vek > 20));         // 2
-        Console.WriteLine(studenti.Average(s => s.Prumer));         // 1,55 (přesně 1,5499999999999998, double je přibližný)
-        Console.WriteLine(studenti.Max(s => s.Vek));                // 22
-        Console.WriteLine(studenti.Sum(s => s.Vek));                // 83
+        Console.WriteLine(students.Count());                        // 4
+        Console.WriteLine(students.Count(s => s.Age > 20));         // 2
+        Console.WriteLine(students.Average(s => s.Average));         // 1,55 (přesně 1,5499999999999998, double je přibližný)
+        Console.WriteLine(students.Max(s => s.Age));                // 22
+        Console.WriteLine(students.Sum(s => s.Age));                // 83
     }
 }

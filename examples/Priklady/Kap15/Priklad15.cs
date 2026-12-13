@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var studenti = Data.Studenti();   // data z úvodu do LINQ
+        var students = Data.Studenti();   // data z úvodu do LINQ
 
-        var jan = studenti.FirstOrDefault(s => s.Jmeno == "Jan");
-        Console.WriteLine(jan?.Vek);                              // 22
+        var jan = students.FirstOrDefault(s => s.Name == "Jan");
+        Console.WriteLine(jan?.Age);                              // 22
 
-        var nikdo = studenti.FirstOrDefault(s => s.Jmeno == "Karel");
-        Console.WriteLine(nikdo == null);                         // True
+        var nobody = students.FirstOrDefault(s => s.Name == "Karel");
+        Console.WriteLine(nobody == null);                         // True
     }
 }

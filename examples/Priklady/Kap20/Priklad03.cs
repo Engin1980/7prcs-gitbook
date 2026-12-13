@@ -9,14 +9,14 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Action pozdrav = () => Console.WriteLine("Dobrý den");
-        Func<int, int> dvakrat = x => x * 2;
-        Func<int, int, int> soucet = (a, b) => a + b;
-        Func<double, double, double, double> prumer = (a, b, c) => (a + b + c) / 3;
+        Action greeting = () => Console.WriteLine("Dobrý den");
+        Func<int, int> twice = x => x * 2;
+        Func<int, int, int> sum = (a, b) => a + b;
+        Func<double, double, double, double> average = (a, b, c) => (a + b + c) / 3;
 
-        pozdrav();                                   // Dobrý den
-        Console.WriteLine(dvakrat(4));               // 8
-        Console.WriteLine(soucet(2, 3));             // 5
-        Console.WriteLine(prumer(1.0, 2.0, 6.0));    // 3
+        greeting();                                   // Dobrý den
+        Console.WriteLine(twice(4));               // 8
+        Console.WriteLine(sum(2, 3));             // 5
+        Console.WriteLine(average(1.0, 2.0, 6.0));    // 3
     }
 }

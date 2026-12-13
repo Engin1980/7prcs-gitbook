@@ -14,7 +14,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        List<string> seznam = new();
-        Osoba o = new() { Jmeno = "Eva" };
+        List<string> list = new();
+        Person o = new() { Name = "Eva" };
     }
 }

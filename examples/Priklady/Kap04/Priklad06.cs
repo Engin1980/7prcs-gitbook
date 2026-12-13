@@ -14,13 +14,13 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int cele = 42;
-        long dlouhe = cele;          // implicitní, bez ztráty
-        double desetinne = cele;     // implicitní
+        int whole = 42;
+        long longValue = whole;          // implicitní, bez ztráty
+        double fractional = whole;     // implicitní
 
         double pi = 3.99;
-        int zkracene = (int)pi;      // explicitní, desetinná část se odřízne
-        Console.WriteLine(zkracene); // 3
+        int shortened = (int)pi;      // explicitní, desetinná část se odřízne
+        Console.WriteLine(shortened); // 3
 
         // int chyba = pi;           // chyba kompilace, nutné přetypování
     }

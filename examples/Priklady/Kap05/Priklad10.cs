@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int cislo = 42;
-        object obal = cislo;        // boxing, vznikne nový objekt na haldě
-        int zpet = (int)obal;       // unboxing
+        int number = 42;
+        object boxed = number;        // boxing, vznikne nový objekt na haldě
+        int back = (int)boxed;       // unboxing
 
-        cislo = 100;
-        Console.WriteLine(obal);    // 42, obal je nezávislá kopie
-        // long chyba = (long)obal; // InvalidCastException, unboxing vyžaduje původní typ
+        number = 100;
+        Console.WriteLine(boxed);    // 42, obal je nezávislá kopie
+        // long chyba = (long)boxed; // InvalidCastException, unboxing vyžaduje původní typ
     }
 }

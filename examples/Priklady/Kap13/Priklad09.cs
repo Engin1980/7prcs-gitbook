@@ -14,11 +14,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static string NactiNastaveni(string cesta)
+        static string LoadSettings(string path)
         {
             try
             {
-                return File.ReadAllText(cesta);
+                return File.ReadAllText(path);
             }
             catch (IOException ex)
             {

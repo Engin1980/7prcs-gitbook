@@ -97,7 +97,7 @@ Důležitá je položka **Dependencies** (závislosti), která ukazuje knihovny 
 Nový projekt vytvoříme ve Visual Studiu volbou `File > New > Project`, případně tlačítkem `Create a new project` na úvodní obrazovce. Zobrazí se seznam **šablon** (_templates_), tedy předpřipravených koster projektů pro různé typy aplikací. Pro naše první programy zvolíme šablonu **Console App** pro jazyk C#. Pozor, existují i šablony se stejným názvem pro .NET Framework; my vybíráme tu, která je označena jako moderní .NET. Dále zadáme název projektu a umístění na disku a v posledním kroku zvolíme verzi .NET.
 
 {% hint style="info" %}
-Pro název projektu a řešení používáme názvy bez mezer a diakritiky, například `PrvniProgram`. Název se totiž používá pro jmenný prostor, složku i výsledný soubor.
+Pro název projektu a řešení používáme názvy bez mezer a diakritiky, například `FirstProgram`. Název se totiž používá pro jmenný prostor, složku i výsledný soubor.
 {% endhint %}
 
 TODO: obrázek – Prompt: "Screenshot of the Visual Studio 'Create a new project' dialog with the C# language filter, the 'Console App' template highlighted by a red rectangle, clean realistic style, dark theme, Czech label 'Zvolte šablonu Console App'."

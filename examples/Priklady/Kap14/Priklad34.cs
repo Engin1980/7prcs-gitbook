@@ -8,9 +8,9 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad34;
 
-partial class Osoba { public string Jmeno { get; set; } = ""; }
+partial class Person { public string Name { get; set; } = ""; }
 
-partial class Osoba { public void Pozdrav() => Console.WriteLine(Jmeno); }
+partial class Person { public void Greeting() => Console.WriteLine(Name); }
 
 public static class Priklad
 {
@@ -18,8 +18,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        // soubor Osoba.Data.cs
+        // soubor Person.Data.cs
 
-        // soubor Osoba.Chovani.cs
+        // soubor Person.Chovani.cs
     }
 }

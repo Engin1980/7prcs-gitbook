@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Action<string> vypis = text => Console.WriteLine(text);
-        vypis("Ahoj");
+        Action<string> print = text => Console.WriteLine(text);
+        print("Ahoj");
 
-        Func<int, int, int> soucet = (a, b) => a + b;
-        Console.WriteLine(soucet(2, 3));   // 5
+        Func<int, int, int> sum = (a, b) => a + b;
+        Console.WriteLine(sum(2, 3));   // 5
 
-        Func<double> nahodne = () => Random.Shared.NextDouble();
+        Func<double> random = () => Random.Shared.NextDouble();
     }
 }

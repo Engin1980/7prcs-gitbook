@@ -23,7 +23,7 @@ public static class Priklad
             Console.WriteLine(info.LastWriteTime);        // čas poslední změny
         }
 
-        var slozka = new DirectoryInfo("data");
-        Console.WriteLine(slozka.GetFiles().Length);      // počet souborů ve složce
+        var folder = new DirectoryInfo("data");
+        Console.WriteLine(folder.GetFiles().Length);      // počet souborů ve složce
     }
 }

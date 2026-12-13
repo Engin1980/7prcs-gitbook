@@ -60,7 +60,7 @@ Každá kapitola má tuto kostru:
 - Používej fenced bloky s označením jazyka: ```` ```python ````, ```` ```console ````, ```` ```powershell ````, ```` ```toml ````, ```` ```text ```` (pro stromy složek a ukázky výstupu).
 - Příklady jsou **krátké, samostatně spustitelné a postupně narůstají**. Importy ukaž na začátku první ukázky a předpokládej je dál (rozšiřující kapitola to výslovně řekne v úvodu).
 - **Komentáře v kódu jsou česky.** Výsledek výrazu se píše do komentáře za řádek (`print(a + b)   # [11 22 33 44]`), delší výstup do samostatného bloku ```` ```text ````.
-- Identifikátory jsou **česky bez diakritiky** (`obsah_kruhu`, `teploty`, `jmeno`, `vek`), názvy API zůstávají anglicky. Řetězcová data v ukázkách mohou diakritiku obsahovat (`"Tomáš"`).
+- Všechny identifikátory (třídy, proměnné, metody, vlastnosti, výčtové hodnoty apod.) jsou **anglicky** (`circleArea`, `temperatures`, `name`, `age`), stejně jako názvy API. **Komentáře v kódu zůstávají česky**. Řetězcová data v ukázkách mohou být česky a mohou obsahovat diakritiku (`"Tomáš"`). Stejná pravidla platí pro názvy v textu mezi zpětnými apostrofy.
 - Datové příklady jsou z běžného života a snadno pochopitelné (teploty, platy, studenti, účty, měna), vymyšlené a malé.
 - Chybu, která nastane, ukaž zakomentovaným řádkem s typem chyby (`# bod[0] = 10   # TypeError`).
 - Ukázky ukazují **pythonovský / idiomatický** způsob a případně ho porovnávají s méně vhodným.

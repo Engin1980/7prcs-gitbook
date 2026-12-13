@@ -8,10 +8,10 @@ using System.Runtime.CompilerServices;
 
 namespace Kap16.Priklad11;
 
-class Vydavatel
+class Publisher
 {
-    public Action? Delegat;          // zvenčí lze zavolat i přepsat
-    public event Action? Udalost;    // zvenčí jen +=, -=
+    public Action? Callback;          // zvenčí lze zavolat i přepsat
+    public event Action? Occurred;    // zvenčí jen +=, -=
 }
 
 public static class Priklad
@@ -20,11 +20,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var v = new Vydavatel();
-        v.Delegat = () => { };               // přepíše všechny odběratele
-        v.Delegat?.Invoke();                 // zvenčí možné
-        v.Udalost += () => { };              // povoleno
-        // v.Udalost = () => { };            // chyba kompilace
-        // v.Udalost?.Invoke();              // chyba kompilace
+        var v = new Publisher();
+        v.Callback = () => { };               // přepíše všechny odběratele
+        v.Callback?.Invoke();                 // zvenčí možné
+        v.Occurred += () => { };              // povoleno
+        // v.Occurred = () => { };            // chyba kompilace
+        // v.Occurred?.Invoke();              // chyba kompilace
     }
 }

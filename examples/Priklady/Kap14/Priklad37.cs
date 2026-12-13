@@ -18,6 +18,6 @@ public static class Priklad
         {
             Console.WriteLine("Je to číslo.");
         }
-        var (nazev, _) = ("Eva", 30);
+        var (title, _) = ("Eva", 30);
     }
 }

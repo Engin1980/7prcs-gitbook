@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 
 namespace Kap07.Priklad02;
 
-public record Bod(int X, int Y);
+public record Point(int X, int Y);
 
 public static class Priklad
 {
@@ -16,8 +16,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var p = new Bod(3, 4);
-        Console.WriteLine(p);         // Bod { X = 3, Y = 4 }
+        var p = new Point(3, 4);
+        Console.WriteLine(p);         // Point { X = 3, Y = 4 }
         Console.WriteLine(p.X);       // 3
 
         var (x, y) = p;               // rozklad (deconstruction)

@@ -14,17 +14,17 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int[,] matice = new int[2, 3]
+        int[,] matrix = new int[2, 3]
         {
             { 1, 2, 3 },
             { 4, 5, 6 }
         };
-        Console.WriteLine(matice[1, 2]);       // 6
-        Console.WriteLine(matice.GetLength(0)); // 2 řádky
+        Console.WriteLine(matrix[1, 2]);       // 6
+        Console.WriteLine(matrix.GetLength(0)); // 2 řádky
 
-        int[][] zubate = new int[2][];
-        zubate[0] = new[] { 1, 2 };
-        zubate[1] = new[] { 3, 4, 5 };
-        Console.WriteLine(zubate[1].Length);   // 3
+        int[][] jagged = new int[2][];
+        jagged[0] = new[] { 1, 2 };
+        jagged[1] = new[] { 3, 4, 5 };
+        Console.WriteLine(jagged[1].Length);   // 3
     }
 }

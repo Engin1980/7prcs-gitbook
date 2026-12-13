@@ -16,15 +16,15 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static void Pozdrav(IPojmenovany osoba)
+        static void Greeting(INamed person)
         {
-            Console.WriteLine(osoba.Predstav());
+            Console.WriteLine(person.Introduce());
         }
 
-        IPojmenovany a = new Student("Eva");
-        IPojmenovany b = new Ucitel("Jan");
+        INamed a = new Student("Eva");
+        INamed b = new Teacher("Jan");
 
-        Pozdrav(a);   // Jsem student Eva.
-        Pozdrav(b);   // Jsem učitel Jan.
+        Greeting(a);   // Jsem student Eva.
+        Greeting(b);   // Jsem učitel Jan.
     }
 }

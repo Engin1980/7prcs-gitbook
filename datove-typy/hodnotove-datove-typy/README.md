@@ -108,10 +108,10 @@ flowchart LR
     subgraph Z["Zásobník"]
         A["int a = 5"]
         B["int b = 5"]
-        C["Osoba o (odkaz)"]
+        C["Person o (odkaz)"]
     end
     subgraph H["Halda"]
-        D["Objekt Osoba"]
+        D["Objekt Person"]
     end
     C --> D
 ```
@@ -125,15 +125,15 @@ Zjednodušení: hodnotový typ nemusí vždy ležet na zásobníku. Pokud je nap
 Hodnotová proměnná musí mít vždy hodnotu, proto `int x = null;` je chyba kompilace. V praxi ale často potřebujeme vyjádřit, že hodnota **chybí**, například neznámý věk nebo nevyplněné datum. K tomu slouží **nullable hodnotové typy**, které zapíšeme připojením otazníku: `int?`, `bool?`, `DateTime?`. Jde o zkratku za strukturu `Nullable<T>`, která obsahuje hodnotu a příznak, zda hodnota existuje.
 
 ```csharp
-int? vek = null;
-Console.WriteLine(vek.HasValue);   // False
+int? age = null;
+Console.WriteLine(age.HasValue);   // False
 
-vek = 25;
-Console.WriteLine(vek.HasValue);   // True
-Console.WriteLine(vek.Value);      // 25
+age = 25;
+Console.WriteLine(age.HasValue);   // True
+Console.WriteLine(age.Value);      // 25
 
-int hodnota = vek ?? 0;            // 25, při null by se použila 0, coalesce
-bool? souhlas = null;              // tři stavy: true, false, null
+int value = age ?? 0;            // 25, při null by se použila 0, coalesce
+bool? consent = null;              // tři stavy: true, false, null
 ```
 
 Vlastnost `HasValue` říká, zda hodnota existuje, a `Value` ji vrací. Pokud `Value` čteme u prázdné hodnoty, dojde k výjimce `InvalidOperationException`. Bezpečnější je operátor `??`, který při chybějící hodnotě použije zadanou výchozí.&#x20;
@@ -147,21 +147,21 @@ Při práci s null hodnotami se v C# často používají speciální techniky. B
 **Struktura** je uživatelsky definovaný hodnotový typ, který se deklaruje klíčovým slovem `struct`. Používá se pro malé, jednoduché datové celky, které logicky představují jednu hodnotu, například bod, barvu nebo rozměr. Jazyk má řadu vestavěných struktur, například `DateTime`, `TimeSpan` nebo `Guid`. Na rozdíl od třídy je struktura kopírována při každém přiřazení.
 
 ```csharp
-struct Bod
+struct Point
 {
     public int X;
     public int Y;
 }
 
-Bod a = new Bod { X = 1, Y = 2 };
-Bod b = a;          // kopie celé struktury
+Point a = new Point { X = 1, Y = 2 };
+Point b = a;          // kopie celé struktury
 b.X = 100;
 
 Console.WriteLine(a.X);   // 1
 Console.WriteLine(b.X);   // 100
 ```
 
-Struktura `Bod` má dvě pole. Přiřazením `Bod b = a` vznikla nezávislá kopie, takže změna `b.X` se v `a` neprojeví. Kdyby `Bod` byla třída, ukazovaly by `a` i `b` na týž objekt a obě proměnné by obsahovaly hodnotu 100. Instanci struktury lze vytvořit i bez `new`, ale pak musíme před použitím nastavit všechna její pole.
+Struktura `Point` má dvě pole. Přiřazením `Point b = a` vznikla nezávislá kopie, takže změna `b.X` se v `a` neprojeví. Kdyby `Point` byla třída, ukazovaly by `a` i `b` na týž objekt a obě proměnné by obsahovaly hodnotu 100. Instanci struktury lze vytvořit i bez `new`, ale pak musíme před použitím nastavit všechna její pole.
 
 {% hint style="info" %}
 Z pohledu programátora se syntakticky se strukturou pracuje stejně jako s třídou (vytváření proměnných, klíčové slovo `new`, práce s instancemi). Pokud potřebujete nejdříve osvěžit povědomí o třídách, viz [#trida-objekt-a-instance](../referencni-datove-typy/#trida-objekt-a-instance "mention")
@@ -172,38 +172,38 @@ Z pohledu programátora se syntakticky se strukturou pracuje stejně jako s tř�
 Struktura může obsahovat stejné druhy členů jako třída: pole, vlastnosti, metody, konstruktory, operátory a konstanty. **Nemůže** však dědit od jiné struktury nebo třídy (implementovat rozhraní ale smí) a ostatní typy od ní nemohou dědit. Dále nelze u polí uvést inicializátor, pokud nemá struktura konstruktor (v novějších verzích jazyka již toto omezení neplatí).
 
 ```csharp
-struct Bod
+struct Point
 {
     public int X { get; set; }
     public int Y { get; set; }
 
-    public double Vzdalenost() => Math.Sqrt(X * X + Y * Y);
+    public double Distance() => Math.Sqrt(X * X + Y * Y);
 
     public override string ToString() => $"[{X}; {Y}]";
 }
 ```
 
-Metoda `Vzdalenost` spočítá vzdálenost bodu od počátku a `ToString` vrací čitelný zápis. Takovou strukturu používáme stejně jako třídu.
+Metoda `Distance` spočítá vzdálenost bodu od počátku a `ToString` vrací čitelný zápis. Takovou strukturu používáme stejně jako třídu.
 
 ### Konstruktor struktur
 
 Struktura má vždy k dispozici **implicitní konstruktor bez parametrů**, který nastaví všechny členy na výchozí hodnoty (číslo na 0, `bool` na `false`, odkaz na `null`). Vlastní konstruktory s parametry můžeme přidat, ale v každém z nich musí být všechna pole inicializována.
 
 ```csharp
-struct Bod
+struct Point
 {
     public int X { get; }
     public int Y { get; }
 
-    public Bod(int x, int y)
+    public Point(int x, int y)
     {
         X = x;
         Y = y;
     }
 }
 
-var p = new Bod(3, 4);
-var q = new Bod();      // výchozí konstruktor, X = 0, Y = 0
+var p = new Point(3, 4);
+var q = new Point();      // výchozí konstruktor, X = 0, Y = 0
 Console.WriteLine($"{p.X}, {p.Y}");   // 3, 4
 ```
 

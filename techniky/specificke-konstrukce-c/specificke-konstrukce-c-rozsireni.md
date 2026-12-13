@@ -9,13 +9,13 @@ Tato část navazuje na [základní část](./) a není nezbytným minimem. Jde 
 **Lokální funkce** je funkce deklarovaná uvnitř jiné metody. Je viditelná pouze v ní a má přístup k jejím proměnným. Hodí se pro pomocnou logiku, kterou nechceme zveřejňovat ani na úrovni `private`.
 
 ```csharp
-static int SoucetCtvercu(int[] cisla)
+static int SumOfSquares(int[] numbers)
 {
-    int soucet = 0;
-    foreach (int c in cisla) soucet += Ctverec(c);
-    return soucet;
+    int sum = 0;
+    foreach (int c in numbers) sum += Square(c);
+    return sum;
 
-    static int Ctverec(int x) => x * x;
+    static int Square(int x) => x * x;
 }
 ```
 
@@ -28,32 +28,32 @@ Více informací najdete v dokumentaci Microsoft Learn: [Lokální funkce](https
 Členy, jejichž tělo je jediný výraz, lze zapsat pomocí `=>` místo složených závorek. Platí pro metody, vlastnosti, konstruktory i indexery.
 
 ```csharp
-class Kruh
+class Circle
 {
-    public double R { get; init; }
-    public double Obsah => Math.PI * R * R;           // vlastnost
-    public string Popis() => $"Kruh o poloměru {R}";  // metoda
+    public double Radius { get; init; }
+    public double Area => Math.PI * Radius * Radius;           // vlastnost
+    public string Description() => $"Kruh o poloměru {Radius}";  // metoda
 }
 ```
 
-Výrazové tělo lze použít i u přístupových metod `get` a `set` vlastnosti, která má vlastní pole. V následující variantě třídy `Kruh` je hodnota poloměru uložena v poli `_R` a vlastnost `R` k němu přistupuje oběma způsoby.
+Výrazové tělo lze použít i u přístupových metod `get` a `set` vlastnosti, která má vlastní pole. V následující variantě třídy `Circle` je hodnota poloměru uložena v poli `_R` a vlastnost `R` k němu přistupuje oběma způsoby.
 
 ```csharp
-class Kruh
+class Circle
 {
-    private double _R;
+    private double _radius;
 
-    public double R
+    public double Radius
     {
-        get => _R;                                   // výrazové tělo čtení
-        set => _R = value >= 0 ? value : 0;          // výrazové tělo zápisu s kontrolou
+        get => _radius;                                   // výrazové tělo čtení
+        set => _radius = value >= 0 ? value : 0;          // výrazové tělo zápisu s kontrolou
     }
 
-    public double Obsah => Math.PI * R * R;
+    public double Area => Math.PI * Radius * Radius;
 }
 
-var k = new Kruh { R = -5 };
-Console.WriteLine(k.R);       // 0, záporný poloměr jsme nepřijali
+var k = new Circle { Radius = -5 };
+Console.WriteLine(k.Radius);       // 0, záporný poloměr jsme nepřijali
 ```
 
 Zkrácený zápis je vhodný jen pro jednoduché přístupové metody. Pokud by kontrola měla více příkazů, je čitelnější klasické tělo se složenými závorkami. Klíčové slovo `value` je i zde hodnota přiřazovaná zvenčí.
@@ -67,14 +67,14 @@ Více informací najdete v dokumentaci Microsoft Learn: [Členy s výrazovým t�
 Modifikátor **`required`** vynutí, aby byl člen nastaven při vytváření objektu. V kombinaci s `init` tak zajistí povinné a po vytvoření neměnné vlastnosti.
 
 ```csharp
-class Uzivatel
+class User
 {
     public required string Login { get; init; }
     public string? Email { get; init; }
 }
 
-var u = new Uzivatel { Login = "eva" };
-// var chyba = new Uzivatel();   // chyba kompilace, chybí Login
+var u = new User { Login = "eva" };
+// var chyba = new User();   // chyba kompilace, chybí Login
 ```
 
 {% hint style="info" %}
@@ -86,7 +86,7 @@ Více informací najdete v dokumentaci Microsoft Learn: [Modifikátor required](
 **Vzor vlastností** porovnává hodnoty vlastností objektu přímo ve vzoru.
 
 ```csharp
-static string Typ(Uzivatel u) => u switch
+static string Kind(User u) => u switch
 {
     { Email: null } => "bez e-mailu",
     { Email: var e } when e.EndsWith("@firma.cz") => "interní",
@@ -103,10 +103,10 @@ Více informací najdete v dokumentaci Microsoft Learn: [Vzory vlastností](http
 **Primární konstruktor** uvede parametry konstruktoru přímo za názvem třídy a ty jsou pak dostupné v celém těle. Zkracuje zápis tříd, které jen ukládají předané hodnoty.
 
 ```csharp
-class Osoba(string jmeno, int vek)
+class Person(string name, int age)
 {
-    public string Jmeno { get; } = jmeno;
-    public int Vek => vek;
+    public string Name { get; } = name;
+    public int Age => age;
 }
 ```
 
@@ -114,39 +114,39 @@ Pro srovnání uvádíme tutéž třídu zapsanou klasicky, s vlastním konstruk
 
 ```csharp
 // před: klasický konstruktor
-class OsobaKlasicka
+class ClassicPerson
 {
-    public string Jmeno { get; }
-    public int Vek { get; }
+    public string Name { get; }
+    public int Age { get; }
 
-    public OsobaKlasicka(string jmeno, int vek)
+    public ClassicPerson(string name, int age)
     {
-        Jmeno = jmeno;
-        Vek = vek;
+        Name = name;
+        Age = age;
     }
 }
 
 // po: primární konstruktor
-class Osoba(string jmeno, int vek)
+class Person(string name, int age)
 {
-    public string Jmeno { get; } = jmeno;
-    public int Vek { get; } = vek;
+    public string Name { get; } = name;
+    public int Age { get; } = age;
 }
 ```
 
 Parametry primárního konstruktoru jsou dostupné v celém těle třídy, nejen v inicializátorech vlastností. Pokud je použijeme v metodě, kompilátor je uloží do skrytých **polí** a chovají se jako soukromé členy třídy. Nejsou ale veřejně viditelné a na rozdíl od polí `readonly` je lze měnit.
 
 ```csharp
-class Citac(int zacatek)
+class Ticker(int start)
 {
-    public int Dalsi() => zacatek++;                 // zacatek se chová jako pole třídy
-    public string Popis() => $"Příští hodnota: {zacatek}";
+    public int Next() => start++;                 // start se chová jako pole třídy
+    public string Description() => $"Příští hodnota: {start}";
 }
 
-var c = new Citac(10);
-Console.WriteLine(c.Dalsi());    // 10
-Console.WriteLine(c.Popis());    // Příští hodnota: 11
-// Console.WriteLine(c.zacatek); // chyba kompilace, parametr není veřejný člen
+var c = new Ticker(10);
+Console.WriteLine(c.Next());    // 10
+Console.WriteLine(c.Description());    // Příští hodnota: 11
+// Console.WriteLine(c.start); // chyba kompilace, parametr není veřejný člen
 ```
 
 Pokud potřebujeme z hodnoty veřejnou vlastnost, přiřadíme ji ve vlastnosti, jak jsme ukázali výše. V `record` vzniknou vlastnosti z parametrů primárního konstruktoru automaticky.
@@ -160,7 +160,7 @@ Více informací najdete v dokumentaci Microsoft Learn: [Primární konstruktory
 Zápis `namespace Projekt;` bez složených závorek platí pro celý soubor a ušetří jednu úroveň odsazení.
 
 ```csharp
-namespace MojeAplikace;
+namespace MyApp;
 
 class Program { }
 ```
@@ -183,30 +183,30 @@ Více informací najdete v dokumentaci Microsoft Learn: [Direktiva using](https:
 
 ```csharp
 public void PrintIt () {
-  using var soubor = new StreamReader("data.txt");
-  Console.WriteLine(soubor.ReadLine());
+  using var file = new StreamReader("data.txt");
+  Console.WriteLine(file.ReadLine());
   // soubor se uvolní na konci bloku
 }
-// zde již proměnná "soubor" neexistuje a připojený soubor je korektně uzavřen
+// zde již proměnná "file" neexistuje a připojený soubor je korektně uzavřen
 ```
 
 Pro srovnání uvádíme zápis klasického příkazu `using` s blokem a pak stejný kód s deklarací `using`:
 
 ```csharp
 // s blokem: prostředek se uvolní na konci bloku
-public void CtiRadek()
+public void ReadFirstLine()
 {
-    using (var soubor = new StreamReader("data.txt"))
+    using (var file = new StreamReader("data.txt"))
     {
-        Console.WriteLine(soubor.ReadLine());
+        Console.WriteLine(file.ReadLine());
     }   // zde se soubor uzavře
 }
 
 // bez bloku: prostředek se uvolní na konci metody
-public void CtiRadekKratce()
+public void ReadFirstLineShort()
 {
-    using var soubor = new StreamReader("data.txt");
-    Console.WriteLine(soubor.ReadLine());
+    using var file = new StreamReader("data.txt");
+    Console.WriteLine(file.ReadLine());
 }   // zde se soubor uzavře
 ```
 
@@ -221,11 +221,11 @@ Více informací najdete v dokumentaci Microsoft Learn: [Příkaz a deklarace us
 Klíčové slovo `using` lze použít i k vytvoření **aliasu** pro dlouhý název typu nebo jmenný prostor.
 
 ```csharp
-using Seznam = System.Collections.Generic.List<string>;
-using Bod = (int X, int Y);
+using StringList = System.Collections.Generic.List<string>;
+using Point = (int X, int Y);
 
-Seznam s = new();
-Bod b = (1, 2);
+StringList s = new();
+Point b = (1, 2);
 ```
 
 {% hint style="info" %}
@@ -237,11 +237,11 @@ Více informací najdete v dokumentaci Microsoft Learn: [Direktiva using a alias
 Klíčové slovo **`partial`** dovoluje rozdělit definici typu mezi více souborů. Využívá se zejména u automaticky generovaného kódu, například u formulářů ve WinForms, kdy jeden soubor generuje návrhář a druhý píše programátor. Metody a vlastnosti lze deklarovat v jednom souboru a implementovat v druhém. Kompilátor potom při zpracován oba/všechny soubory složí do jedné deklarace typu.
 
 ```csharp
-// soubor Osoba.Data.cs
-partial class Osoba { public string Jmeno { get; set; } = ""; }
+// soubor Person.Data.cs
+partial class Person { public string Name { get; set; } = ""; }
 
-// soubor Osoba.Chovani.cs
-partial class Osoba { public void Pozdrav() => Console.WriteLine(Jmeno); }
+// soubor Person.Chovani.cs
+partial class Person { public void Greeting() => Console.WriteLine(Name); }
 ```
 
 {% hint style="info" %}
@@ -253,11 +253,11 @@ Více informací najdete v dokumentaci Microsoft Learn: [Částečné typy](http
 Metoda může vrátit **odkaz** na proměnnou místo kopie hodnoty (`ref return`) a volající jej uloží do lokální referenční proměnné (`ref local`). Změna provedená přes tento odkaz se projeví v původním úložišti. Používá se při optimalizaci výkonu, běžně ho nepotřebujeme.
 
 ```csharp
-static ref int Najdi(int[] pole, int index) => ref pole[index];
+static ref int Find(int[] array, int index) => ref array[index];
 
 int[] data = { 1, 2, 3 };
-ref int prvek = ref Najdi(data, 1);
-prvek = 99;
+ref int element = ref Find(data, 1);
+element = 99;
 Console.WriteLine(data[1]);   // 99
 ```
 
@@ -289,7 +289,7 @@ if (int.TryParse("123", out _))
 {
     Console.WriteLine("Je to číslo.");
 }
-var (nazev, _) = ("Eva", 30);
+var (title, _) = ("Eva", 30);
 ```
 
 {% hint style="info" %}
@@ -301,8 +301,8 @@ Více informací najdete v dokumentaci Microsoft Learn: [Discards](https://learn
 Pokud je typ znám z kontextu, lze jej za `new` vynechat.
 
 ```csharp
-List<string> seznam = new();
-Osoba o = new() { Jmeno = "Eva" };
+List<string> list = new();
+Person o = new() { Name = "Eva" };
 ```
 
 {% hint style="info" %}
@@ -330,15 +330,15 @@ Více informací najdete v dokumentaci Microsoft Learn: [Operátor default](http
 **Atributy informací o volajícím** doplní do volitelných parametrů název metody, soubor a řádek, odkud byla metoda zavolána. Hodí se pro logování a ladění.
 
 ```csharp
-static void Loguj(string zprava,
-    [CallerMemberName] string metoda = "",
-    [CallerLineNumber] int radek = 0)
+static void Log(string message,
+    [CallerMemberName] string method = "",
+    [CallerLineNumber] int line = 0)
 {
-    Console.WriteLine($"{metoda}:{radek} {zprava}");
+    Console.WriteLine($"{method}:{line} {message}");
 }
 ```
 
-Atributy jsou ve jmenném prostoru `System.Runtime.CompilerServices`. Při volání `Loguj("Start")` z metody `Main` se vypíše například `Main:12 Start`.
+Atributy jsou ve jmenném prostoru `System.Runtime.CompilerServices`. Při volání `Log("Start")` z metody `Main` se vypíše například `Main:12 Start`.
 
 {% hint style="info" %}
 Více informací najdete v dokumentaci Microsoft Learn: [Atributy Caller Information](https://learn.microsoft.com/cs-cz/dotnet/csharp/language-reference/attributes/caller-information).

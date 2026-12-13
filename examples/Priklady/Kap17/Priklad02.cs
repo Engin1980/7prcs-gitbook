@@ -14,13 +14,13 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static async Task<string> StahniAsync(string adresa)
+        static async Task<string> DownloadAsync(string address)
         {
-            using var klient = new HttpClient();
+            using var client = new HttpClient();
             Console.WriteLine("Zahajuji stahování...");
-            string obsah = await klient.GetStringAsync(adresa);
+            string content = await client.GetStringAsync(address);
             Console.WriteLine("Staženo.");
-            return obsah;
+            return content;
         }
     }
 }

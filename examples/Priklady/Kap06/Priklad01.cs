@@ -8,14 +8,14 @@ using System.Runtime.CompilerServices;
 
 namespace Kap06.Priklad01;
 
-class Osoba
+class Person
 {
-    public string Jmeno { get; set; } = "";
-    public int Vek { get; set; }
+    public string Name { get; set; } = "";
+    public int Age { get; set; }
 
-    public void Predstav()
+    public void Introduce()
     {
-        Console.WriteLine($"Jmenuji se {Jmeno} a je mi {Vek} let.");
+        Console.WriteLine($"Jmenuji se {Name} a je mi {Age} let.");
     }
 }
 

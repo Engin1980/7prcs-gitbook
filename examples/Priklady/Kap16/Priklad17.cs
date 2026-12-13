@@ -9,19 +9,19 @@ using Kap16.Priklad08;   // třída Teplomer z předchozí ukázky
 
 namespace Kap16.Priklad17;
 
-class Okno : IDisposable
+class Window : IDisposable
 {
-    private readonly Teplomer teplomer;
+    private readonly Thermometer thermometer;
 
-    public Okno(Teplomer teplomer)
+    public Window(Thermometer thermometer)
     {
-        this.teplomer = teplomer;
-        teplomer.TeplotaZmenena += Reaguj;      // přihlášení
+        this.thermometer = thermometer;
+        thermometer.TemperatureChanged += React;      // přihlášení
     }
 
-    private void Reaguj(double t) => Console.WriteLine(t);
+    private void React(double t) => Console.WriteLine(t);
 
-    public void Dispose() => teplomer.TeplotaZmenena -= Reaguj;   // odhlášení
+    public void Dispose() => thermometer.TemperatureChanged -= React;   // odhlášení
 }
 
 public static class Priklad

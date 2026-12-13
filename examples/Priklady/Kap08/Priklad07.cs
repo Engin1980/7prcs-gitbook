@@ -14,8 +14,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string vstup = "   Ahoj světe  \n";
-        Console.WriteLine($"[{vstup.Trim()}]");   // [Ahoj světe]
-        Console.WriteLine(vstup.ToUpper());       //    AHOJ SVĚTE
+        string input = "   Ahoj světe  \n";
+        Console.WriteLine($"[{input.Trim()}]");   // [Ahoj světe]
+        Console.WriteLine(input.ToUpper());       //    AHOJ SVĚTE
     }
 }

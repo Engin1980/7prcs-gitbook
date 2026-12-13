@@ -14,17 +14,17 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static void ProvedNaVsech(int[] cisla, Func<int, int> operace)
+        static void ApplyToAll(int[] numbers, Func<int, int> operation)
         {
-            foreach (int c in cisla)
+            foreach (int c in numbers)
             {
-                Console.WriteLine(operace(c));
+                Console.WriteLine(operation(c));
             }
         }
 
-        static int Ctverec(int x) => x * x;
+        static int Square(int x) => x * x;
 
-        ProvedNaVsech(new[] { 1, 2, 3 }, Ctverec);          // 1, 4, 9
-        ProvedNaVsech(new[] { 1, 2, 3 }, x => x + 100);     // 101, 102, 103
+        ApplyToAll(new[] { 1, 2, 3 }, Square);          // 1, 4, 9
+        ApplyToAll(new[] { 1, 2, 3 }, x => x + 100);     // 101, 102, 103
     }
 }

@@ -14,15 +14,15 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var studenti = Data.Studenti();   // data z úvodu do LINQ
+        var students = Data.Studenti();   // data z úvodu do LINQ
 
         // method syntax
-        var a = studenti.Where(s => s.Prumer < 1.5).Select(s => s.Jmeno);
+        var a = students.Where(s => s.Average < 1.5).Select(s => s.Name);
 
         // query syntax
-        var b = from s in studenti
-                where s.Prumer < 1.5
-                select s.Jmeno;
+        var b = from s in students
+                where s.Average < 1.5
+                select s.Name;
 
         Console.WriteLine(string.Join(", ", a));   // Eva, Anna
     }

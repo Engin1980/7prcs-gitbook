@@ -37,32 +37,32 @@ classDiagram
 Díky polymorfismu lze psát metody, které přijmou libovolný `Stream`, a pracovat tak se všemi zdroji stejně.
 
 ```csharp
-static void ZapisPozdrav(Stream cil)
+static void WriteGreeting(Stream target)
 {
-    using var zapis = new StreamWriter(cil, leaveOpen: true);
-    zapis.Write("Ahoj");
+    using var writer = new StreamWriter(target, leaveOpen: true);
+    writer.Write("Ahoj");
 }
 
-using var soubor = File.Create("pozdrav.txt");
-ZapisPozdrav(soubor);
+using var file = File.Create("pozdrav.txt");
+WriteGreeting(file);
 ```
 
-Metoda `ZapisPozdrav` nezáleží na tom, zda zapisujeme do souboru, paměti, nebo do sítě.
+Metoda `WriteGreeting` nezáleží na tom, zda zapisujeme do souboru, paměti, nebo do sítě.
 
 ## MemoryStream
 
 **`MemoryStream`** je proud, který ukládá data v **paměti** místo na disku. Hodí se pro dočasná data, testy nebo pro situace, kdy API vyžaduje proud, ale my máme data v poli bajtů.
 
 ```csharp
-using var pamet = new MemoryStream();
-using (var zapis = new StreamWriter(pamet, leaveOpen: true))
+using var memory = new MemoryStream();
+using (var writer = new StreamWriter(memory, leaveOpen: true))
 {
-    zapis.Write("Text v paměti");
+    writer.Write("Text v paměti");
 }
 
-pamet.Position = 0;                            // přetočíme na začátek
-using var cteni = new StreamReader(pamet);
-Console.WriteLine(cteni.ReadToEnd());          // Text v paměti
+memory.Position = 0;                            // přetočíme na začátek
+using var reader = new StreamReader(memory);
+Console.WriteLine(reader.ReadToEnd());          // Text v paměti
 ```
 
 Po zápisu je pozice na konci, proto ji před čtením vracíme na začátek.
@@ -107,8 +107,8 @@ await File.WriteAllTextAsync("zprava.txt", "Ahoj z asynchronního kódu");
 string text = await File.ReadAllTextAsync("zprava.txt");
 Console.WriteLine(text);
 
-using var cteni = new StreamReader("zprava.txt");
-string? radek = await cteni.ReadLineAsync();
+using var reader = new StreamReader("zprava.txt");
+string? line = await reader.ReadLineAsync();
 ```
 
 Existují také `ReadAllLinesAsync`, `AppendAllTextAsync` a `StreamWriter.WriteLineAsync`. Metodám lze předat `CancellationToken` pro předčasné ukončení.
@@ -118,10 +118,10 @@ Existují také `ReadAllLinesAsync`, `AppendAllTextAsync` a `StreamWriter.WriteL
 **`FileSystemWatcher`** sleduje změny v souborovém systému: vytvoření, změnu, přejmenování a smazání souborů v určené složce. Reaguje na ně pomocí **událostí**, viz [delegati-a-udalosti](../../techniky/delegati-a-udalosti/ "mention")
 
 ```csharp
-using var sledovac = new FileSystemWatcher("data", "*.txt");
-sledovac.Created += (s, e) => Console.WriteLine($"Nový soubor: {e.Name}");
-sledovac.Changed += (s, e) => Console.WriteLine($"Změněn: {e.Name}");
-sledovac.EnableRaisingEvents = true;
+using var watcher = new FileSystemWatcher("data", "*.txt");
+watcher.Created += (s, e) => Console.WriteLine($"Nový soubor: {e.Name}");
+watcher.Changed += (s, e) => Console.WriteLine($"Změněn: {e.Name}");
+watcher.EnableRaisingEvents = true;
 
 Console.ReadLine();    // program běží, dokud nestiskneme Enter
 ```
@@ -135,8 +135,8 @@ Jedna změna souboru může vyvolat událost vícekrát, protože operační sys
 ```csharp
 Console.WriteLine(Path.GetFullPath("data.txt"));
 string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-string nastaveni = Path.Combine(appData, "MojeAplikace", "nastaveni.json");
-Console.WriteLine(nastaveni);
+string settings = Path.Combine(appData, "MojeAplikace", "nastaveni.json");
+Console.WriteLine(settings);
 ```
 
 ## Práce s metadaty souborů
@@ -174,62 +174,62 @@ Knihovna **`System.Text.Json`** je standardní součástí .NET a nabízí tří
 ```csharp
 using System.Text.Json;
 
-var osoba = new Osoba("Eva", 30);
-var moznosti = new JsonSerializerOptions { WriteIndented = true };
+var person = new Person("Eva", 30);
+var options = new JsonSerializerOptions { WriteIndented = true };
 
-string json = JsonSerializer.Serialize(osoba, moznosti);
+string json = JsonSerializer.Serialize(person, options);
 File.WriteAllText("osoba.json", json);
 
-string nacteny = File.ReadAllText("osoba.json");
-Osoba? zpet = JsonSerializer.Deserialize<Osoba>(nacteny);
-Console.WriteLine(zpet?.Jmeno);   // Eva
+string loaded = File.ReadAllText("osoba.json");
+Person? back = JsonSerializer.Deserialize<Person>(loaded);
+Console.WriteLine(back?.Name);   // Eva
 
-record Osoba(string Jmeno, int Vek);
+record Person(string Name, int Age);
 ```
 
 Výsledek v souboru vypadá takto:
 
 ```json
 {
-  "Jmeno": "Eva",
-  "Vek": 30
+  "Name": "Eva",
+  "Age": 30
 }
 ```
 
-Seznam objektů serializujeme stejně, ať jde o `List<Osoba>` nebo pole. Při deserializaci špatně utvořeného JSON vznikne `JsonException`, proto ji ošetříme.
+Seznam objektů serializujeme stejně, ať jde o `List<Person>` nebo pole. Při deserializaci špatně utvořeného JSON vznikne `JsonException`, proto ji ošetříme.
 
 Pro formát **XML** nabízí .NET třídu `XmlSerializer` ze jmenného prostoru `System.Xml.Serialization`, která je součástí základní knihovny a nevyžaduje instalaci balíčku. Typ, který serializujeme, musí mít veřejný konstruktor bez parametrů a veřejné vlastnosti, takže poziční `record` jako v ukázce výše se nehodí.
 
 ```csharp
 using System.Xml.Serialization;
 
-var clovek = new Clovek { Jmeno = "Eva", Vek = 30 };
-var serializer = new XmlSerializer(typeof(Clovek));
+var human = new Human { Name = "Eva", Age = 30 };
+var serializer = new XmlSerializer(typeof(Human));
 
-using (var zapis = new StreamWriter("clovek.xml"))
+using (var writer = new StreamWriter("clovek.xml"))
 {
-    serializer.Serialize(zapis, clovek);
+    serializer.Serialize(writer, human);
 }
 
-using var cteni = new StreamReader("clovek.xml");
-Clovek? nacteny = (Clovek?)serializer.Deserialize(cteni);
-Console.WriteLine(nacteny?.Jmeno);   // Eva
+using var reader = new StreamReader("clovek.xml");
+Human? loaded = (Human?)serializer.Deserialize(reader);
+Console.WriteLine(loaded?.Name);   // Eva
 
-public class Clovek
+public class Human
 {
-    public string Jmeno { get; set; } = "";
-    public int Vek { get; set; }
+    public string Name { get; set; } = "";
+    public int Age { get; set; }
 }
 ```
 
-Soubor `clovek.xml` pak obsahuje kořenový prvek s názvem typu (včetně deklarací jmenných prostorů, které `XmlSerializer` přidává sám) a pro každou vlastnost jeden vnořený prvek:
+Soubor `human.xml` pak obsahuje kořenový prvek s názvem typu (včetně deklarací jmenných prostorů, které `XmlSerializer` přidává sám) a pro každou vlastnost jeden vnořený prvek:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<Clovek xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Jmeno>Eva</Jmeno>
-  <Vek>30</Vek>
-</Clovek>
+<Human xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Name>Eva</Name>
+  <Age>30</Age>
+</Human>
 ```
 
 Tvar XML můžeme ovlivnit atributy `XmlElement`, `XmlAttribute` nebo `XmlIgnore`. Oproti JSON je XML delší, ale používá se u starších systémů, konfiguračních souborů a ve výměně dat, kde je vyžadováno schéma. Pro nový projekt je zpravidla jednodušší JSON. Podrobnosti najdeme v [dokumentaci k serializaci XML](https://learn.microsoft.com/cs-cz/dotnet/standard/serialization/introducing-xml-serialization).
@@ -239,12 +239,12 @@ Tvar XML můžeme ovlivnit atributy `XmlElement`, `XmlAttribute` nebo `XmlIgnore
 Pokud cesta k souboru pochází od uživatele nebo z vnějšího zdroje, může obsahovat sekvence `..\`, které vedou mimo zamýšlenou složku (_path traversal_). Takový vstup nesmíme slepě použít. Cestu zkontrolujeme například porovnáním s povolenou složkou po převodu na absolutní cestu. Další zásady: soubory s uživatelskými daty neukládáme do složky programu, dočasné soubory vytváříme pomocí `Path.GetTempFileName()` a nezapisujeme do nich citlivé údaje bez ochrany.
 
 ```csharp
-static string BezpecnaCesta(string zakladni, string pozadovana)
+static string SafePath(string baseDir, string requested)
 {
-    string cela = Path.GetFullPath(Path.Combine(zakladni, pozadovana));
-    if (!cela.StartsWith(Path.GetFullPath(zakladni)))
+    string full = Path.GetFullPath(Path.Combine(baseDir, requested));
+    if (!full.StartsWith(Path.GetFullPath(baseDir)))
         throw new UnauthorizedAccessException("Cesta vede mimo povolenou složku.");
-    return cela;
+    return full;
 }
 ```
 
@@ -257,12 +257,12 @@ Operační systém omezuje, kdo smí soubory číst, zapisovat a spouštět. Pok
 Metody `ReadAllText` a `ReadAllLines` načtou celý soubor do paměti, takže u souborů o velikosti stovek megabajtů mohou způsobit nedostatek paměti. **Streamování** znamená zpracovávat data postupně po částech. Pro řádky je to `File.ReadLines`, které čte líně, nebo `StreamReader`.
 
 ```csharp
-int pocet = 0;
-foreach (string radek in File.ReadLines("velky.log"))
+int count = 0;
+foreach (string line in File.ReadLines("velky.log"))
 {
-    if (radek.Contains("ERROR")) pocet++;
+    if (line.Contains("ERROR")) count++;
 }
-Console.WriteLine(pocet);
+Console.WriteLine(count);
 ```
 
 V jednu chvíli je v paměti jen aktuální řádek, takže velikost souboru nehraje roli.
@@ -272,8 +272,8 @@ V jednu chvíli je v paměti jen aktuální řádek, takže velikost souboru neh
 Rozhraní **`IDisposable`** s metodou `Dispose` slouží k uvolňování prostředků mimo správu Garbage Collectoru: soubory, spojení, systémové objekty. Příkaz `using` metodu zavolá automaticky. Rozhraní **`IAsyncDisposable`** s metodou `DisposeAsync` je jeho asynchronní obdoba pro prostředky, jejichž uvolnění je pomalé, například zápis zbylých dat. Použijeme jej zápisem `await using`.
 
 ```csharp
-await using var zapis = new StreamWriter("log.txt");
-await zapis.WriteLineAsync("Zpráva");
+await using var writer = new StreamWriter("log.txt");
+await writer.WriteLineAsync("Zpráva");
 // na konci bloku se zavolá DisposeAsync a data se dopíšou
 ```
 

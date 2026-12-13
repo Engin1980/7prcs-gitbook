@@ -42,10 +42,10 @@ Metoda `IsNullOrWhiteSpace` navíc považuje za prázdný i text složený jen z
 Řetězce spojíme operátorem `+` nebo metodou `string.Concat`, případně sestavíme pomocí interpolace (viz dále). Při spojování většího počtu řetězců v cyklu se vyplatí `StringBuilder`.
 
 ```csharp
-string jmeno = "Eva";
-string prijmeni = "Nováková";
-string cele = jmeno + " " + prijmeni;
-Console.WriteLine(cele);   // Eva Nováková
+string name = "Eva";
+string surname = "Nováková";
+string whole = name + " " + surname;
+Console.WriteLine(whole);   // Eva Nováková
 ```
 
 ### Porovnávání řetězců
@@ -71,16 +71,16 @@ Délku řetězce vrací vlastnost `Length`, která počítá znaky v kódování
 Pro hledání slouží metody `Contains` (obsahuje?), `StartsWith` a `EndsWith` (začíná, končí na?) a `IndexOf` (pozice prvního výskytu, případně `-1`, pokud text nenajde), `LastIndexOf` (poslední výskyt).
 
 ```csharp
-string veta = "Programování v jazyce C#";
-Console.WriteLine(veta.Contains("jazyce"));     // True
-Console.WriteLine(veta.StartsWith("Prog"));     // True
-Console.WriteLine(veta.IndexOf("v"));           // 12
-Console.WriteLine(veta.IndexOf("Java"));        // -1, nenalezeno
+string sentence = "Programování v jazyce C#";
+Console.WriteLine(sentence.Contains("jazyce"));     // True
+Console.WriteLine(sentence.StartsWith("Prog"));     // True
+Console.WriteLine(sentence.IndexOf("v"));           // 12
+Console.WriteLine(sentence.IndexOf("Java"));        // -1, nenalezeno
 ```
 
 ### Získávání podřetězců
 
-Metoda `Substring(začátek, délka)` vrátí část textu. Při zadání jediného parametru vrací zbytek řetězce od dané pozice. Alternativou je zápis rozsahu `veta[0..5]`.
+Metoda `Substring(začátek, délka)` vrátí část textu. Při zadání jediného parametru vrací zbytek řetězce od dané pozice. Alternativou je zápis rozsahu `sentence[0..5]`.
 
 ```csharp
 string s = "Programování";
@@ -100,9 +100,9 @@ Metody `ToUpper` a `ToLower` vytvoří text velkými, respektive malými písmen
 Bílé znaky (mezery, tabulátory, zalomení řádků) odstraníme z obou konců metodou `Trim`, z počátku `TrimStart` a z konce `TrimEnd`.
 
 ```csharp
-string vstup = "   Ahoj světe  \n";
-Console.WriteLine($"[{vstup.Trim()}]");   // [Ahoj světe]
-Console.WriteLine(vstup.ToUpper());       //    AHOJ SVĚTE
+string input = "   Ahoj světe  \n";
+Console.WriteLine($"[{input.Trim()}]");   // [Ahoj světe]
+Console.WriteLine(input.ToUpper());       //    AHOJ SVĚTE
 ```
 
 ### Rozdělování a spojování řetězců
@@ -110,10 +110,10 @@ Console.WriteLine(vstup.ToUpper());       //    AHOJ SVĚTE
 Metoda `Split` rozdělí text podle oddělovače na pole řetězců a statická metoda `string.Join` je naopak spojí dohromady s oddělovačem.
 
 ```csharp
-string radek = "Eva;Jan;Petr";
-string[] jmena = radek.Split(';');
-Console.WriteLine(jmena.Length);               // 3
-Console.WriteLine(string.Join(", ", jmena));   // Eva, Jan, Petr
+string line = "Eva;Jan;Petr";
+string[] names = line.Split(';');
+Console.WriteLine(names.Length);               // 3
+Console.WriteLine(string.Join(", ", names));   // Eva, Jan, Petr
 ```
 
 Tento postup se používá například při zpracování textových souborů ve formátu CSV.
@@ -123,15 +123,15 @@ Tento postup se používá například při zpracování textových souborů ve 
 **Interpolace řetězců** (`$"..."`) vkládá do textu hodnoty výrazů uvedených ve složených závorkách. Je čitelnější než spojování pomocí `+`.
 
 ```csharp
-string jmeno = "Eva";
-int vek = 30;
-Console.WriteLine($"{jmeno} má {vek} let, za rok {vek + 1}.");
+string name = "Eva";
+int age = 30;
+Console.WriteLine($"{name} má {age} let, za rok {age + 1}.");
 ```
 
 **Verbatim řetězec** (`@"..."`) bere zpětná lomítka doslova a může zahrnovat více řádků. Hodí se pro cesty k souborům.&#x20;
 
 ```csharp
-string cesta = @"C:\Data\soubor.txt";
+string path = @"C:\Data\soubor.txt";
 ```
 
 **Raw string literal** (`"""..."""`) umožňuje zapsat libovolný text včetně uvozovek bez escape sekvencí a odsazení se podle uzavírací trojice uvozovek ořízne.
@@ -150,12 +150,12 @@ Raw literál je vhodný pro vkládání JSON, XML nebo SQL. Interpolaci lze komb
 
 ## Formátování řetězců
 
-Hodnoty lze při výpisu formátovat pomocí **formátovacích řetězců** za dvojtečkou: `{hodnota:formát}`. Za čárkou lze určit šířku pole a zarovnání.
+Hodnoty lze při výpisu formátovat pomocí **formátovacích řetězců** za dvojtečkou: `{value:formát}`. Za čárkou lze určit šířku pole a zarovnání.
 
 ```csharp
-double cena = 1234.5678;
-Console.WriteLine($"{cena:F2}");       // 1234,57 (dvě desetinná místa)
-Console.WriteLine($"{cena:N0}");       // 1 235 (oddělené tisíce)
+double price = 1234.5678;
+Console.WriteLine($"{price:F2}");       // 1234,57 (dvě desetinná místa)
+Console.WriteLine($"{price:N0}");       // 1 235 (oddělené tisíce)
 Console.WriteLine($"{0.256:P1}");      // 25,6 % (procenta)
 Console.WriteLine($"[{"Eva",8}]");     // [     Eva] (zarovnání doprava)
 Console.WriteLine($"[{"Eva",-8}]");    // [Eva     ] (zarovnání doleva)
@@ -167,11 +167,11 @@ Nejčastější formátovací znaky pro čísla shrnuje následující tabulka. 
 
 | Znak | Význam | Příklad zápisu | Výsledek |
 | --- | --- | --- | --- |
-| `F` | pevný počet desetinných míst | `{cena:F2}` | `1234,57` |
-| `N` | číslo s oddělenými tisíci | `{cena:N2}` | `1 234,57` |
-| `C` | měna | `{cena:C}` | `1 234,57 Kč` |
+| `F` | pevný počet desetinných míst | `{price:F2}` | `1234,57` |
+| `N` | číslo s oddělenými tisíci | `{price:N2}` | `1 234,57` |
+| `C` | měna | `{price:C}` | `1 234,57 Kč` |
 | `P` | procenta (hodnota 0,256 = 25,6 %) | `{0.256:P1}` | `25,6 %` |
-| `E` | vědecký (exponenciální) zápis | `{cena:E2}` | `1,23E+003` |
+| `E` | vědecký (exponenciální) zápis | `{price:E2}` | `1,23E+003` |
 | `D` | celé číslo doplněné nulami | `{42:D5}` | `00042` |
 | `X` | šestnáctkový zápis celého čísla | `{255:X}` | `FF` |
 
@@ -215,8 +215,8 @@ for (int i = 1; i <= 5; i++)
     sb.Append(i).Append(", ");
 }
 sb.Append("konec");
-string vysledek = sb.ToString();
-Console.WriteLine(vysledek);   // 1, 2, 3, 4, 5, konec
+string result = sb.ToString();
+Console.WriteLine(result);   // 1, 2, 3, 4, 5, konec
 ```
 
 Metoda `Append` přidává text k bufferu a po skončení sestavování získáme výsledný `string` voláním `ToString`. Na rozdíl od spojování pomocí `+` se text při každém kroku nekopíruje.

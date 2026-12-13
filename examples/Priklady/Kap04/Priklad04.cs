@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad04;
 
-enum Den { Pondeli, Utery, Streda, Ctvrtek, Patek, Sobota, Nedele }
+enum Day { Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday }
 
 public static class Priklad
 {
@@ -16,11 +16,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Den dnes = Den.Streda;
-        Console.WriteLine(dnes);          // Streda
-        Console.WriteLine((int)dnes);     // 2
+        Day today = Day.Wednesday;
+        Console.WriteLine(today);          // Wednesday
+        Console.WriteLine((int)today);     // 2
 
-        if (dnes == Den.Sobota || dnes == Den.Nedele)
+        if (today == Day.Saturday || today == Day.Sunday)
         {
             Console.WriteLine("Víkend");
         }

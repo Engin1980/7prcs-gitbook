@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 
 namespace Kap15.Priklad11;
 
-record Student(string Jmeno, int Vek, double Prumer);
+record Student(string Name, int Age, double Average);
 
 public static class Priklad
 {
@@ -16,7 +16,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var studenti = new List<Student>
+        var students = new List<Student>
         {
             new("Eva", 20, 1.3),
             new("Jan", 22, 2.0),

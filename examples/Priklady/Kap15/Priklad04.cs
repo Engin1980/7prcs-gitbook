@@ -14,13 +14,13 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var mesta = new HashSet<string> { "Ostrava", "Brno", "Ostrava" };
-        Console.WriteLine(mesta.Count);              // 2, duplicita se ignoruje
-        Console.WriteLine(mesta.Add("Brno"));        // False, už tam je
-        Console.WriteLine(mesta.Contains("Praha"));  // False
+        var cities = new HashSet<string> { "Ostrava", "Brno", "Ostrava" };
+        Console.WriteLine(cities.Count);              // 2, duplicita se ignoruje
+        Console.WriteLine(cities.Add("Brno"));        // False, už tam je
+        Console.WriteLine(cities.Contains("Praha"));  // False
 
-        var jina = new HashSet<string> { "Brno", "Praha" };
-        mesta.IntersectWith(jina);                   // průnik
-        Console.WriteLine(string.Join(",", mesta));  // Brno
+        var other = new HashSet<string> { "Brno", "Praha" };
+        cities.IntersectWith(other);                   // průnik
+        Console.WriteLine(string.Join(",", cities));  // Brno
     }
 }

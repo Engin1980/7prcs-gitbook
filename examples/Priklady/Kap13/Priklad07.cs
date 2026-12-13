@@ -14,17 +14,17 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        foreach (string soubor in new[] { "a.txt", "b.txt" })
+        foreach (string file in new[] { "a.txt", "b.txt" })
         {
             try
             {
                 try
                 {
-                    Console.WriteLine(File.ReadAllText(soubor).Length);
+                    Console.WriteLine(File.ReadAllText(file).Length);
                 }
                 catch (FileNotFoundException)
                 {
-                    Console.WriteLine($"{soubor} chybí, pokračujeme.");
+                    Console.WriteLine($"{file} chybí, pokračujeme.");
                 }
             }
             catch (Exception ex)

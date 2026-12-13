@@ -18,7 +18,7 @@ public static class Priklad
         string text = await File.ReadAllTextAsync("zprava.txt");
         Console.WriteLine(text);
 
-        using var cteni = new StreamReader("zprava.txt");
-        string? radek = await cteni.ReadLineAsync();
+        using var reader = new StreamReader("zprava.txt");
+        string? line = await reader.ReadLineAsync();
     }
 }

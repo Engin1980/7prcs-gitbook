@@ -14,13 +14,13 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        (string Jmeno, int Vek) osoba = ("Eva", 30);
-        Console.WriteLine($"{osoba.Jmeno} je stará {osoba.Vek} let.");
+        (string Name, int Age) person = ("Eva", 30);
+        Console.WriteLine($"{person.Name} je stará {person.Age} let.");
 
-        static (int Min, int Max) NajdiExtremy(int[] cisla) =>
-            (cisla.Min(), cisla.Max());
+        static (int Min, int Max) FindExtremes(int[] numbers) =>
+            (numbers.Min(), numbers.Max());
 
-        var vysledek = NajdiExtremy(new[] { 4, 9, 2, 7 });
-        Console.WriteLine($"{vysledek.Min} až {vysledek.Max}");   // 2 až 9
+        var result = FindExtremes(new[] { 4, 9, 2, 7 });
+        Console.WriteLine($"{result.Min} až {result.Max}");   // 2 až 9
     }
 }

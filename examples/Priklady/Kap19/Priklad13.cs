@@ -14,13 +14,13 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static void ZapisPozdrav(Stream cil)
+        static void WriteGreeting(Stream target)
         {
-            using var zapis = new StreamWriter(cil, leaveOpen: true);
-            zapis.Write("Ahoj");
+            using var writer = new StreamWriter(target, leaveOpen: true);
+            writer.Write("Ahoj");
         }
 
-        using var soubor = File.Create("pozdrav.txt");
-        ZapisPozdrav(soubor);
+        using var file = File.Create("pozdrav.txt");
+        WriteGreeting(file);
     }
 }

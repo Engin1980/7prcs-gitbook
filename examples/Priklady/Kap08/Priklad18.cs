@@ -14,7 +14,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string cesta = @"C:\Users\Eva\Dokumenty";
+        string path = @"C:\Users\Eva\Dokumenty";
         string citat = @"Řekla: ""Ahoj""";
         Console.WriteLine(citat);   // Řekla: "Ahoj"
     }

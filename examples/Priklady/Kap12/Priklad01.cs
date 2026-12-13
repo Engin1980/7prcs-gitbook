@@ -8,21 +8,21 @@ using System.Runtime.CompilerServices;
 
 namespace Kap12.Priklad01;
 
-abstract class Tvar
+abstract class Shape
 {
-    public abstract double Obsah();
+    public abstract double Area();
 }
 
-class Kruh : Tvar
+class Circle : Shape
 {
-    public double R { get; init; }
-    public override double Obsah() => Math.PI * R * R;
+    public double Radius { get; init; }
+    public override double Area() => Math.PI * Radius * Radius;
 }
 
-class Ctverec : Tvar
+class Square : Shape
 {
     public double A { get; init; }
-    public override double Obsah() => A * A;
+    public override double Area() => A * A;
 }
 
 public static class Priklad
@@ -31,10 +31,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Tvar[] tvary = { new Kruh { R = 1 }, new Ctverec { A = 2 } };
-        foreach (Tvar t in tvary)
+        Shape[] shapes = { new Circle { Radius = 1 }, new Square { A = 2 } };
+        foreach (Shape t in shapes)
         {
-            Console.WriteLine(t.Obsah());   // 3,14159..., 4
+            Console.WriteLine(t.Area());   // 3,14159..., 4
         }
     }
 }

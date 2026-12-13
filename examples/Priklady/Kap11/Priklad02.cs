@@ -9,28 +9,28 @@ using Kap11.Priklad01;   // rozhraní IPojmenovany z předchozí ukázky
 
 namespace Kap11.Priklad02;
 
-class Student : IPojmenovany
+class Student : INamed
 {
-    public string Jmeno { get; }
+    public string Name { get; }
 
-    public Student(string jmeno)
+    public Student(string name)
     {
-        Jmeno = jmeno;
+        Name = name;
     }
 
-    public string Predstav() => $"Jsem student {Jmeno}.";
+    public string Introduce() => $"Jsem student {Name}.";
 }
 
-class Ucitel : IPojmenovany
+class Teacher : INamed
 {
-    public string Jmeno { get; }
+    public string Name { get; }
 
-    public Ucitel(string jmeno)
+    public Teacher(string name)
     {
-        Jmeno = jmeno;
+        Name = name;
     }
 
-    public string Predstav() => $"Jsem učitel {Jmeno}.";
+    public string Introduce() => $"Jsem učitel {Name}.";
 }
 
 public static class Priklad

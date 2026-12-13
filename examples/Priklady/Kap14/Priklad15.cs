@@ -14,8 +14,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static int Soucet(params int[] cisla) => cisla.Sum();
-        Console.WriteLine(Soucet(1, 2, 3, 4));   // 10
-        Console.WriteLine(Soucet());             // 0
+        static int Sum(params int[] numbers) => numbers.Sum();
+        Console.WriteLine(Sum(1, 2, 3, 4));   // 10
+        Console.WriteLine(Sum());             // 0
     }
 }

@@ -8,13 +8,13 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad10;
 
-readonly struct Vektor
+readonly struct Vector
 {
     public int X { get; }
     public int Y { get; }
-    public Vektor(int x, int y) { X = x; Y = y; }
+    public Vector(int x, int y) { X = x; Y = y; }
 
-    public static Vektor operator +(Vektor a, Vektor b) => new(a.X + b.X, a.Y + b.Y);
+    public static Vector operator +(Vector a, Vector b) => new(a.X + b.X, a.Y + b.Y);
     public override string ToString() => $"({X}, {Y})";
 }
 
@@ -24,7 +24,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var v = new Vektor(1, 2) + new Vektor(3, 4);
+        var v = new Vector(1, 2) + new Vector(3, 4);
         Console.WriteLine(v);   // (4, 6)
     }
 }

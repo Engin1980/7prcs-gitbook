@@ -15,8 +15,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var ucet = new Ucet("Eva", 1000m);
-        ucet.Vloz(250m);
-        Console.WriteLine(ucet.Zustatek);   // 1250
+        var account = new Account("Eva", 1000m);
+        account.Deposit(250m);
+        Console.WriteLine(account.Balance);   // 1250
     }
 }

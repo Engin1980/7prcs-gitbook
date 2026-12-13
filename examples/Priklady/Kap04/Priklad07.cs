@@ -8,26 +8,26 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad07;
 
-class Ucet
+class Account
 {
-    private decimal zustatek;                    // pole
+    private decimal balance;                    // pole
 
-    public string Majitel { get; set; }          // vlastnost
+    public string Owner { get; set; }          // vlastnost
 
-    public Ucet(string majitel, decimal pocatek) // konstruktor
+    public Account(string owner, decimal initial) // konstruktor
     {
-        Majitel = majitel;
-        zustatek = pocatek;
+        Owner = owner;
+        balance = initial;
     }
 
-    public void Vloz(decimal castka)             // metoda
+    public void Deposit(decimal amount)             // metoda
     {
-        if (castka > 0) zustatek += castka;
+        if (amount > 0) balance += amount;
     }
 
-    public decimal Zustatek => zustatek;         // vlastnost jen pro čtení
+    public decimal Balance => balance;         // vlastnost jen pro čtení
 
-    public override string ToString() => $"{Majitel}: {zustatek} Kč";
+    public override string ToString() => $"{Owner}: {balance} Kč";
 }
 
 public static class Priklad

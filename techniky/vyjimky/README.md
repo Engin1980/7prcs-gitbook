@@ -49,8 +49,8 @@ Kód, který může vyvolat výjimku, umístíme do bloku **`try`**. Pokud se v�
 try
 {
     Console.Write("Zadejte číslo: ");
-    int cislo = int.Parse(Console.ReadLine()!);
-    Console.WriteLine(100 / cislo);
+    int number = int.Parse(Console.ReadLine()!);
+    Console.WriteLine(100 / number);
 }
 catch (FormatException)
 {
@@ -103,11 +103,11 @@ Neděláme tzv. „polykání“ výjimek, tedy prázdný blok `catch`, který c
 
 ```csharp
 // špatně: chyba zmizí beze stopy
-try { Zpracuj(); }
+try { Process(); }
 catch (Exception) { }
 
 // lépe: zachytíme konkrétní chybu a reagujeme na ni
-try { Zpracuj(); }
+try { Process(); }
 catch (IOException ex)
 {
     Log.WriteError($"Chyba při práci se souborem: {ex.Message}");
@@ -121,7 +121,7 @@ Očekávané situace, jako je neplatný vstup, je lepší ošetřit podmínkou n
 Výjimku vyvoláme sami příkazem **`throw`**, kterému předáme nově vytvořený objekt výjimky. Používáme ho, když metoda zjistí, že nemůže splnit svůj úkol, například dostala neplatný argument.
 
 ```csharp
-static double Odmocnina(double x)
+static double SquareRoot(double x)
 {
     if (x < 0)
         throw new ArgumentOutOfRangeException(nameof(x), "Hodnota nesmí být záporná.");
@@ -131,7 +131,7 @@ static double Odmocnina(double x)
 
 try
 {
-    Odmocnina(-4);
+    SquareRoot(-4);
 }
 catch (ArgumentOutOfRangeException ex)
 {
@@ -150,34 +150,34 @@ Výraz `nameof(x)` předá název parametru a vyhne se tak zapsání textu, kter
 Pokud žádná vestavěná výjimka nevystihuje chybovou situaci v naší aplikaci, vytvoříme vlastní třídu odvozenou od `Exception` (nebo od jiné vhodné výjimky). Jejím názvem je podle konvence slovo končící na `Exception`.
 
 ```csharp
-class NedostatekProstredkuException : Exception
+class InsufficientFundsException : Exception
 {
-    public decimal Chybi { get; }
+    public decimal Missing { get; }
 
-    public NedostatekProstredkuException(decimal chybi)
-        : base($"Na účtu chybí {chybi} Kč.")
+    public InsufficientFundsException(decimal missing)
+        : base($"Na účtu chybí {missing} Kč.")
     {
-        Chybi = chybi;
+        Missing = missing;
     }
 }
 
-class Ucet
+class Account
 {
-    public decimal Zustatek { get; private set; } = 500;
+    public decimal Balance { get; private set; } = 500;
 
-    public void Vyber(decimal castka)
+    public void Withdraw(decimal amount)
     {
-        if (castka > Zustatek)
-            throw new NedostatekProstredkuException(castka - Zustatek);
-        Zustatek -= castka;
+        if (amount > Balance)
+            throw new InsufficientFundsException(amount - Balance);
+        Balance -= amount;
     }
 }
 
 try
 {
-    new Ucet().Vyber(800);
+    new Account().Withdraw(800);
 }
-catch (NedostatekProstredkuException ex)
+catch (InsufficientFundsException ex)
 {
     Console.WriteLine(ex.Message);   // Na účtu chybí 300 Kč.
 }

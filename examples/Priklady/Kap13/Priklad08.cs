@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static void Stahni(string adresa) =>
+        static void Download(string address) =>
             throw new HttpRequestException("Server vrátil chybu.", null, System.Net.HttpStatusCode.NotFound);
 
         try
         {
-            Stahni("https://example.com");
+            Download("https://example.com");
         }
         catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
         {

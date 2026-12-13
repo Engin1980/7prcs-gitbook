@@ -14,10 +14,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        IEnumerable<Pes> psi = new List<Pes>();
-        IEnumerable<Zvire> zvirata = psi;     // kovariance, platí díky out T
+        IEnumerable<Dog> dogs = new List<Dog>();
+        IEnumerable<Animal> animals = dogs;     // kovariance, platí díky out T
 
-        Action<Zvire> akce = z => Console.WriteLine(z);
-        Action<Pes> akcePsa = akce;           // kontravariance, platí díky in T
+        Action<Animal> action = z => Console.WriteLine(z);
+        Action<Dog> dogAction = action;           // kontravariance, platí díky in T
     }
 }

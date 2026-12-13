@@ -10,15 +10,15 @@ public static class Priklad
     public static async Task Spustit()
     {
         // typ delegáta zadáme my, lambda se mu přizpůsobí
-        Func<int, double> polovina = c => c / 2.0;
+        Func<int, double> half = c => c / 2.0;
 
         // od C# 10 si typ odvodí kompilátor sám, pokud uvedeme typy parametrů
-        var obsah = (double a, double b) => a * b;      // Func<double, double, double>
-        var vypis = (string zprava) => Console.WriteLine(zprava);   // Action<string>
+        var content = (double a, double b) => a * b;      // Func<double, double, double>
+        var print = (string message) => Console.WriteLine(message);   // Action<string>
 
-        Console.WriteLine(polovina(7));    // 3,5
-        Console.WriteLine(obsah(3, 4));    // 12
-        vypis("Hotovo");                   // Hotovo
+        Console.WriteLine(half(7));    // 3,5
+        Console.WriteLine(content(3, 4));    // 12
+        print("Hotovo");                   // Hotovo
 
         // var chyba = x => x * 2;         // chyba kompilace, typ x nelze odvodit
     }

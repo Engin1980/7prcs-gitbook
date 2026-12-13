@@ -15,20 +15,20 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var teplomer = new Teplomer();
+        var thermometer = new Thermometer();
 
-        void Reaguj(double t) => Console.WriteLine($"Teplota je {t} °C");
+        void React(double t) => Console.WriteLine($"Teplota je {t} °C");
 
-        teplomer.TeplotaZmenena += Reaguj;
-        teplomer.TeplotaZmenena += t =>
+        thermometer.TemperatureChanged += React;
+        thermometer.TemperatureChanged += t =>
         {
             if (t > 30) Console.WriteLine("Pozor, horko!");
         };
 
-        teplomer.Teplota = 25;   // Teplota je 25 °C
-        teplomer.Teplota = 35;   // Teplota je 35 °C, Pozor, horko!
+        thermometer.Temperature = 25;   // Teplota je 25 °C
+        thermometer.Temperature = 35;   // Teplota je 35 °C, Pozor, horko!
 
-        teplomer.TeplotaZmenena -= Reaguj;
-        teplomer.Teplota = 20;   // reaguje už jen druhý odběratel
+        thermometer.TemperatureChanged -= React;
+        thermometer.Temperature = 20;   // reaguje už jen druhý odběratel
     }
 }

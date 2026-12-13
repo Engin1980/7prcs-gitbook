@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var osoba = new { Jmeno = "Eva" };
+        var person = new { Name = "Eva" };
         object o = 5;
 
-        if (osoba is not null)
+        if (person is not null)
         {
-            Console.WriteLine(osoba.Jmeno);
+            Console.WriteLine(person.Name);
         }
         if (o is not string)
         {

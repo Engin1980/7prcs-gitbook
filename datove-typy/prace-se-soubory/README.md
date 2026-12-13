@@ -30,9 +30,9 @@ Statická třída **`Directory`** pracuje se složkami: vytváří je (`CreateDi
 ```csharp
 Directory.CreateDirectory("data");                       // nic se nestane, pokud už existuje
 
-foreach (string soubor in Directory.GetFiles("data", "*.txt"))
+foreach (string file in Directory.GetFiles("data", "*.txt"))
 {
-    Console.WriteLine(soubor);
+    Console.WriteLine(file);
 }
 ```
 
@@ -43,13 +43,13 @@ Druhý parametr metody `GetFiles` je vzor názvu. Pro prohledání i podsložek 
 Statická třída **`Path`** pracuje s **cestami** jako s textem: spojuje je, rozděluje a získává jejich části. Nesahá na disk, takže soubor/složka nemusí existovat. Cesty nikdy nesestavujeme ručním spojováním textu, protože oddělovače se na různých systémech liší (`\` na Windows, `/` jinde).
 
 ```csharp
-string cesta = Path.Combine("data", "zaznamy", "log.txt");
-Console.WriteLine(cesta);                                // data\zaznamy\log.txt
+string path = Path.Combine("data", "zaznamy", "log.txt");
+Console.WriteLine(path);                                // data\zaznamy\log.txt
 
-Console.WriteLine(Path.GetFileName(cesta));              // log.txt
-Console.WriteLine(Path.GetExtension(cesta));             // .txt
-Console.WriteLine(Path.GetFileNameWithoutExtension(cesta)); // log
-Console.WriteLine(Path.GetDirectoryName(cesta));         // data\zaznamy
+Console.WriteLine(Path.GetFileName(path));              // log.txt
+Console.WriteLine(Path.GetExtension(path));             // .txt
+Console.WriteLine(Path.GetFileNameWithoutExtension(path)); // log
+Console.WriteLine(Path.GetDirectoryName(path));         // data\zaznamy
 ```
 
 Metoda `Path.Combine` doplní správný oddělovač podle operačního systému.
@@ -68,8 +68,8 @@ if (info.Exists)
     Console.WriteLine(info.LastWriteTime);        // čas poslední změny
 }
 
-var slozka = new DirectoryInfo("data");
-Console.WriteLine(slozka.GetFiles().Length);      // počet souborů ve složce
+var folder = new DirectoryInfo("data");
+Console.WriteLine(folder.GetFiles().Length);      // počet souborů ve složce
 ```
 
 Statické třídy jsou praktičtější pro jednorázové operace, kdežto `FileInfo` a `DirectoryInfo` při opakovaném přístupu k témuž souboru.
@@ -109,13 +109,13 @@ Přejmenování souboru je ve skutečnosti přesun na stejné místo s jiným n�
 Vedle metod `ReadAllText` a `WriteAllText` existují varianty pro práci s **řádky**: `ReadAllLines` vrací pole řádků a `WriteAllLines` zapisuje kolekci řádků do souboru.
 
 ```csharp
-string[] radky = { "Eva;30", "Jan;25", "Petr;41" };
-File.WriteAllLines("lide.csv", radky);
+string[] lines = { "Eva;30", "Jan;25", "Petr;41" };
+File.WriteAllLines("lide.csv", lines);
 
-foreach (string radek in File.ReadAllLines("lide.csv"))
+foreach (string line in File.ReadAllLines("lide.csv"))
 {
-    string[] casti = radek.Split(';');
-    Console.WriteLine($"{casti[0]} je starý {casti[1]} let.");
+    string[] parts = line.Split(';');
+    Console.WriteLine($"{parts[0]} je starý {parts[1]} let.");
 }
 ```
 
@@ -130,9 +130,9 @@ Metody `ReadAll...` načtou celý soubor do paměti. Pro velmi rozsáhlé soubor
 **`FileStream`** je proud, který pracuje se souborem na disku. Otevíráme jej s určením režimu a přístupu.
 
 ```csharp
-using var proud = new FileStream("data.bin", FileMode.Create, FileAccess.Write);
+using var stream = new FileStream("data.bin", FileMode.Create, FileAccess.Write);
 byte[] data = { 72, 101, 106 };
-proud.Write(data, 0, data.Length);
+stream.Write(data, 0, data.Length);
 ```
 
 Režim `FileMode.Create` soubor vytvoří nebo přepíše, `Open` otevře existující, `Append` přidává na konec. Práce s bajty je nízkoúrovňová. Pro text je pohodlnější používat třídy `StreamReader` a `StreamWriter`.
@@ -146,18 +146,18 @@ Otevření souboru znamená na úrovni operačního systému zabrání prostřed
 **`StreamWriter`** zapisuje **text** do proudu a **`StreamReader`** jej čte. Zabalí proud bajtů a postarají se o převod znaků na bajty podle kódování (výchozím je UTF-8). Umožňují čtení a zápis po řádcích bez načtení celého souboru do paměti.
 
 ```csharp
-using (var zapis = new StreamWriter("log.txt"))
+using (var writer = new StreamWriter("log.txt"))
 {
-    zapis.WriteLine("První řádek");
-    zapis.WriteLine("Druhý řádek");
+    writer.WriteLine("První řádek");
+    writer.WriteLine("Druhý řádek");
 }
 
-using (var cteni = new StreamReader("log.txt"))
+using (var reader = new StreamReader("log.txt"))
 {
-    string? radek;
-    while ((radek = cteni.ReadLine()) != null)
+    string? line;
+    while ((line = reader.ReadLine()) != null)
     {
-        Console.WriteLine(radek);
+        Console.WriteLine(line);
     }
 }
 ```
@@ -178,13 +178,13 @@ Zavření zajišťuje metoda `Close` nebo `Dispose`, nejlépe automaticky pomoc�
 Objekty, které drží prostředky, implementují rozhraní **`IDisposable`** a mají metodu `Dispose`. Příkaz **`using`** zaručí, že se `Dispose` zavolá na konci bloku, i když dojde k výjimce. Zapisuje se buď s blokem, nebo jako deklarace, která platí do konce aktuálního bloku.
 
 ```csharp
-using (var zapis = new StreamWriter("a.txt"))
+using (var writer = new StreamWriter("a.txt"))
 {
-    zapis.WriteLine("Ahoj");
+    writer.WriteLine("Ahoj");
 }   // zde se soubor uzavře
 
-using var cteni = new StreamReader("a.txt");   // uzavře se na konci metody
-Console.WriteLine(cteni.ReadToEnd());
+using var reader = new StreamReader("a.txt");   // uzavře se na konci metody
+Console.WriteLine(reader.ReadToEnd());
 ```
 
 {% hint style="warning" %}

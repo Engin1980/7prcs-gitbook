@@ -8,21 +8,21 @@ using System.Runtime.CompilerServices;
 
 namespace Kap10.Priklad01;
 
-class Zvire
+class Animal
 {
-    public string Jmeno { get; set; } = "";
+    public string Name { get; set; } = "";
 
-    public void Dycha()
+    public void Breathe()
     {
-        Console.WriteLine($"{Jmeno} dýchá.");
+        Console.WriteLine($"{Name} dýchá.");
     }
 }
 
-class Pes : Zvire
+class Dog : Animal
 {
-    public void Steka()
+    public void Bark()
     {
-        Console.WriteLine($"{Jmeno} štěká.");
+        Console.WriteLine($"{Name} štěká.");
     }
 }
 
@@ -32,8 +32,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var pes = new Pes { Jmeno = "Rex" };
-        pes.Dycha();   // zděděná metoda
-        pes.Steka();   // vlastní metoda
+        var dog = new Dog { Name = "Rex" };
+        dog.Breathe();   // zděděná metoda
+        dog.Bark();   // vlastní metoda
     }
 }

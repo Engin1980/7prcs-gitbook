@@ -14,11 +14,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var datum = new DateTime(2025, 3, 14);                    // 14. 3. 2025, 00:00:00
-        var cas = new DateTime(2025, 3, 14, 9, 30, 0);            // 14. 3. 2025, 09:30:00
+        var date = new DateTime(2025, 3, 14);                    // 14. 3. 2025, 00:00:00
+        var time = new DateTime(2025, 3, 14, 9, 30, 0);            // 14. 3. 2025, 09:30:00
 
-        Console.WriteLine(cas.Year);          // 2025
-        Console.WriteLine(cas.DayOfWeek);     // Friday
+        Console.WriteLine(time.Year);          // 2025
+        Console.WriteLine(time.DayOfWeek);     // Friday
         Console.WriteLine(DateTime.IsLeapYear(2024));   // True, přestupný rok
         Console.WriteLine(DateTime.DaysInMonth(2025, 2)); // 28
     }

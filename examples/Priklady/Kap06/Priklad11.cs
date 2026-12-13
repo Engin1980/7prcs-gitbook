@@ -8,17 +8,17 @@ using System.Runtime.CompilerServices;
 
 namespace Kap06.Priklad11;
 
-class Motor
+class Engine
 {
-    public int Vykon { get; init; }
+    public int Power { get; init; }
 }
 
-class Auto
+class Car
 {
-    public string Znacka { get; init; } = "";
-    public Motor Motor { get; init; } = new Motor();
+    public string Brand { get; init; } = "";
+    public Engine Engine { get; init; } = new Engine();
 
-    public void Popis() => Console.WriteLine($"{Znacka}, výkon {Motor.Vykon} kW");
+    public void Description() => Console.WriteLine($"{Brand}, výkon {Engine.Power} kW");
 }
 
 public static class Priklad
@@ -27,7 +27,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var auto = new Auto { Znacka = "Škoda", Motor = new Motor { Vykon = 85 } };
-        auto.Popis();   // Škoda, výkon 85 kW
+        var car = new Car { Brand = "Škoda", Engine = new Engine { Power = 85 } };
+        car.Description();   // Škoda, výkon 85 kW
     }
 }

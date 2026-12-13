@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 
 namespace Kap16.Priklad01;
 
-delegate int Operace(int a, int b);
+delegate int Operation(int a, int b);
 
 public static class Priklad
 {

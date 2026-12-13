@@ -8,17 +8,17 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad08;
 
-class Osoba
+class Person
 {
-    private int vek;
+    private int age;
 
-    public int Vek
+    public int Age
     {
-        get { return vek; }
+        get { return age; }
         set
         {
             if (value < 0) throw new ArgumentException("Věk nesmí být záporný.");
-            vek = value;
+            age = value;
         }
     }
 }

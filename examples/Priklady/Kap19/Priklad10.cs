@@ -14,18 +14,18 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        using (var zapis = new StreamWriter("log.txt"))
+        using (var writer = new StreamWriter("log.txt"))
         {
-            zapis.WriteLine("První řádek");
-            zapis.WriteLine("Druhý řádek");
+            writer.WriteLine("První řádek");
+            writer.WriteLine("Druhý řádek");
         }
 
-        using (var cteni = new StreamReader("log.txt"))
+        using (var reader = new StreamReader("log.txt"))
         {
-            string? radek;
-            while ((radek = cteni.ReadLine()) != null)
+            string? line;
+            while ((line = reader.ReadLine()) != null)
             {
-                Console.WriteLine(radek);
+                Console.WriteLine(line);
             }
         }
     }

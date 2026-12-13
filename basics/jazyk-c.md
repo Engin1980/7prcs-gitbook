@@ -31,7 +31,7 @@ Kód v C# se člení do několika úrovní. Nejmenší jednotkou je **příkaz**
 ```csharp
 using System;
 
-namespace PrvniProgram
+namespace FirstProgram
 {
     class Program
     {
@@ -65,7 +65,7 @@ Kompilátor si třídu a metodu `Main` vytvoří sám a v takovém programu mů�
 
 ## Identifikátory a klíčová slova
 
-**Identifikátor** je název, který programátor dává proměnné, metodě, třídě nebo jiné entitě. Smí obsahovat písmena, číslice a podtržítko, nesmí začínat číslicí a nesmí být shodný s klíčovým slovem. Rozlišuje se velikost písmen, takže `vek` a `Vek` jsou dva různé identifikátory. Povoleny jsou i znaky s diakritikou, ale doporučujeme se jim vyhnout.
+**Identifikátor** je název, který programátor dává proměnné, metodě, třídě nebo jiné entitě. Smí obsahovat písmena, číslice a podtržítko, nesmí začínat číslicí a nesmí být shodný s klíčovým slovem. Rozlišuje se velikost písmen, takže `age` a `Age` jsou dva různé identifikátory. Povoleny jsou i znaky s diakritikou, ale doporučujeme se jim vyhnout.
 
 **Klíčová slova** (*keywords*) mají pro jazyk zvláštní význam, například `class`, `int`, `if`, `for`, `return` nebo `static`. Jejich seznam je pevný a ve vývojovém prostředí se zobrazují barevně. Pokud bychom chtěli klíčové slovo použít jako identifikátor, můžeme před ně napsat znak `@` (`@class`), což však zpravidla nepotřebujeme.
 
@@ -76,11 +76,11 @@ Kompilátor si třídu a metodu `Main` vytvoří sám a v takovém programu mů�
 **Proměnná** je pojmenované místo v paměti, které uchovává hodnotu určitého typu. Deklarujeme ji zapsáním typu a názvu a hodnotu jí můžeme přiřadit hned nebo později:
 
 ```csharp
-int vek = 20;
-string jmeno = "Tomáš";
-double vyska;
-vyska = 1.82;
-Console.WriteLine($"{jmeno} je starý {vek} let.");   // Tomáš je starý 20 let.
+int age = 20;
+string name = "Tomáš";
+double height;
+height = 1.82;
+Console.WriteLine($"{name} je starý {age} let.");   // Tomáš je starý 20 let.
 ```
 
 Typ `int` je celé číslo, `string` text a `double` číslo s desetinnou čárkou. V ukázce jsme použili **interpolovaný řetězec** `$"..."`, ve kterém se výrazy ve složených závorkách nahradí svými hodnotami. C# nedovolí použít proměnnou, které nebyla přiřazena hodnota, a ohlásí chybu kompilace. Datovým typům se budeme podrobně věnovat v následující kapitole. Typ lze také nechat určit kompilátorem pomocí klíčového slova `var`, ke kterému se vrátíme později.
@@ -151,9 +151,9 @@ else
 Program postupně vyhodnocuje podmínky a provede první větev, jejíž podmínka platí. Pro hodnotu 72 vypíše `Prospěl`. Pro výběr z více konkrétních hodnot slouží příkaz `switch`:
 
 ```csharp
-int den = 3;
+int day = 3;
 
-switch (den)
+switch (day)
 {
     case 1:
         Console.WriteLine("Pondělí");
@@ -170,19 +170,19 @@ switch (den)
 Každá větev `case` musí končit příkazem `break` (nebo jiným příkazem, který ji ukončí). Na rozdíl od Javy nebo C se nepropadává do další větve. Větev `default` se provede, pokud neplatí žádná z předchozích. Existuje i stručnější zápis, **switch expression**, který vrací hodnotu:
 
 ```csharp
-string nazev = den switch
+string title = day switch
 {
     1 => "Pondělí",
     2 => "Úterý",
     _ => "Jiný den"
 };
-Console.WriteLine(nazev);   // Úterý
+Console.WriteLine(title);   // Úterý
 ```
 
 Podtržítko `_` zde představuje „cokoli jiného“. Tento zápis je jen ukázkou; širší možnosti porovnávání podle vzorů probereme později.
 
 {% hint style="info" %}
-Existuje také **ternární operátor** `podmínka ? a : b`, který vybere jednu ze dvou hodnot, například `string text = vek >= 18 ? "dospělý" : "nezletilý";`. Hodí se pro velmi jednoduché podmínky.
+Existuje také **ternární operátor** `podmínka ? a : b`, který vybere jednu ze dvou hodnot, například `string text = age >= 18 ? "dospělý" : "nezletilý";`. Hodí se pro velmi jednoduché podmínky.
 {% endhint %}
 
 ## Cykly
@@ -216,14 +216,14 @@ Console.WriteLine(n);   // 0
 Cyklus `foreach` prochází prvky kolekce nebo pole, aniž bychom potřebovali index:
 
 ```csharp
-string[] mesta = { "Ostrava", "Brno", "Praha" };
-foreach (string mesto in mesta)
+string[] cities = { "Ostrava", "Brno", "Praha" };
+foreach (string city in cities)
 {
-    Console.WriteLine(mesto);
+    Console.WriteLine(city);
 }
 ```
 
-Proměnná `mesto` postupně nabývá hodnoty každého prvku. Její hodnotu uvnitř cyklu nelze měnit. S poli a kolekcemi se podrobněji seznámíme později.
+Proměnná `city` postupně nabývá hodnoty každého prvku. Její hodnotu uvnitř cyklu nelze měnit. S poli a kolekcemi se podrobněji seznámíme později.
 
 ### Příkazy break a continue
 
@@ -246,16 +246,16 @@ Pro komunikaci s uživatelem v konzoli slouží třída `Console`. Metoda `Conso
 
 ```csharp
 Console.Write("Zadejte své jméno: ");
-string? jmeno = Console.ReadLine();
-Console.WriteLine($"Ahoj, {jmeno}!");
+string? name = Console.ReadLine();
+Console.WriteLine($"Ahoj, {name}!");
 ```
 
 Program se zeptá na jméno, uloží zadaný text do proměnné a pozdraví. Návratový typ `string?` značí, že metoda může vrátit hodnotu `null`, pokud vstup skončil, což se vysvětlí v kapitole o referenčních typech. Metoda `ReadLine` vždy vrací text, proto pro číselný vstup musíme text převést, například pomocí `int.Parse`:
 
 ```csharp
 Console.Write("Zadejte věk: ");
-int vek = int.Parse(Console.ReadLine()!);
-Console.WriteLine($"Za rok vám bude {vek + 1}.");
+int age = int.Parse(Console.ReadLine()!);
+Console.WriteLine($"Za rok vám bude {age + 1}.");
 ```
 
 Pokud uživatel nezadá platné číslo, vyvolá `int.Parse` výjimku. Bezpečnější převod ukážeme v rozšiřující části kapitoly o datových typech.
@@ -284,34 +284,34 @@ Vlastní kód také organizujeme do jmenných prostorů. Jmenný prostor deklaru
 
 ```csharp
 // moderní zápis: platí pro celý soubor
-namespace MojeAplikace.Model;
+namespace MyApp.Model;
 
 class Student
 {
-    public string Jmeno { get; set; } = "";
+    public string Name { get; set; } = "";
 }
 ```
 
 ```csharp
 // starší zápis se složenými závorkami
-namespace MojeAplikace.Model
+namespace MyApp.Model
 {
     class Student
     {
-        public string Jmeno { get; set; } = "";
+        public string Name { get; set; } = "";
     }
 }
 ```
 
-Typ `Student` má nyní plný název `MojeAplikace.Model.Student`. Z jiného souboru ho použijeme buď s plným názvem, nebo přidáním `using MojeAplikace.Model;`. Podle konvence odpovídá název jmenného prostoru struktuře složek projektu a začíná názvem projektu nebo firmy. Kód ve stejném jmenném prostoru vidí typy navzájem bez `using`.
+Typ `Student` má nyní plný název `MyApp.Model.Student`. Z jiného souboru ho použijeme buď s plným názvem, nebo přidáním `using MyApp.Model;`. Podle konvence odpovídá název jmenného prostoru struktuře složek projektu a začíná názvem projektu nebo firmy. Kód ve stejném jmenném prostoru vidí typy navzájem bez `using`.
 
 Direktiva `using` má další dvě varianty, které se hodí při kolizích nebo pro zkrácení zápisu. **Alias** pojmenuje typ nebo jmenný prostor jiným jménem a **`using static`** zpřístupní statické členy třídy bez zadání jejího názvu.
 
 ```csharp
-using Casovac = System.Timers.Timer;   // alias pro typ
+using ClockTimer = System.Timers.Timer;   // alias pro typ
 using static System.Math;               // statické členy bez názvu třídy
 
-var t = new Casovac(1000);
+var t = new ClockTimer(1000);
 Console.WriteLine(Sqrt(16));            // 4, místo Math.Sqrt(16)
 ```
 
@@ -325,7 +325,7 @@ Direktivy `using` můžeme zapsat jednou pro celý projekt jako **global using**
 
 ```csharp
 // Jednořádkový komentář
-int pocet = 5;   // komentář za příkazem
+int count = 5;   // komentář za příkazem
 
 /* Víceřádkový
    komentář */
@@ -341,8 +341,8 @@ Pro popis tříd, metod a vlastností se používají **XML dokumentační komen
 /// </summary>
 /// <param name="a">Délka první strany.</param>
 /// <param name="b">Délka druhé strany.</param>
-/// <returns>Obsah obdélníku.</returns>
-static double ObsahObdelniku(double a, double b)
+/// <returns>Content obdélníku.</returns>
+static double RectangleArea(double a, double b)
 {
     return a * b;
 }
@@ -352,9 +352,9 @@ Značka `summary` shrnuje účel, `param` popisuje parametr a `returns` návrato
 
 ## Pravidla pojmenování identifikátorů a konvence C#
 
-Kromě povinných pravidel existují **konvence** pojmenování, které dodržuje drtivá většina C# programátorů a které usnadňují čtení cizího kódu. Konvence **PascalCase** (každé slovo velkým písmenem, např. `ObsahObdelniku`) se používá pro názvy tříd, metod, vlastností, jmenných prostorů a konstant. Konvence **camelCase** (první slovo malým písmenem, další velkým, např. `pocetStudentu`) se používá pro lokální proměnné a parametry. Rozhraní začínají písmenem `I` (`IEnumerable`). Soukromá pole bývají psána s podtržítkem na začátku (`_pocet`). Názvy mají být výstižné a bez zkratek.
+Kromě povinných pravidel existují **konvence** pojmenování, které dodržuje drtivá většina C# programátorů a které usnadňují čtení cizího kódu. Konvence **PascalCase** (každé slovo velkým písmenem, např. `RectangleArea`) se používá pro názvy tříd, metod, vlastností, jmenných prostorů a konstant. Konvence **camelCase** (první slovo malým písmenem, další velkým, např. `studentCount`) se používá pro lokální proměnné a parametry. Rozhraní začínají písmenem `I` (`IEnumerable`). Soukromá pole bývají psána s podtržítkem na začátku (`_count`). Názvy mají být výstižné a bez zkratek.
 
-V příkladech v tomto kurzu používáme české identifikátory bez diakritiky (`pocet`, `vek`), aby byl kód srozumitelný, zatímco v praxi se běžně používá angličtina. Nastavení a kontrolu konvencí umí vývojové prostředí vynucovat pomocí souboru `.editorconfig`.
+V příkladech v tomto kurzu používáme české identifikátory bez diakritiky (`count`, `age`), aby byl kód srozumitelný, zatímco v praxi se běžně používá angličtina. Nastavení a kontrolu konvencí umí vývojové prostředí vynucovat pomocí souboru `.editorconfig`.
 
 ## Shrnutí
 

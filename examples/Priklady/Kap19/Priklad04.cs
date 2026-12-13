@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string cesta = Path.Combine("data", "zaznamy", "log.txt");
-        Console.WriteLine(cesta);                                // data\zaznamy\log.txt
+        string path = Path.Combine("data", "zaznamy", "log.txt");
+        Console.WriteLine(path);                                // data\zaznamy\log.txt
 
-        Console.WriteLine(Path.GetFileName(cesta));              // log.txt
-        Console.WriteLine(Path.GetExtension(cesta));             // .txt
-        Console.WriteLine(Path.GetFileNameWithoutExtension(cesta)); // log
-        Console.WriteLine(Path.GetDirectoryName(cesta));         // data\zaznamy
+        Console.WriteLine(Path.GetFileName(path));              // log.txt
+        Console.WriteLine(Path.GetExtension(path));             // .txt
+        Console.WriteLine(Path.GetFileNameWithoutExtension(path)); // log
+        Console.WriteLine(Path.GetDirectoryName(path));         // data\zaznamy
     }
 }

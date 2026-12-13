@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var akce = new List<Action>();
+        var action = new List<Action>();
         for (int i = 0; i < 3; i++)
         {
-            int kopie = i;                        // vlastní proměnná pro každý průchod
-            akce.Add(() => Console.Write(kopie + " "));
+            int copy = i;                        // vlastní proměnná pro každý průchod
+            action.Add(() => Console.Write(copy + " "));
         }
-        akce.ForEach(a => a());   // 0 1 2 (bez kopie by se vypsalo 3 3 3)
+        action.ForEach(a => a());   // 0 1 2 (bez kopie by se vypsalo 3 3 3)
     }
 }

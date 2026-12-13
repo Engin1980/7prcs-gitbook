@@ -15,13 +15,13 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static int Secti(int a, int b) => a + b;
-        static int Vynasob(int a, int b) => a * b;
+        static int AddUp(int a, int b) => a + b;
+        static int Multiply(int a, int b) => a * b;
 
-        Operace op = Secti;
+        Operation op = AddUp;
         Console.WriteLine(op(3, 4));     // 7
 
-        op = Vynasob;
+        op = Multiply;
         Console.WriteLine(op(3, 4));     // 12
     }
 }

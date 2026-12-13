@@ -9,18 +9,18 @@
 Záznam deklarujeme klíčovým slovem `record`. Vlastnosti obvykle zapisujeme jako `init`, aby je šlo nastavit jen při vytváření.
 
 ```csharp
-public record Osoba
+public record Person
 {
-    public string Jmeno { get; init; } = "";
-    public int Vek { get; init; }
+    public string Name { get; init; } = "";
+    public int Age { get; init; }
 }
 
-var a = new Osoba { Jmeno = "Eva", Vek = 30 };
-var b = new Osoba { Jmeno = "Eva", Vek = 30 };
+var a = new Person { Name = "Eva", Age = 30 };
+var b = new Person { Name = "Eva", Age = 30 };
 
 Console.WriteLine(a == b);                 // True, rovnost podle hodnot
 Console.WriteLine(ReferenceEquals(a, b));  // False, jde o dva objekty
-Console.WriteLine(a);                      // Osoba { Jmeno = Eva, Vek = 30 }
+Console.WriteLine(a);                      // Person { Name = Eva, Age = 30 }
 ```
 
 Operátor `==` srovnává obsah záznamů, a ne reference. Metoda `ToString` je již hotová a vypíše všechny vlastnosti, což se výborně hodí při ladění.
@@ -30,10 +30,10 @@ Operátor `==` srovnává obsah záznamů, a ne reference. Metoda `ToString` je 
 Nejstručnější zápis nabízí **poziční záznam** (_positional record_), ve kterém se vlastnosti uvedou přímo v závorce za názvem. Kompilátor z nich vytvoří vlastnosti `init`, konstruktor se stejným pořadím parametrů i metodu `Deconstruct`.
 
 ```csharp
-public record Bod(int X, int Y);
+public record Point(int X, int Y);
 
-var p = new Bod(3, 4);
-Console.WriteLine(p);         // Bod { X = 3, Y = 4 }
+var p = new Point(3, 4);
+Console.WriteLine(p);         // Point { X = 3, Y = 4 }
 Console.WriteLine(p.X);       // 3
 
 var (x, y) = p;               // rozklad (deconstruction)
@@ -49,11 +49,11 @@ Opakem jsou plně pojmenované záznamy, jejichž příklad je uveden na začát
 Protože jsou záznamy neměnné, nelze je změnit přiřazením do vlastnosti. Místo toho vytvoříme **upravenou kopii** pomocí výrazu **`with`**, který zkopíruje původní záznam a změní jen vyjmenované vlastnosti.
 
 ```csharp
-var p1 = new Bod(3, 4);
+var p1 = new Point(3, 4);
 var p2 = p1 with { Y = 10 };
 
-Console.WriteLine(p1);   // Bod { X = 3, Y = 4 }, původní záznam se nezměnil
-Console.WriteLine(p2);   // Bod { X = 3, Y = 10 }
+Console.WriteLine(p1);   // Point { X = 3, Y = 4 }, původní záznam se nezměnil
+Console.WriteLine(p2);   // Point { X = 3, Y = 10 }
 ```
 
 Kopie vznikla jedním výrazem a původní objekt zůstal nedotčen. Takový přístup je bezpečný při sdílení dat mezi více částmi programu, protože je nikdo nemůže nechtěně změnit.
@@ -63,8 +63,8 @@ Kopie vznikla jedním výrazem a původní objekt zůstal nedotčen. Takový př
 Záznam může být referenčního i hodnotového typu. Zápis **`record class`** (nebo prostě `record`) vytváří záznam jako **třídu**, tedy referenční typ. Zápis **`record struct`** vytváří záznam jako **strukturu**, tedy hodnotový typ. Obě verze mají rovnost podle hodnot a podporují `with`. Rozdíl je v ukládání a kopírování: `record class` se předává odkazem a může být `null`, `record struct` se při přiřazení kopíruje.
 
 ```csharp
-public record class Osoba(string Jmeno);              // stejné jako record Osoba(...)
-public readonly record struct Bod(int X, int Y);      // hodnotový, neměnný
+public record class Person(string Name);              // stejné jako record Person(...)
+public readonly record struct Point(int X, int Y);      // hodnotový, neměnný
 ```
 
 Vlastnosti pozičního `record struct` jsou ve výchozím stavu měnitelné, proto se doporučuje doplnit `readonly`, aby byl záznam skutečně neměnný. Pro `record class` jsou vlastnosti vždy `init`.
@@ -90,4 +90,4 @@ Správněji je třeba říci, že `record class` je stále třída: pouze k ní 
 
 ## Shrnutí
 
-**Záznam** (`record`) je typ určený k uchování dat, který má automaticky vygenerovanou rovnost podle hodnot, metodu `ToString` a podporu kopírování. Vytváříme jej buď klasickým zápisem s vlastnostmi `init`, nebo stručně jako **poziční záznam** `record Bod(int X, int Y)`. Neměnné záznamy upravujeme výrazem **`with`**, který vytvoří upravenou kopii. Zápis `record class` vytváří referenční typ a `record struct` hodnotový. Třída se hodí pro objekty s chováním a identitou, `struct` pro malé hodnoty a záznam pro přenášená data s rovností podle obsahu.
+**Záznam** (`record`) je typ určený k uchování dat, který má automaticky vygenerovanou rovnost podle hodnot, metodu `ToString` a podporu kopírování. Vytváříme jej buď klasickým zápisem s vlastnostmi `init`, nebo stručně jako **poziční záznam** `record Point(int X, int Y)`. Neměnné záznamy upravujeme výrazem **`with`**, který vytvoří upravenou kopii. Zápis `record class` vytváří referenční typ a `record struct` hodnotový. Třída se hodí pro objekty s chováním a identitou, `struct` pro malé hodnoty a záznam pro přenášená data s rovností podle obsahu.

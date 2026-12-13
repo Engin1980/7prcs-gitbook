@@ -14,8 +14,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        (string, int) osoba = ("Eva", 30);
-        Console.WriteLine(osoba.Item1);   // Eva
-        Console.WriteLine(osoba.Item2);   // 30
+        (string, int) person = ("Eva", 30);
+        Console.WriteLine(person.Item1);   // Eva
+        Console.WriteLine(person.Item2);   // 30
     }
 }

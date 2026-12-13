@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string[] slova = { "cena", "chata", "hora", "dům" };
+        string[] words = { "cena", "chata", "hora", "dům" };
 
-        Array.Sort(slova, StringComparer.Ordinal);
-        Console.WriteLine(string.Join(", ", slova));   // cena, chata, dům, hora
+        Array.Sort(words, StringComparer.Ordinal);
+        Console.WriteLine(string.Join(", ", words));   // cena, chata, dům, hora
 
-        Array.Sort(slova, StringComparer.Create(new CultureInfo("cs-CZ"), false));
-        Console.WriteLine(string.Join(", ", slova));   // cena, dům, hora, chata
+        Array.Sort(words, StringComparer.Create(new CultureInfo("cs-CZ"), false));
+        Console.WriteLine(string.Join(", ", words));   // cena, dům, hora, chata
     }
 }

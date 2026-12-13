@@ -8,9 +8,9 @@ using System.Runtime.CompilerServices;
 
 namespace Kap05.Priklad09;
 
-struct Seznam
+struct NumberList
 {
-    public int[] Cisla;
+    public int[] Numbers;
 }
 
 public static class Priklad
@@ -19,9 +19,9 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var a = new Seznam { Cisla = new[] { 1, 2, 3 } };
+        var a = new NumberList { Numbers = new[] { 1, 2, 3 } };
         var b = a;
-        b.Cisla[0] = 99;
-        Console.WriteLine(a.Cisla[0]);   // 99, pole sdílejí obě struktury
+        b.Numbers[0] = 99;
+        Console.WriteLine(a.Numbers[0]);   // 99, pole sdílejí obě struktury
     }
 }

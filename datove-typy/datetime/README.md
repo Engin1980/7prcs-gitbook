@@ -11,11 +11,11 @@ Datum a čas se objevují téměř ve všech aplikacích: termíny, evidence doc
 Konkrétní hodnotu vytvoříme konstruktorem, kterému předáme rok, měsíc, den a případně hodinu, minutu a sekundu. Neplatné datum, například 30. února, způsobí výjimku `ArgumentOutOfRangeException`. Pokud hodnotu nenastavíme, struktura obsahuje výchozí hodnotu `DateTime.MinValue`, tedy 1. 1. 0001.
 
 ```csharp
-var datum = new DateTime(2025, 3, 14);                    // 14. 3. 2025, 00:00:00
-var cas = new DateTime(2025, 3, 14, 9, 30, 0);            // 14. 3. 2025, 09:30:00
+var date = new DateTime(2025, 3, 14);                    // 14. 3. 2025, 00:00:00
+var time = new DateTime(2025, 3, 14, 9, 30, 0);            // 14. 3. 2025, 09:30:00
 
-Console.WriteLine(cas.Year);          // 2025
-Console.WriteLine(cas.DayOfWeek);     // Friday
+Console.WriteLine(time.Year);          // 2025
+Console.WriteLine(time.DayOfWeek);     // Friday
 Console.WriteLine(DateTime.IsLeapYear(2024));   // True, přestupný rok
 Console.WriteLine(DateTime.DaysInMonth(2025, 2)); // 28
 ```
@@ -27,12 +27,12 @@ Pozor, měsíce se číslují od jedné, takže `3` je březen. Pomocné statick
 Aktuální okamžik vrací vlastnost `DateTime.Now` (místní čas) a `DateTime.UtcNow` (koordinovaný světový čas). Pouze dnešní datum bez času získáme z `DateTime.Today`. Pro měření doby trvání operace se `DateTime.Now` nehodí, protože není dostatečně přesný, a používá se `Stopwatch`.
 
 ```csharp
-DateTime ted = DateTime.Now;
-DateTime dnes = DateTime.Today;
+DateTime now = DateTime.Now;
+DateTime today = DateTime.Today;
 
-Console.WriteLine(ted);              // např. 14.03.2025 9:30:12
-Console.WriteLine(dnes);             // 14.03.2025 0:00:00
-Console.WriteLine(ted.TimeOfDay);    // 09:30:12.1234567
+Console.WriteLine(now);              // např. 14.03.2025 9:30:12
+Console.WriteLine(today);             // 14.03.2025 0:00:00
+Console.WriteLine(now.TimeOfDay);    // 09:30:12.1234567
 ```
 
 Vlastnost `TimeOfDay` vrací část dne jako `TimeSpan`, vlastnost `Date` vrací datum bez času.
@@ -59,11 +59,11 @@ První srovnání ukazuje, že `a` je dříve než `b`. Druhé porovnává pouze
 Struktura `DateTime` je neměnná, takže přičítání vrací **novou** hodnotu. K dispozici jsou metody `AddDays`, `AddMonths`, `AddYears`, `AddHours`, `AddMinutes` a další, které přijímají i záporné hodnoty. Metoda `AddMonths` správně ošetřuje různou délku měsíců.
 
 ```csharp
-var datum = new DateTime(2025, 1, 31);
+var date = new DateTime(2025, 1, 31);
 
-Console.WriteLine(datum.AddDays(7));      // 7.2.2025
-Console.WriteLine(datum.AddMonths(1));    // 28.2.2025, nejbližší platný den
-Console.WriteLine(datum.AddYears(-1));    // 31.1.2024
+Console.WriteLine(date.AddDays(7));      // 7.2.2025
+Console.WriteLine(date.AddMonths(1));    // 28.2.2025, nejbližší platný den
+Console.WriteLine(date.AddYears(-1));    // 31.1.2024
 ```
 
 Přičtení měsíce k 31. lednu nedává neexistující 31. únor, ale poslední den února. Pokud výsledek neuložíme do proměnné, volání nemá žádný efekt.
@@ -73,15 +73,15 @@ Přičtení měsíce k 31. lednu nedává neexistující 31. únor, ale posledn�
 **`TimeSpan`** představuje časový interval, tedy délku, a nikoli konkrétní okamžik. Vytvoříme jej konstruktorem nebo tovární metodou (`TimeSpan.FromHours(2)`) a lze jej získat odečtením dvou hodnot `DateTime`. Vlastnosti `Days`, `Hours`, `Minutes` udávají jednotlivé složky, zatímco `TotalDays`, `TotalHours`, `TotalMinutes` celkový interval vyjádřený v dané jednotce jako desetinné číslo.
 
 ```csharp
-var zacatek = new DateTime(2025, 3, 14, 8, 0, 0);
-var konec = new DateTime(2025, 3, 15, 10, 30, 0);
+var start = new DateTime(2025, 3, 14, 8, 0, 0);
+var end = new DateTime(2025, 3, 15, 10, 30, 0);
 
-TimeSpan rozdil = konec - zacatek;
-Console.WriteLine(rozdil);                  // 1.02:30:00
-Console.WriteLine(rozdil.Hours);            // 2, pouze složka hodin
-Console.WriteLine(rozdil.TotalHours);       // 26,5, celkový počet hodin
+TimeSpan difference = end - start;
+Console.WriteLine(difference);                  // 1.02:30:00
+Console.WriteLine(difference.Hours);            // 2, pouze složka hodin
+Console.WriteLine(difference.TotalHours);       // 26,5, celkový počet hodin
 
-DateTime pozdeji = zacatek + TimeSpan.FromMinutes(90);   // 9:30
+DateTime later = start + TimeSpan.FromMinutes(90);   // 9:30
 ```
 
 Rozdíl vznikl jako jeden den, dvě a půl hodiny. Častá chyba je zaměnit `Hours` (složku 0–23) a `TotalHours` (celkový počet hodin).
@@ -106,9 +106,9 @@ Důležitý je rozdíl mezi písmeny: `MM` je měsíc a `mm` minuty, `HH` hodiny
 Opačný postup, převod textu na `DateTime`, provádí `DateTime.Parse` a bezpečnější `DateTime.TryParse`. Jejich chování závisí na kultuře a text, který neodpovídá formátu, způsobí neúspěch. U textu zadávaného uživatelem proto používáme `TryParse`.
 
 ```csharp
-if (DateTime.TryParse("14.3.2025 9:30", out DateTime vysledek))
+if (DateTime.TryParse("14.3.2025 9:30", out DateTime result))
 {
-    Console.WriteLine(vysledek.Month);   // 3
+    Console.WriteLine(result.Month);   // 3
 }
 else
 {

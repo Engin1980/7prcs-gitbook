@@ -14,7 +14,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static async Task PracujAsync(CancellationToken token)
+        static async Task WorkAsync(CancellationToken token)
         {
             for (int i = 1; i <= 10; i++)
             {
@@ -24,12 +24,12 @@ public static class Priklad
             }
         }
 
-        using var zdroj = new CancellationTokenSource();
-        zdroj.CancelAfter(1200);                        // zruš po 1,2 s
+        using var source = new CancellationTokenSource();
+        source.CancelAfter(1200);                        // zruš po 1,2 s
 
         try
         {
-            await PracujAsync(zdroj.Token);
+            await WorkAsync(source.Token);
         }
         catch (OperationCanceledException)
         {

@@ -15,9 +15,9 @@ public static class Priklad
     public static async Task Spustit()
     {
         DateTime utc = DateTime.UtcNow;
-        DateTime mistni = utc.ToLocalTime();
+        DateTime local = utc.ToLocalTime();
 
         Console.WriteLine(utc.ToString("HH:mm"));      // např. 08:30
-        Console.WriteLine(mistni.ToString("HH:mm"));   // např. 09:30 (v zimě v ČR)
+        Console.WriteLine(local.ToString("HH:mm"));   // např. 09:30 (v zimě v ČR)
     }
 }

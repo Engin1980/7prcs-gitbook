@@ -14,14 +14,14 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static int Soucet(IEnumerable<int> cisla)
+        static int Sum(IEnumerable<int> numbers)
         {
             int s = 0;
-            foreach (int c in cisla) s += c;
+            foreach (int c in numbers) s += c;
             return s;
         }
 
-        Console.WriteLine(Soucet(new int[] { 1, 2, 3 }));          // 6
-        Console.WriteLine(Soucet(new List<int> { 4, 5 }));         // 9
+        Console.WriteLine(Sum(new int[] { 1, 2, 3 }));          // 6
+        Console.WriteLine(Sum(new List<int> { 4, 5 }));         // 9
     }
 }

@@ -21,9 +21,9 @@ public static class Priklad
             "yyyy-MM-dd HH:mm",
             CultureInfo.InvariantCulture,
             DateTimeStyles.None,
-            out DateTime vysledek);
+            out DateTime result);
 
         Console.WriteLine(ok);                              // True
-        Console.WriteLine(vysledek.ToString("d.M.yyyy"));   // 14.3.2025
+        Console.WriteLine(result.ToString("d.M.yyyy"));   // 14.3.2025
     }
 }

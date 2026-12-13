@@ -14,13 +14,13 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var tridy = new List<List<string>>
+        var classes = new List<List<string>>
         {
             new() { "Eva", "Jan" },
             new() { "Petr" }
         };
 
-        var vsichni = tridy.SelectMany(t => t);
-        Console.WriteLine(string.Join(", ", vsichni));   // Eva, Jan, Petr
+        var everyone = classes.SelectMany(t => t);
+        Console.WriteLine(string.Join(", ", everyone));   // Eva, Jan, Petr
     }
 }

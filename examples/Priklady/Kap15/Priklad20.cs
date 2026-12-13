@@ -14,12 +14,12 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var studenti = Data.Studenti();   // data z úvodu do LINQ
+        var students = Data.Studenti();   // data z úvodu do LINQ
 
-        var podleVeku = studenti.GroupBy(s => s.Vek);
-        foreach (var skupina in podleVeku)
+        var byAge = students.GroupBy(s => s.Age);
+        foreach (var ageGroup in byAge)
         {
-            Console.WriteLine($"{skupina.Key}: {string.Join(", ", skupina.Select(s => s.Jmeno))}");
+            Console.WriteLine($"{ageGroup.Key}: {string.Join(", ", ageGroup.Select(s => s.Name))}");
         }
         // 20: Eva, Anna
         // 22: Jan

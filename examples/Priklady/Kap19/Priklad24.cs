@@ -14,8 +14,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        await using var zapis = new StreamWriter("log.txt");
-        await zapis.WriteLineAsync("Zpráva");
+        await using var writer = new StreamWriter("log.txt");
+        await writer.WriteLineAsync("Zpráva");
         // na konci bloku se zavolá DisposeAsync a data se dopíšou
     }
 }

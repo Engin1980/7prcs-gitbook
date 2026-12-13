@@ -9,13 +9,13 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Action? udalost = null;
-        Action odber = () => Console.WriteLine("Odběr");
+        Action? occurred = null;
+        Action handler = () => Console.WriteLine("Odběr");
 
-        udalost += odber;
-        udalost?.Invoke();    // Odběr
+        occurred += handler;
+        occurred?.Invoke();    // Odběr
 
-        udalost -= odber;     // lambdu máme v proměnné, jde odhlásit
-        udalost?.Invoke();    // nic se nevypíše, delegát je prázdný
+        occurred -= handler;     // lambdu máme v proměnné, jde odhlásit
+        occurred?.Invoke();    // nic se nevypíše, delegát je prázdný
     }
 }

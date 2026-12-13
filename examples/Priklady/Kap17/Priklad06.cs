@@ -14,23 +14,23 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static async Task<int> NacteniAsync(string nazev, int ms)
+        static async Task<int> LoadAsync(string title, int ms)
         {
             await Task.Delay(ms);
-            Console.WriteLine($"{nazev} hotovo");
+            Console.WriteLine($"{title} hotovo");
             return ms;
         }
 
         // sekvenčně: trvá přibližně 3 sekundy
-        int a = await NacteniAsync("A", 1000);
-        int b = await NacteniAsync("B", 2000);
+        int a = await LoadAsync("A", 1000);
+        int b = await LoadAsync("B", 2000);
 
         // souběžně: trvá přibližně 2 sekundy
-        Task<int> t1 = NacteniAsync("A", 1000);
-        Task<int> t2 = NacteniAsync("B", 2000);
-        int[] vysledky = await Task.WhenAll(t1, t2);
-        Console.WriteLine(vysledky.Sum());   // 3000
+        Task<int> t1 = LoadAsync("A", 1000);
+        Task<int> t2 = LoadAsync("B", 2000);
+        int[] results = await Task.WhenAll(t1, t2);
+        Console.WriteLine(results.Sum());   // 3000
 
-        Task<int> prvni = await Task.WhenAny(t1, t2);   // první dokončená úloha
+        Task<int> first = await Task.WhenAny(t1, t2);   // první dokončená úloha
     }
 }

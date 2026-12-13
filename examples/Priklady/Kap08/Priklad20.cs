@@ -14,14 +14,14 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        double cislo = 1234.56;
+        double number = 1234.56;
         var cs = new CultureInfo("cs-CZ");
         var en = new CultureInfo("en-US");
 
-        Console.WriteLine(cislo.ToString("N2", cs));                       // 1 234,56
-        Console.WriteLine(cislo.ToString("N2", en));                       // 1,234.56
-        Console.WriteLine(cislo.ToString(CultureInfo.InvariantCulture));   // 1234.56
+        Console.WriteLine(number.ToString("N2", cs));                       // 1 234,56
+        Console.WriteLine(number.ToString("N2", en));                       // 1,234.56
+        Console.WriteLine(number.ToString(CultureInfo.InvariantCulture));   // 1234.56
 
-        double zpet = double.Parse("1234.56", CultureInfo.InvariantCulture);
+        double back = double.Parse("1234.56", CultureInfo.InvariantCulture);
     }
 }

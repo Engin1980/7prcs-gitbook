@@ -8,9 +8,9 @@ using System.Runtime.CompilerServices;
 
 namespace Kap07.Priklad04;
 
-public record class Osoba(string Jmeno);              // stejné jako record Osoba(...)
+public record class Person(string Name);              // stejné jako record Person(...)
 
-public readonly record struct Bod(int X, int Y);      // hodnotový, neměnný
+public readonly record struct Point(int X, int Y);      // hodnotový, neměnný
 
 public static class Priklad
 {

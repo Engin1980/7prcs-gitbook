@@ -16,9 +16,9 @@ public static class Priklad
     {
         Directory.CreateDirectory("data");                       // nic se nestane, pokud už existuje
 
-        foreach (string soubor in Directory.GetFiles("data", "*.txt"))
+        foreach (string file in Directory.GetFiles("data", "*.txt"))
         {
-            Console.WriteLine(soubor);
+            Console.WriteLine(file);
         }
     }
 }

@@ -8,14 +8,14 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad17;
 
-class Tydenni
+class Weekly
 {
-    private readonly string[] dny = { "Po", "Út", "St", "Čt", "Pá", "So", "Ne" };
+    private readonly string[] days = { "Po", "Út", "St", "Čt", "Pá", "So", "Ne" };
 
     public string this[int index]
     {
-        get => dny[index];
-        set => dny[index] = value;
+        get => days[index];
+        set => days[index] = value;
     }
 }
 
@@ -25,7 +25,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var t = new Tydenni();
+        var t = new Weekly();
         Console.WriteLine(t[2]);   // St
     }
 }

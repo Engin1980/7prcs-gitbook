@@ -8,16 +8,16 @@ using System.Runtime.CompilerServices;
 
 namespace Kap12.Priklad04;
 
-class Zvire
+class Animal
 {
-    public virtual string Zvuk() => "...";
-    public string Typ() => "Zvíře";           // nevirtuální
+    public virtual string Sound() => "...";
+    public string Kind() => "Zvíře";           // nevirtuální
 }
 
-class Pes : Zvire
+class Dog : Animal
 {
-    public override string Zvuk() => "Haf";
-    public new string Typ() => "Pes";         // skrývá, nepřepisuje
+    public override string Sound() => "Haf";
+    public new string Kind() => "Pes";         // skrývá, nepřepisuje
 }
 
 public static class Priklad
@@ -26,8 +26,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Zvire z = new Pes();
-        Console.WriteLine(z.Zvuk());   // Haf, rozhoduje skutečný typ objektu
-        Console.WriteLine(z.Typ());    // Zvíře, rozhoduje typ proměnné
+        Animal z = new Dog();
+        Console.WriteLine(z.Sound());   // Haf, rozhoduje skutečný typ objektu
+        Console.WriteLine(z.Kind());    // Zvíře, rozhoduje typ proměnné
     }
 }

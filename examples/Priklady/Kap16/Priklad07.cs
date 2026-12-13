@@ -14,11 +14,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Predicate<int> jeSude = c => c % 2 == 0;
-        Console.WriteLine(jeSude(4));   // True
+        Predicate<int> isEven = c => c % 2 == 0;
+        Console.WriteLine(isEven(4));   // True
 
-        var cisla = new List<int> { 1, 2, 3, 4, 5, 6 };
-        cisla.RemoveAll(jeSude);
-        Console.WriteLine(string.Join(",", cisla));   // 1,3,5
+        var numbers = new List<int> { 1, 2, 3, 4, 5, 6 };
+        numbers.RemoveAll(isEven);
+        Console.WriteLine(string.Join(",", numbers));   // 1,3,5
     }
 }

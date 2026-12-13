@@ -8,19 +8,19 @@ using System.Runtime.CompilerServices;
 
 namespace Kap10.Priklad02;
 
-class Zvire
+class Animal
 {
-    public virtual void Predstav()
+    public virtual void Introduce()
     {
         Console.WriteLine("Jsem zvíře.");
     }
 }
 
-class Pes : Zvire
+class Dog : Animal
 {
-    public override void Predstav()
+    public override void Introduce()
     {
-        base.Predstav();               // nejprve provede kód předka
+        base.Introduce();               // nejprve provede kód předka
         Console.WriteLine("A jsem pes.");
     }
 }

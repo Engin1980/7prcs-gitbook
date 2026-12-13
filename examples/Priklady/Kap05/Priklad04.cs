@@ -8,12 +8,12 @@ using System.Runtime.CompilerServices;
 
 namespace Kap05.Priklad04;
 
-struct Bod
+struct Point
 {
     public int X { get; set; }
     public int Y { get; set; }
 
-    public double Vzdalenost() => Math.Sqrt(X * X + Y * Y);
+    public double Distance() => Math.Sqrt(X * X + Y * Y);
 
     public override string ToString() => $"[{X}; {Y}]";
 }

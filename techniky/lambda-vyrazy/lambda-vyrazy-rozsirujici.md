@@ -6,30 +6,30 @@ Tato část navazuje na základní kapitolu o lambda výrazech a není nezbytný
 
 ## Expression lambdas a statement lambdas
 
-V základní části jsme si ukázali, že tělem lambdy může být jediný výraz, nebo blok příkazů. První tvar se označuje jako **expression lambda**, druhý jako **statement lambda**. Rozdíl není jen v zápisu. Výrazovou lambdu lze převést na **strom výrazů** (*expression tree*, typ `Expression<Func<...>>`), který program dokáže za běhu prozkoumat. Právě na tom stojí například Entity Framework, který z lambdy `p => p.Cena > 100` vyrobí SQL dotaz. Příkazovou lambdu na strom výrazů převést nelze, je jen delegátem.
+V základní části jsme si ukázali, že tělem lambdy může být jediný výraz, nebo blok příkazů. První tvar se označuje jako **expression lambda**, druhý jako **statement lambda**. Rozdíl není jen v zápisu. Výrazovou lambdu lze převést na **strom výrazů** (*expression tree*, typ `Expression<Func<...>>`), který program dokáže za běhu prozkoumat. Právě na tom stojí například Entity Framework, který z lambdy `p => p.Price > 100` vyrobí SQL dotaz. Příkazovou lambdu na strom výrazů převést nelze, je jen delegátem.
 
 ```csharp
 using System.Linq.Expressions;
 
 // expression lambda jako delegát i jako strom výrazů
-Func<int, bool> jakoDelegat = c => c > 10;
-Expression<Func<int, bool>> jakoStrom = c => c > 10;
+Func<int, bool> asDelegate = c => c > 10;
+Expression<Func<int, bool>> asExpressionTree = c => c > 10;
 
-Console.WriteLine(jakoDelegat(15));   // True
-Console.WriteLine(jakoStrom);         // c => (c > 10)
+Console.WriteLine(asDelegate(15));   // True
+Console.WriteLine(asExpressionTree);         // c => (c > 10)
 
 // statement lambda: více příkazů, jen jako delegát
-Func<int, int> faktorial = n =>
+Func<int, int> factorial = n =>
 {
-    int vysledek = 1;
+    int result = 1;
     for (int i = 2; i <= n; i++)
     {
-        vysledek *= i;
+        result *= i;
     }
-    return vysledek;
+    return result;
 };
 
-Console.WriteLine(faktorial(5));      // 120
+Console.WriteLine(factorial(5));      // 120
 // Expression<Func<int, int>> chyba = n => { return n; };   // chyba kompilace
 ```
 
@@ -47,18 +47,18 @@ Func<int, int, int> a = (x, y) => x + y;
 var b = (int x, int y) => x + y;
 
 // modifikátory vyžadují explicitní typy
-var zvys = (ref int h) => h++;
+var increase = (ref int h) => h++;
 
-int cislo = 5;
-zvys(ref cislo);
-Console.WriteLine(cislo);   // 6
+int number = 5;
+increase(ref number);
+Console.WriteLine(number);   // 6
 
 // výchozí hodnota parametru (C# 12) a nevyužité parametry
-var pozdrav = (string jmeno = "světe") => $"Ahoj, {jmeno}!";
-Console.WriteLine(pozdrav());          // Ahoj, světe!
-Console.WriteLine(pozdrav("Petře"));   // Ahoj, Petře!
+var greeting = (string name = "světe") => $"Ahoj, {name}!";
+Console.WriteLine(greeting());          // Ahoj, světe!
+Console.WriteLine(greeting("Petře"));   // Ahoj, Petře!
 
-Func<int, int, int> jenPrvni = (x, _) => x;   // druhý parametr ignorujeme
+Func<int, int, int> firstOnly = (x, _) => x;   // druhý parametr ignorujeme
 ```
 
 Lambda se `ref` nebo `out` parametrem vyžaduje explicitní typy, protože modifikátor je součástí podpisu. Od verze C# 12 mohou mít lambdy také výchozí hodnoty parametrů a parametry `params`, což je užitečné především u lokálních pomocných funkcí. Pro nevyužité parametry se používá podtržítko (*discard*). Pokud je jich víc, podtržítka lze zapsat `(_, _) => ...`.
@@ -74,56 +74,56 @@ Zachycená proměnná žije tak dlouho, dokud existuje delegát, který ji použ
 Prvním je **zachycení proměnné cyklu `for`**. Cyklus má jedinou proměnnou `i`, kterou všechny lambdy sdílejí, a po jeho skončení proto všechny vidí konečnou hodnotu. U cyklu `foreach` se proměnná pro každý průchod vytváří znovu, takže se tam problém neprojeví.
 
 ```csharp
-var akce = new List<Action>();
+var action = new List<Action>();
 
 for (int i = 0; i < 3; i++)
 {
-    akce.Add(() => Console.Write(i + " "));
+    action.Add(() => Console.Write(i + " "));
 }
-foreach (var a in akce) a();     // 3 3 3
+foreach (var a in action) a();     // 3 3 3
 Console.WriteLine();
 
-akce.Clear();
+action.Clear();
 for (int i = 0; i < 3; i++)
 {
-    int kopie = i;               // nová proměnná pro každý průchod
-    akce.Add(() => Console.Write(kopie + " "));
+    int copy = i;               // nová proměnná pro každý průchod
+    action.Add(() => Console.Write(copy + " "));
 }
-foreach (var a in akce) a();     // 0 1 2
+foreach (var a in action) a();     // 0 1 2
 Console.WriteLine();
 
-akce.Clear();
+action.Clear();
 foreach (var c in new[] { 10, 20, 30 })
 {
-    akce.Add(() => Console.Write(c + " "));
+    action.Add(() => Console.Write(c + " "));
 }
-foreach (var a in akce) a();     // 10 20 30
+foreach (var a in action) a();     // 10 20 30
 ```
 
-V prvním cyklu všechny tři lambdy odkazují na tutéž proměnnou `i`, která po cyklu obsahuje hodnotu 3. Řešením je v těle cyklu vytvořit pomocnou proměnnou `kopie`, která je pro každý průchod nová. Cyklus `foreach` se chová správně sám.
+V prvním cyklu všechny tři lambdy odkazují na tutéž proměnnou `i`, která po cyklu obsahuje hodnotu 3. Řešením je v těle cyklu vytvořit pomocnou proměnnou `copy`, která je pro každý průchod nová. Cyklus `foreach` se chová správně sám.
 
 Druhým úskalím je **změna zachycené proměnné mimo lambdu**. Lambda nevidí hodnotu z okamžiku svého vzniku, ale hodnotu v okamžiku volání. Pokud potřebujeme „zmrazit“ hodnotu, musíme ji zkopírovat do nové proměnné, jak jsme viděli výše.
 
 ```csharp
-int sazba = 10;
-Func<int, int> sDph = cena => cena + cena * sazba / 100;
+int rate = 10;
+Func<int, int> withVat = price => price + price * rate / 100;
 
-Console.WriteLine(sDph(100));   // 110
-sazba = 20;
-Console.WriteLine(sDph(100));   // 120, lambda vidí novou hodnotu
+Console.WriteLine(withVat(100));   // 110
+rate = 20;
+Console.WriteLine(withVat(100));   // 120, lambda vidí novou hodnotu
 ```
 
 Třetím úskalím je **životnost objektů**. Pokud lambda zachytí objekt (nebo implicitně `this`), objekt zůstane v paměti, dokud žije delegát. Typickým příkladem je odběratel události: lambda, která zůstane přihlášená k dlouho žijícímu vydavateli, drží při životě i vše, co zachytila. Kód se pak chová jako únik paměti. U událostí se proto lambdy, které chceme později odhlásit, ukládají do proměnné, aby šly odebrat operátorem `-=`.
 
 ```csharp
-Action? udalost = null;
-Action odber = () => Console.WriteLine("Odběr");
+Action? occurred = null;
+Action handler = () => Console.WriteLine("Odběr");
 
-udalost += odber;
-udalost?.Invoke();    // Odběr
+occurred += handler;
+occurred?.Invoke();    // Odběr
 
-udalost -= odber;     // lambdu máme v proměnné, jde odhlásit
-udalost?.Invoke();    // nic se nevypíše, delegát je prázdný
+occurred -= handler;     // lambdu máme v proměnné, jde odhlásit
+occurred?.Invoke();    // nic se nevypíše, delegát je prázdný
 ```
 
 {% hint style="warning" %}

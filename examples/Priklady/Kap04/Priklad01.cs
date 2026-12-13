@@ -19,9 +19,9 @@ public static class Priklad
         b = 10;
         Console.WriteLine(a);   // 5, proměnná a se nezměnila
 
-        int[] pole1 = { 1, 2, 3 };
-        int[] pole2 = pole1;    // kopie odkazu, ne dat
-        pole2[0] = 99;
-        Console.WriteLine(pole1[0]);   // 99, obě proměnné ukazují na stejné pole
+        int[] array1 = { 1, 2, 3 };
+        int[] array2 = array1;    // kopie odkazu, ne dat
+        array2[0] = 99;
+        Console.WriteLine(array1[0]);   // 99, obě proměnné ukazují na stejné pole
     }
 }

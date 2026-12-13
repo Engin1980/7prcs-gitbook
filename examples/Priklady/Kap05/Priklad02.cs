@@ -14,14 +14,14 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int? vek = null;
-        Console.WriteLine(vek.HasValue);   // False
+        int? age = null;
+        Console.WriteLine(age.HasValue);   // False
 
-        vek = 25;
-        Console.WriteLine(vek.HasValue);   // True
-        Console.WriteLine(vek.Value);      // 25
+        age = 25;
+        Console.WriteLine(age.HasValue);   // True
+        Console.WriteLine(age.Value);      // 25
 
-        int hodnota = vek ?? 0;            // 25, při null by se použila 0
-        bool? souhlas = null;              // tři stavy: true, false, null
+        int value = age ?? 0;            // 25, při null by se použila 0
+        bool? consent = null;              // tři stavy: true, false, null
     }
 }

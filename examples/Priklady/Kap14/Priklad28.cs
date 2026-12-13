@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad28;
 
-class Uzivatel
+class User
 {
     public required string Login { get; init; }
     public string? Email { get; init; }
@@ -20,7 +20,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var u = new Uzivatel { Login = "eva" };
-        // var chyba = new Uzivatel();   // chyba kompilace, chybí Login
+        var u = new User { Login = "eva" };
+        // var chyba = new User();   // chyba kompilace, chybí Login
     }
 }

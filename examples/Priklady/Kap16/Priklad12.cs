@@ -14,10 +14,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Func<int, int> staraVerze = delegate (int x) { return x * 2; };
-        Func<int, int> novaVerze = x => x * 2;
+        Func<int, int> oldVersion = delegate (int x) { return x * 2; };
+        Func<int, int> newVersion = x => x * 2;
 
-        Console.WriteLine(staraVerze(4));   // 8
-        Console.WriteLine(novaVerze(4));    // 8
+        Console.WriteLine(oldVersion(4));   // 8
+        Console.WriteLine(newVersion(4));    // 8
     }
 }

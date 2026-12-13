@@ -14,8 +14,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        using var proud = new FileStream("data.bin", FileMode.Create, FileAccess.Write);
+        using var stream = new FileStream("data.bin", FileMode.Create, FileAccess.Write);
         byte[] data = { 72, 101, 106 };
-        proud.Write(data, 0, data.Length);
+        stream.Write(data, 0, data.Length);
     }
 }

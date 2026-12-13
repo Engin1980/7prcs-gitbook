@@ -14,11 +14,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static void Zpracuj() => Console.WriteLine("Zpracování proběhlo.");
+        static void Process() => Console.WriteLine("Zpracování proběhlo.");
 
         try
         {
-            Zpracuj();
+            Process();
         }
         catch (Exception ex)
         {

@@ -14,11 +14,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static ref int Najdi(int[] pole, int index) => ref pole[index];
+        static ref int Find(int[] array, int index) => ref array[index];
 
         int[] data = { 1, 2, 3 };
-        ref int prvek = ref Najdi(data, 1);
-        prvek = 99;
+        ref int element = ref Find(data, 1);
+        element = 99;
         Console.WriteLine(data[1]);   // 99
     }
 }

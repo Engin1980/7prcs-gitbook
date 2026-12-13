@@ -22,13 +22,13 @@ Pro technické texty, jako jsou přípony souborů, klíče a identifikátory, v
 Různé jazyky mají různé řazení písmen. V češtině je například „ch“ samostatné písmeno, které se řadí za „h“, a v turečtině se jinak chovají písmena „i“ a „İ“. Kulturně citlivé porovnání (`StringComparison.CurrentCulture`) tato pravidla dodržuje, ordinální porovnání ne.
 
 ```csharp
-string[] slova = { "cena", "chata", "hora", "dům" };
+string[] words = { "cena", "chata", "hora", "dům" };
 
-Array.Sort(slova, StringComparer.Ordinal);
-Console.WriteLine(string.Join(", ", slova));   // cena, chata, dům, hora
+Array.Sort(words, StringComparer.Ordinal);
+Console.WriteLine(string.Join(", ", words));   // cena, chata, dům, hora
 
-Array.Sort(slova, StringComparer.Create(new CultureInfo("cs-CZ"), false));
-Console.WriteLine(string.Join(", ", slova));   // cena, dům, hora, chata
+Array.Sort(words, StringComparer.Create(new CultureInfo("cs-CZ"), false));
+Console.WriteLine(string.Join(", ", words));   // cena, dům, hora, chata
 ```
 
 První řazení se řídí číselnými hodnotami znaků, druhé českou abecedou, ve které se „chata“ řadí až za „hora“. Aby byla aplikace předvídatelná, musíme vždy vědět, které z porovnání potřebujeme.
@@ -57,15 +57,15 @@ Metoda `string.Format` je starším ekvivalentem interpolace, kde se pořadí ho
 **`CultureInfo`** reprezentuje jazykové a regionální nastavení: oddělovač desetinných míst, formát data, měnu nebo pravidla řazení. Aplikace běžně používá kulturu operačního systému, ale můžeme ji zvolit i explicitně. Pro formáty, které mají být stejné na všech počítačích (soubory, komunikace mezi systémy), použijeme `CultureInfo.InvariantCulture`.
 
 ```csharp
-double cislo = 1234.56;
+double number = 1234.56;
 var cs = new CultureInfo("cs-CZ");
 var en = new CultureInfo("en-US");
 
-Console.WriteLine(cislo.ToString("N2", cs));                       // 1 234,56
-Console.WriteLine(cislo.ToString("N2", en));                       // 1,234.56
-Console.WriteLine(cislo.ToString(CultureInfo.InvariantCulture));   // 1234.56
+Console.WriteLine(number.ToString("N2", cs));                       // 1 234,56
+Console.WriteLine(number.ToString("N2", en));                       // 1,234.56
+Console.WriteLine(number.ToString(CultureInfo.InvariantCulture));   // 1234.56
 
-double zpet = double.Parse("1234.56", CultureInfo.InvariantCulture);
+double back = double.Parse("1234.56", CultureInfo.InvariantCulture);
 ```
 
 Při zpracování textu čteného z datových souborů je proto vždy vhodné kulturu uvést, jinak program může na počítači s jiným nastavením selhat. Příklad: `double.Parse("1234.56")` skončí chybou v prostředí, kde je oddělovačem čárka.

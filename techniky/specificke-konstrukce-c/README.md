@@ -9,9 +9,9 @@ Jazyk C# nabízí řadu konstrukcí, které v jazycích jako Java nemají přím
 **N-tice** (_tuple_) je jednoduchá struktura, která spojuje několik hodnot, i různých typů, do jedné hodnoty bez nutnosti deklarovat vlastní třídu. Vzniká v zápisu s kulatými závorkami a v C# je realizována strukturou `ValueTuple`, tedy hodnotovým typem. Hodí se zejména tehdy, když metoda potřebuje vrátit více hodnot najednou.
 
 ```csharp
-(string, int) osoba = ("Eva", 30);
-Console.WriteLine(osoba.Item1);   // Eva
-Console.WriteLine(osoba.Item2);   // 30
+(string, int) person = ("Eva", 30);
+Console.WriteLine(person.Item1);   // Eva
+Console.WriteLine(person.Item2);   // 30
 ```
 
 Prvky nepojmenované n-tice jsou dostupné pod názvy `Item1`, `Item2` atd., což není příliš čitelné.
@@ -21,27 +21,27 @@ Prvky nepojmenované n-tice jsou dostupné pod názvy `Item1`, `Item2` atd., co�
 Prvkům n-tice lze přiřadit **jména**, což kód výrazně zpřehlední. Jména se uvádějí v deklaraci typu nebo při vytvoření hodnoty.
 
 ```csharp
-(string Jmeno, int Vek) osoba = ("Eva", 30);
-Console.WriteLine($"{osoba.Jmeno} je stará {osoba.Vek} let.");
+(string Name, int Age) person = ("Eva", 30);
+Console.WriteLine($"{person.Name} je stará {person.Age} let.");
 
-static (int Min, int Max) NajdiExtremy(int[] cisla) =>
-    (cisla.Min(), cisla.Max());
+static (int Min, int Max) FindExtremes(int[] numbers) =>
+    (numbers.Min(), numbers.Max());
 
-var vysledek = NajdiExtremy(new[] { 4, 9, 2, 7 });
-Console.WriteLine($"{vysledek.Min} až {vysledek.Max}");   // 2 až 9
+var result = FindExtremes(new[] { 4, 9, 2, 7 });
+Console.WriteLine($"{result.Min} až {result.Max}");   // 2 až 9
 ```
 
-Metoda `NajdiExtremy` vrací dvě hodnoty pod jmény `Min` a `Max`, aniž bychom vytvářeli vlastní třídu. Pro rozsáhlejší nebo často používané struktury je ale lepší záznam nebo třída.
+Metoda `FindExtremes` vrací dvě hodnoty pod jmény `Min` a `Max`, aniž bychom vytvářeli vlastní třídu. Pro rozsáhlejší nebo často používané struktury je ale lepší záznam nebo třída.
 
 ### Deconstruction
 
 **Rozklad** (_deconstruction_) rozdělí n-tici nebo objekt do samostatných proměnných jedním příkazem. Pokud některou hodnotu nepotřebujeme, zapíšeme místo proměnné podtržítko `_`, které ji zahodí.
 
 ```csharp
-var (min, max) = NajdiExtremy(new[] { 4, 9, 2, 7 });
+var (min, max) = FindExtremes(new[] { 4, 9, 2, 7 });
 Console.WriteLine(min);    // 2
 
-var (jmeno, _) = osoba;    // druhý prvek ignorujeme
+var (name, _) = person;    // druhý prvek ignorujeme
 ```
 
 Rozkladu lze podrobit i vlastní typ, pokud mu přidáme metodu `Deconstruct`. Poziční záznamy ji mají automaticky, jak jsme viděli v kapitole o záznamech.
@@ -59,23 +59,23 @@ Hodnota `null` je zdrojem častých chyb, a proto C# nabízí několik operátor
 Operátor **`??`** vrátí levý operand, pokud není `null`, jinak vrátí pravý. Slouží k určení výchozí hodnoty.
 
 ```csharp
-string? jmeno = null;
-string zobrazit = jmeno ?? "neznámé";
-Console.WriteLine(zobrazit);   // neznámé
+string? name = null;
+string display = name ?? "neznámé";
+Console.WriteLine(display);   // neznámé
 ```
 
 Operátor `??` lze **řetězit**: řetěz se vyhodnocuje zleva doprava a výsledkem je první operand, který není `null`. Hodí se pro postupné hledání hodnoty z několika zdrojů, například přezdívka, jméno a nakonec výchozí text.
 
 ```csharp
-string? prezdivka = null;
-string? jmeno = null;
+string? nickname = null;
+string? name = null;
 string? email = "eva@example.com";
 
-string osloveni = prezdivka ?? jmeno ?? email ?? "neznámý";
-Console.WriteLine(osloveni);   // eva@example.com
+string salutation = nickname ?? name ?? email ?? "neznámý";
+Console.WriteLine(salutation);   // eva@example.com
 ```
 
-Kompilátor zkusí `prezdivka`, ta je `null`, přejde na `jmeno`, to je také `null`, a proto vrátí `email`. Pokud by byly všechny tři `null`, použije se poslední, nenulová hodnota `"neznámý"`.
+Kompilátor zkusí `nickname`, ta je `null`, přejde na `name`, to je také `null`, a proto vrátí `email`. Pokud by byly všechny tři `null`, použije se poslední, nenulová hodnota `"neznámý"`.
 
 ### Operátor null-coalescing assignment (??=)
 
@@ -100,9 +100,9 @@ if (text == null)
 text ??= "výchozí";
 
 // líná inicializace seznamu
-List<string>? polozky = null;
-polozky ??= new List<string>();    // vytvoří se jen jednou, při prvním použití
-polozky.Add("první");
+List<string>? items = null;
+items ??= new List<string>();    // vytvoří se jen jednou, při prvním použití
+items.Add("první");
 ```
 
 Zápis `text ??= x` je tedy zkratkou za `if (text == null) text = x;`. Pravá strana se vyhodnotí jen tehdy, když je levá `null`, a proto se zbytečně nevytváří objekty, které bychom nepoužili.
@@ -112,32 +112,32 @@ Zápis `text ??= x` je tedy zkratkou za `if (text == null) text = x;`. Pravá st
 Operátor **`?.`** zavolá člen jen tehdy, pokud objekt není `null`, jinak celý výraz vrátí `null`. Podobně `?[]` zpřístupní prvek pole nebo kolekce. Vyhneme se tím `NullReferenceException` a opakovaným podmínkám.
 
 ```csharp
-string? prezdivka = null;
-int? delka = prezdivka?.Length;          // null, nevznikne výjimka
-Console.WriteLine(delka ?? 0);           // 0
+string? nickname = null;
+int? length = nickname?.Length;          // null, nevznikne výjimka
+Console.WriteLine(length ?? 0);           // 0
 
-int[]? pole = null;
-int? prvni = pole?[0];                   // null
+int[]? array = null;
+int? first = array?[0];                   // null
 ```
 
-Typ výsledku je nullable (`int?`), protože výraz může být prázdný. Operátory lze kombinovat: `osoba?.Adresa?.Mesto ?? "neuvedeno"`.
+Typ výsledku je nullable (`int?`), protože výraz může být prázdný. Operátory lze kombinovat: `person?.Address?.City ?? "neuvedeno"`.
 
 Operátor `?.` lze řetězit také. Jakmile kdekoli v řetězu narazíme na `null`, zbytek řetězu se přeskočí a celý výraz vrátí `null`. Nejlépe je to vidět při srovnání kódu bez operátoru a s ním. Předpokládejme, že osoba může mít adresu a adresa může mít město:
 
 ```csharp
 // bez operátoru ?.
-string mesto1;
-if (osoba != null && osoba.Adresa != null && osoba.Adresa.Mesto != null)
+string city1;
+if (person != null && person.Address != null && person.Address.City != null)
 {
-    mesto1 = osoba.Adresa.Mesto.ToUpper();
+    city1 = person.Address.City.ToUpper();
 }
 else
 {
-    mesto1 = "neuvedeno";
+    city1 = "neuvedeno";
 }
 
 // s operátorem ?.
-string mesto2 = osoba?.Adresa?.Mesto?.ToUpper() ?? "neuvedeno";
+string city2 = person?.Address?.City?.ToUpper() ?? "neuvedeno";
 ```
 
 Oba zápisy dělají totéž, ale druhý je výrazně kratší. Výraz `?.` se zastaví při prvním `null` a vrátí `null`, který poté nahradí operátor `??` výchozí hodnotou.
@@ -147,8 +147,8 @@ Oba zápisy dělají totéž, ale druhý je výrazně kratší. Výraz `?.` se z
 Operátor **`!`** za výrazem říká kompilátoru: „vím, že hodnota není `null`, nevaruj mě.“ Nemá žádný účinek za běhu, jen potlačuje varování. Používáme jej střídmě, protože pokud se mýlíme, vznikne `NullReferenceException`.
 
 ```csharp
-string? vstup = Console.ReadLine();
-int delka = vstup!.Length;   // slibujeme kompilátoru, že vstup není null
+string? input = Console.ReadLine();
+int length = input!.Length;   // slibujeme kompilátoru, že vstup není null
 ```
 
 {% hint style="info" %}
@@ -164,10 +164,10 @@ Více informací najdete v dokumentaci Microsoft Learn: [Operátor ??, ??=](http
 Operátor **`nameof`** vrátí název proměnné, typu nebo členu jako text, který kompilátor ověří. Při přejmenování se proto změní spolu s kódem, na rozdíl od textu napsaného ručně. Využívá se u zpráv výjimek a při propojení vlastností.
 
 ```csharp
-static void Pozdrav(string jmeno)
+static void Greeting(string name)
 {
-    if (jmeno == null)
-        throw new ArgumentNullException(nameof(jmeno));   // "jmeno"
+    if (name == null)
+        throw new ArgumentNullException(nameof(name));   // "name"
 }
 Console.WriteLine(nameof(Console.WriteLine));   // WriteLine
 ```
@@ -178,7 +178,7 @@ Více informací najdete v dokumentaci Microsoft Learn: [Operátor nameof](https
 
 ## Operátor typeof a GetType()
 
-Operátor **`typeof(Typ)`** vrací objekt `Type`, který popisuje typ známý při psaní kódu. Metoda **`GetType()`** vrací skutečný typ konkrétního objektu za běhu. Liší se tedy tím, že `typeof` zadáváme názvem typu a `GetType` voláme na instanci.
+Operátor **`typeof(Kind)`** vrací objekt `Type`, který popisuje typ známý při psaní kódu. Metoda **`GetType()`** vrací skutečný typ konkrétního objektu za běhu. Liší se tedy tím, že `typeof` zadáváme názvem typu a `GetType` voláme na instanci.
 
 ```csharp
 object o = "text";
@@ -199,33 +199,33 @@ Více informací najdete v dokumentaci Microsoft Learn: [Operátor typeof](https
 Vlastním typům lze přiřadit význam operátorů `+`, `-`, `==` a dalších pomocí statické metody s klíčovým slovem `operator`. Používáme jej tam, kde je význam operátoru přirozený a očekávatelný, například pro vektory, zlomky nebo peníze.
 
 ```csharp
-readonly struct Vektor
+readonly struct Vector
 {
     public int X { get; }
     public int Y { get; }
-    public Vektor(int x, int y) { X = x; Y = y; }
+    public Vector(int x, int y) { X = x; Y = y; }
 
-    public static Vektor operator +(Vektor a, Vektor b) => new(a.X + b.X, a.Y + b.Y);
+    public static Vector operator +(Vector a, Vector b) => new(a.X + b.X, a.Y + b.Y);
     public override string ToString() => $"({X}, {Y})";
 }
 
-var v = new Vektor(1, 2) + new Vektor(3, 4);
+var v = new Vector(1, 2) + new Vector(3, 4);
 Console.WriteLine(v);   // (4, 6)
 ```
 
 Podobně lze definovat **konverzní operátory**. Klíčové slovo `implicit` vytvoří automatickou konverzi, `explicit` konverzi, která vyžaduje přetypování. Implicitní zvolíme jen tehdy, když nemůže dojít ke ztrátě informace.
 
 ```csharp
-readonly struct Teplota
+readonly struct Temperature
 {
     public double Celsius { get; }
-    public Teplota(double c) { Celsius = c; }
+    public Temperature(double c) { Celsius = c; }
 
-    public static implicit operator Teplota(double c) => new(c);
-    public static explicit operator double(Teplota t) => t.Celsius;
+    public static implicit operator Temperature(double c) => new(c);
+    public static explicit operator double(Temperature t) => t.Celsius;
 }
 
-Teplota t = 21.5;           // implicitní konverze z double
+Temperature t = 21.5;           // implicitní konverze z double
 double d = (double)t;       // explicitní zpět
 ```
 
@@ -250,9 +250,9 @@ Více informací najdete v dokumentaci Microsoft Learn: [Přetěžování operá
 Klíčové slovo **`var`** nechá kompilátor odvodit typ lokální proměnné z přiřazené hodnoty. Typ je přitom určen už při překladu a dále se nemění, proto nejde o dynamické typování. Hodí se u dlouhých názvů typů a u anonymních typů.
 
 ```csharp
-var cislo = 42;                       // int
-var seznam = new List<string>();      // List<string>
-// cislo = "text";                    // chyba kompilace, cislo je int
+var number = 42;                       // int
+var list = new List<string>();      // List<string>
+// number = "text";                    // chyba kompilace, number je int
 ```
 
 Doporučujeme používat `var` tam, kde je typ zřejmý z pravé strany, a jinde psát typ výslovně kvůli čitelnosti.
@@ -272,16 +272,16 @@ Více informací najdete v dokumentaci Microsoft Learn: [Implicitně typované l
 **Rozšiřující metody** (_extension methods_) umožňují přidat typu novou metodu, aniž bychom upravovali jeho zdrojový kód nebo od něj dědili. Deklarují se jako statická metoda ve statické třídě a první parametr je označen klíčovým slovem `this`. Volají se potom stejně jako běžné metody instance.
 
 ```csharp
-static class RetezecRozsireni
+static class StringExtensions
 {
-    public static int PocetSlov(this string text) =>
+    public static int WordCount(this string text) =>
         text.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
 }
 
-Console.WriteLine("Ahoj krásný světe".PocetSlov());   // 3
+Console.WriteLine("Ahoj krásný světe".WordCount());   // 3
 ```
 
-Metoda `PocetSlov` se tváří jako členská metoda typu `string`, přestože je definována jinde. Na rozšiřujících metodách stojí také LINQ, které si ukážeme v kapitole o kolekcích.
+Metoda `WordCount` se tváří jako členská metoda typu `string`, přestože je definována jinde. Na rozšiřujících metodách stojí také LINQ, které si ukážeme v kapitole o kolekcích.
 
 Rozšiřující metodu lze deklarovat jen ve **statické, nevnořené a negenerické třídě** a volající ji uvidí jen tehdy, pokud má ve zdrojovém souboru `using` jejího jmenného prostoru. Proto se rozšiřující metody často umisťují do vlastního jmenného prostoru a třídy s názvem končícím na `Extensions`. Používají se k doplnění cizích typů (`string`, `List<T>`, rozhraní), a také k vytvoření vlastní „sady nástrojů“ pro konkrétní kolekci, jako to dělá LINQ pro `IEnumerable<T>`.
 
@@ -294,17 +294,17 @@ Rozšiřující metody mají několik nástrah, o kterých je třeba vědět:
 * **Čitelnost.** Rozšiřující metody se ve zdrojovém kódu tváří jako členy typu, takže hůře poznáme, kde jsou definovány. Nepřehánějte jejich množství.
 
 ```csharp
-static class RetezecRozsireni
+static class StringExtensions
 {
-    public static bool JePrazdny(this string? text) =>
+    public static bool IsEmpty(this string? text) =>
         string.IsNullOrWhiteSpace(text);
 }
 
-string? vstup = null;
-Console.WriteLine(vstup.JePrazdny());   // True, metoda funguje i na null
+string? input = null;
+Console.WriteLine(input.IsEmpty());   // True, metoda funguje i na null
 ```
 
-Ukázka využívá poslední bod: protože `JePrazdny` je statická metoda, `null` ji nezastaví. Takové chování je pro metodu, kterou jsme tak navrhli, užitečné, ale pro jiné metody může být překvapivé.
+Ukázka využívá poslední bod: protože `IsEmpty` je statická metoda, `null` ji nezastaví. Takové chování je pro metodu, kterou jsme tak navrhli, užitečné, ale pro jiné metody může být překvapivé.
 
 {% hint style="info" %}
 Více informací najdete v dokumentaci Microsoft Learn: [Rozšiřující metody](https://learn.microsoft.com/cs-cz/dotnet/csharp/programming-guide/classes-and-structs/extension-methods).
@@ -323,33 +323,33 @@ Pro jiné způsoby slouží modifikátory:
 Modifikátor se uvádí i při volání (kromě `in`).
 
 ```csharp
-static void Zdvojnasob(ref int x) => x *= 2;
+static void DoubleIt(ref int x) => x *= 2;
 
-static bool ZkusDelit(int a, int b, out int vysledek)
+static bool TryDivide(int a, int b, out int result)
 {
-    if (b == 0) { vysledek = 0; return false; }
-    vysledek = a / b;
+    if (b == 0) { result = 0; return false; }
+    result = a / b;
     return true;
 }
 
 int n = 5;
-Zdvojnasob(ref n);
+DoubleIt(ref n);
 Console.WriteLine(n);                       // 10
 
-if (ZkusDelit(10, 2, out int podil))
-    Console.WriteLine(podil);               // 5
+if (TryDivide(10, 2, out int quotient))
+    Console.WriteLine(quotient);               // 5
 ```
 
-Z metody `ZkusDelit` vracíme zároveň úspěch i výsledek. Stejný princip používá `int.TryParse`. Klíčové slovo **`params`** umožňuje předat proměnný počet argumentů. Moderní jazyk dovoluje použít `params` i s kolekcemi, nejen s poli.
+Z metody `TryDivide` vracíme zároveň úspěch i výsledek. Stejný princip používá `int.TryParse`. Klíčové slovo **`params`** umožňuje předat proměnný počet argumentů. Moderní jazyk dovoluje použít `params` i s kolekcemi, nejen s poli.
 
 ```csharp
-static int Soucet(params int[] cisla) => cisla.Sum();
-Console.WriteLine(Soucet(1, 2, 3, 4));   // 10
-Console.WriteLine(Soucet());             // 0
+static int Sum(params int[] numbers) => numbers.Sum();
+Console.WriteLine(Sum(1, 2, 3, 4));   // 10
+Console.WriteLine(Sum());             // 0
 ```
 
 {% hint style="warning" %}
-Parametry `ref`, `out` a `in` nelze použít v metodách označených `async` ani v iterátorech (`yield return`). Důvodem je, že asynchronní metoda se po `await` může obnovit později a na jiném vlákně, ale odkaz na proměnnou na zásobníku volajícího by v té době už nemusel být platný. Proto se těmto parametrům v moderním kódu snažíme vyhýbat a výsledky vracíme návratovou hodnotou, nejčastěji n-ticí nebo malým záznamem (`record`). Například místo `bool ZkusDelit(int a, int b, out int vysledek)` zvolíme `(bool Uspech, int Vysledek) ZkusDelit(int a, int b)`. Jak se `async` metody chovají, vysvětluje kapitola [asynchronni-programovani](../asynchronni-programovani/ "mention").
+Parametry `ref`, `out` a `in` nelze použít v metodách označených `async` ani v iterátorech (`yield return`). Důvodem je, že asynchronní metoda se po `await` může obnovit později a na jiném vlákně, ale odkaz na proměnnou na zásobníku volajícího by v té době už nemusel být platný. Proto se těmto parametrům v moderním kódu snažíme vyhýbat a výsledky vracíme návratovou hodnotou, nejčastěji n-ticí nebo malým záznamem (`record`). Například místo `bool TryDivide(int a, int b, out int result)` zvolíme `(bool Success, int Result) TryDivide(int a, int b)`. Jak se `async` metody chovají, vysvětluje kapitola [asynchronni-programovani](../asynchronni-programovani/ "mention").
 {% endhint %}
 
 {% hint style="info" %}
@@ -361,10 +361,10 @@ Více informací najdete v dokumentaci Microsoft Learn: [Parametry metod (ref, o
 **Inicializátor objektu** nastaví vlastnosti hned při vytvoření objektu ve složených závorkách. **Inicializátor kolekce** naplní kolekci prvky. Obojí zkracuje zápis.
 
 ```csharp
-var osoba = new Osoba { Jmeno = "Eva", Vek = 30 };
+var person = new Person { Name = "Eva", Age = 30 };
 
-var cisla = new List<int> { 1, 2, 3 };
-var slovnik = new Dictionary<string, int>
+var numbers = new List<int> { 1, 2, 3 };
+var dictionary = new Dictionary<string, int>
 {
     ["jedna"] = 1,
     ["dva"] = 2
@@ -380,18 +380,18 @@ Více informací najdete v dokumentaci Microsoft Learn: [Inicializátory objekt�
 **Indexer** umožňuje přistupovat k objektu zápisem s hranatými závorkami jako k poli. Deklaruje se pomocí `this[...]` a podobá se vlastnosti, může mít libovolný typ indexu.
 
 ```csharp
-class Tydenni
+class Weekly
 {
-    private readonly string[] dny = { "Po", "Út", "St", "Čt", "Pá", "So", "Ne" };
+    private readonly string[] days = { "Po", "Út", "St", "Čt", "Pá", "So", "Ne" };
 
     public string this[int index]
     {
-        get => dny[index];
-        set => dny[index] = value;
+        get => days[index];
+        set => days[index] = value;
     }
 }
 
-var t = new Tydenni();
+var t = new Weekly();
 Console.WriteLine(t[2]);   // St
 ```
 
@@ -404,12 +404,12 @@ Více informací najdete v dokumentaci Microsoft Learn: [Indexery](https://learn
 Operátor **`^`** (index od konce) označuje pozici od konce kolekce, takže `^1` je poslední prvek. Operátor **`..`** (rozsah) vybere souvislou část. Rozsah zahrnuje začátek a vylučuje konec.
 
 ```csharp
-int[] pole = { 10, 20, 30, 40, 50 };
+int[] array = { 10, 20, 30, 40, 50 };
 
-Console.WriteLine(pole[^1]);                         // 50
-Console.WriteLine(string.Join(",", pole[1..3]));     // 20,30
-Console.WriteLine(string.Join(",", pole[..2]));      // 10,20
-Console.WriteLine(string.Join(",", pole[^2..]));     // 40,50
+Console.WriteLine(array[^1]);                         // 50
+Console.WriteLine(string.Join(",", array[1..3]));     // 20,30
+Console.WriteLine(string.Join(",", array[..2]));      // 10,20
+Console.WriteLine(string.Join(",", array[^2..]));     // 40,50
 
 string s = "Programování";
 Console.WriteLine(s[..7]);                           // Program
@@ -428,7 +428,7 @@ Více informací najdete v dokumentaci Microsoft Learn: [Indexy a rozsahy](https
 Operátor `is` vzor testuje, `switch` výraz podle vzorů vybírá hodnotu.
 
 ```csharp
-static string Popis(object o) => o switch
+static string Description(object o) => o switch
 {
     int n when n < 0 => "záporné číslo",
     int n => $"číslo {n}",
@@ -437,14 +437,14 @@ static string Popis(object o) => o switch
     _ => "něco jiného"
 };
 
-Console.WriteLine(Popis(-5));        // záporné číslo
-Console.WriteLine(Popis("Ahoj"));    // text délky 4
+Console.WriteLine(Description(-5));        // záporné číslo
+Console.WriteLine(Description("Ahoj"));    // text délky 4
 ```
 
 Podmínka `when` v první větvi upřesňuje vzor. Podtržítko `_` zachytí vše ostatní. Pořadí větví je důležité, protože se vybírá první odpovídající.
 
 ```csharp
-static string Znamka(int body) => body switch
+static string Grade(int body) => body switch
 {
     >= 90 => "A",
     >= 75 => "B",
@@ -460,9 +460,9 @@ Relační vzory `>=` zjednodušují řetězce podmínek.
 Operátor **`is not`** testuje, že hodnota vzoru neodpovídá. Nejčastěji se používá pro kontrolu `null`.
 
 ```csharp
-if (osoba is not null)
+if (person is not null)
 {
-    Console.WriteLine(osoba.Jmeno);
+    Console.WriteLine(person.Name);
 }
 if (o is not string)
 {
@@ -482,112 +482,112 @@ Generika lze použít na dvou místech: u **třídy** (nebo struktury, rozhraní
 
 ### Generická třída
 
-Typový parametr třídy zapíšeme za její název. Všechny členy třídy jej mohou používat. Při vytvoření instance uvedeme konkrétní typ a z `Krabice<T>` se stane například `Krabice<string>`.
+Typový parametr třídy zapíšeme za její název. Všechny členy třídy jej mohou používat. Při vytvoření instance uvedeme konkrétní typ a z `Box<T>` se stane například `Box<string>`.
 
 ```csharp
-class Krabice<T>
+class Box<T>
 {
-    public T Obsah { get; set; } = default!;
+    public T Content { get; set; } = default!;
 
-    public void Vypis() => Console.WriteLine($"V krabici je: {Obsah}");
+    public void Print() => Console.WriteLine($"V krabici je: {Content}");
 }
 
-var darek = new Krabice<string> { Obsah = "dárek" };
-var cislo = new Krabice<int> { Obsah = 42 };
+var gift = new Box<string> { Content = "dárek" };
+var number = new Box<int> { Content = 42 };
 
-darek.Vypis();   // V krabici je: dárek
-cislo.Vypis();   // V krabici je: 42
-// darek.Obsah = 5;   // chyba kompilace, Obsah je string
+gift.Print();   // V krabici je: dárek
+number.Print();   // V krabici je: 42
+// gift.Content = 5;   // chyba kompilace, Content je string
 ```
 
-Každý uzavřený typ (`Krabice<string>`, `Krabice<int>`) se chová jako samostatný typ s kontrolou typů při překladu. Takto fungují i kolekce `List<T>` nebo `Dictionary<TKey, TValue>`. Generickou třídu zvolíme tehdy, když typ potřebuje **uchovávat** data libovolného typu nebo s nimi pracovat napříč více členy.
+Každý uzavřený typ (`Box<string>`, `Box<int>`) se chová jako samostatný typ s kontrolou typů při překladu. Takto fungují i kolekce `List<T>` nebo `Dictionary<TKey, TValue>`. Generickou třídu zvolíme tehdy, když typ potřebuje **uchovávat** data libovolného typu nebo s nimi pracovat napříč více členy.
 
 ### Generická metoda
 
 Typový parametr metody zapíšeme za její název. Kompilátor jej obvykle odvodí z argumentů, takže jej při volání nemusíme uvádět.
 
 ```csharp
-static void Vymen<T>(ref T a, ref T b)
+static void Swap<T>(ref T a, ref T b)
 {
     (a, b) = (b, a);
 }
 
 int x = 1, y = 2;
-Vymen(ref x, ref y);                    // T je odvozeno jako int
+Swap(ref x, ref y);                    // T je odvozeno jako int
 Console.WriteLine($"{x}, {y}");         // 2, 1
 
 string s1 = "první", s2 = "druhý";
-Vymen<string>(ref s1, ref s2);          // typ lze uvést i výslovně
+Swap<string>(ref s1, ref s2);          // typ lze uvést i výslovně
 ```
 
-Metoda `Vymen` funguje pro libovolný typ, přičemž typ `T` si kompilátor odvodí z argumentů.
+Metoda `Swap` funguje pro libovolný typ, přičemž typ `T` si kompilátor odvodí z argumentů.
 
-Motivací pro generickou metodu místo generické třídy je situace, kdy **operace je obecná, ale třída kolem ní nikoli**. Pomocná funkce typu `Vymen`, `Max` nebo `NajdiPrvni` nepotřebuje uchovávat žádná data. Kdybychom ji vložili do generické třídy `Pomocnik<T>`, museli bychom při každém volání nejprve vybrat typ (`Pomocnik<int>.Vymen(...)`) a pro každý typ by existovala jiná třída. U generické metody může jedna běžná (i statická) třída obsahovat několik metod s různými typovými parametry a každá z nich se zvolí podle svých argumentů při volání. Třída a metoda lze samozřejmě kombinovat: generická třída může mít generickou metodu s vlastním parametrem `TJiny`.
+Motivací pro generickou metodu místo generické třídy je situace, kdy **operace je obecná, ale třída kolem ní nikoli**. Pomocná funkce typu `Swap`, `Max` nebo `FindFirst` nepotřebuje uchovávat žádná data. Kdybychom ji vložili do generické třídy `Helper<T>`, museli bychom při každém volání nejprve vybrat typ (`Helper<int>.Swap(...)`) a pro každý typ by existovala jiná třída. U generické metody může jedna běžná (i statická) třída obsahovat několik metod s různými typovými parametry a každá z nich se zvolí podle svých argumentů při volání. Třída a metoda lze samozřejmě kombinovat: generická třída může mít generickou metodu s vlastním parametrem `TOther`.
 
 ### Omezení generických typů (where)
 
 Klauzule **`where`** omezí, jaké typy lze za parametr dosadit, a tím umožní používat jejich členy. Lze požadovat například, aby typ byl třída (`class`), struktura (`struct`), měl bezparametrický konstruktor (`new()`), dědil z určité třídy nebo implementoval rozhraní.
 
 ```csharp
-static T Vetsi<T>(T a, T b) where T : IComparable<T>
+static T Greater<T>(T a, T b) where T : IComparable<T>
 {
     return a.CompareTo(b) >= 0 ? a : b;
 }
 
-Console.WriteLine(Vetsi(3, 7));          // 7
-Console.WriteLine(Vetsi("a", "b"));      // b
+Console.WriteLine(Greater(3, 7));          // 7
+Console.WriteLine(Greater("a", "b"));      // b
 ```
 
 Bez omezení by kompilátor nevěděl, že typ `T` má metodu `CompareTo`, a ohlásil by chybu. Nejběžnější omezení shrnuje následující přehled s ukázkami.
 
-<table><thead><tr><th width="270">Omezení</th><th>Význam</th></tr></thead><tbody><tr><td><code>where T : class</code></td><td><code>T</code> musí být referenční typ</td></tr><tr><td><code>where T : struct</code></td><td><code>T</code> musí být hodnotový typ, který nemůže být <code>null</code></td></tr><tr><td><code>where T : new()</code></td><td><code>T</code> musí mít veřejný bezparametrický konstruktor</td></tr><tr><td><code>where T : Zvire</code></td><td><code>T</code> musí být třída <code>Zvire</code> nebo její potomek</td></tr><tr><td><code>where T : IComparable&#x3C;T></code></td><td><code>T</code> musí implementovat dané rozhraní</td></tr><tr><td><code>where T : notnull</code></td><td><code>T</code> nesmí být typ povolující <code>null</code></td></tr></tbody></table>
+<table><thead><tr><th width="270">Omezení</th><th>Význam</th></tr></thead><tbody><tr><td><code>where T : class</code></td><td><code>T</code> musí být referenční typ</td></tr><tr><td><code>where T : struct</code></td><td><code>T</code> musí být hodnotový typ, který nemůže být <code>null</code></td></tr><tr><td><code>where T : new()</code></td><td><code>T</code> musí mít veřejný bezparametrický konstruktor</td></tr><tr><td><code>where T : Animal</code></td><td><code>T</code> musí být třída <code>Animal</code> nebo její potomek</td></tr><tr><td><code>where T : IComparable&#x3C;T></code></td><td><code>T</code> musí implementovat dané rozhraní</td></tr><tr><td><code>where T : notnull</code></td><td><code>T</code> nesmí být typ povolující <code>null</code></td></tr></tbody></table>
 
 ```csharp
 // class a struct: omezení na druh typu
-static void Vypis<T>(T hodnota) where T : class
+static void Print<T>(T value) where T : class
 {
-    Console.WriteLine(hodnota?.ToString() ?? "null");   // T může být null
+    Console.WriteLine(value?.ToString() ?? "null");   // T může být null
 }
 
-static T? ZiskejNebo<T>(T? hodnota, T vychozi) where T : struct
+static T? GetOrDefault<T>(T? value, T defaultValue) where T : struct
 {
-    return hodnota ?? vychozi;      // T? je Nullable<T>, dává smysl jen u struktur
+    return value ?? defaultValue;      // T? je Nullable<T>, dává smysl jen u struktur
 }
 
 // new(): můžeme vytvořit instanci pomocí new T()
-static T VytvorNovy<T>() where T : new()
+static T CreateNew<T>() where T : new()
 {
     return new T();
 }
 
 // omezení na třídu: můžeme volat její členy
-static void Predstav<T>(T zvire) where T : Zvire
+static void Introduce<T>(T animal) where T : Animal
 {
-    Console.WriteLine(zvire.Jmeno);
+    Console.WriteLine(animal.Name);
 }
 
 // více omezení najednou, oddělených čárkou; new() musí být poslední
-static T Vytvor<T>() where T : Zvire, IComparable<T>, new()
+static T Create<T>() where T : Animal, IComparable<T>, new()
 {
     return new T();
 }
 
-var seznam = VytvorNovy<List<int>>();        // List<int> má bezparametrický konstruktor
-Console.WriteLine(ZiskejNebo<int>(null, 5));   // 5
+var list = CreateNew<List<int>>();        // List<int> má bezparametrický konstruktor
+Console.WriteLine(GetOrDefault<int>(null, 5));   // 5
 ```
 
 Omezení `class` a `struct` se hodí tehdy, když se kód liší u referenčních a hodnotových typů, například práce s `null`. Omezení `new()` použijeme, když generická metoda nebo třída potřebuje sama vytvářet instance. Omezení na třídu nebo rozhraní je nejběžnější, protože právě ono kompilátoru prozradí, které členy může kód na `T` volat. Parametrů s omezeními může být více, každý má vlastní klauzuli `where`. Další omezení najdeme v [dokumentaci](https://learn.microsoft.com/cs-cz/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters).
 
 ### Variance generických typů (in, out)
 
-**Variance** určuje, zda lze generický typ s odvozeným argumentem použít tam, kde se očekává typ s obecnějším argumentem. Parametr označený **`out`** (kovariance) se smí v rozhraní jen vracet, a proto lze `IEnumerable<Pes>` použít jako `IEnumerable<Zvire>`. Parametr označený **`in`** (kontravariance) se smí jen přijímat, takže lze `Action<Zvire>` použít jako `Action<Pes>`.
+**Variance** určuje, zda lze generický typ s odvozeným argumentem použít tam, kde se očekává typ s obecnějším argumentem. Parametr označený **`out`** (kovariance) se smí v rozhraní jen vracet, a proto lze `IEnumerable<Dog>` použít jako `IEnumerable<Animal>`. Parametr označený **`in`** (kontravariance) se smí jen přijímat, takže lze `Action<Animal>` použít jako `Action<Dog>`.
 
 ```csharp
-IEnumerable<Pes> psi = new List<Pes>();
-IEnumerable<Zvire> zvirata = psi;     // kovariance, platí díky out T
+IEnumerable<Dog> dogs = new List<Dog>();
+IEnumerable<Animal> animals = dogs;     // kovariance, platí díky out T
 
-Action<Zvire> akce = z => Console.WriteLine(z);
-Action<Pes> akcePsa = akce;           // kontravariance, platí díky in T
+Action<Animal> action = z => Console.WriteLine(z);
+Action<Dog> dogAction = action;           // kontravariance, platí díky in T
 ```
 
 Třída `List<T>` variance nepodporuje, protože T se u ní vrací i přijímá. Variance je pokročilé téma, jehož důsledky uvidíme spíš při čtení cizího kódu než při psaní vlastního.

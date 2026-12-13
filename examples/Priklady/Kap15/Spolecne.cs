@@ -2,7 +2,7 @@
 // LINQ ukázky v kapitole navazují na stejný seznam studentů.
 namespace Kap15;
 
-record Student(string Jmeno, int Vek, double Prumer);
+record Student(string Name, int Age, double Average);
 
 static class Data
 {

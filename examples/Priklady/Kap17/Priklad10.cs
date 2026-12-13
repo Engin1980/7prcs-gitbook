@@ -14,14 +14,14 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static long NarocnyVypocet()
+        static long HeavyComputation()
         {
-            long soucet = 0;
-            for (int i = 0; i < 500_000_000; i++) soucet += i;
-            return soucet;
+            long sum = 0;
+            for (int i = 0; i < 500_000_000; i++) sum += i;
+            return sum;
         }
 
-        long vysledek = await Task.Run(() => NarocnyVypocet());
-        Console.WriteLine(vysledek);
+        long result = await Task.Run(() => HeavyComputation());
+        Console.WriteLine(result);
     }
 }

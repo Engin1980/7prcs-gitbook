@@ -9,12 +9,12 @@ using System.Runtime.CompilerServices;
 namespace Kap04.Priklad19;
 
 [Flags]
-enum Prava
+enum Permissions
 {
-    Zadna = 0,
-    Cteni = 1,
-    Zapis = 2,
-    Spusteni = 4
+    None = 0,
+    Read = 1,
+    Write = 2,
+    StartedAt = 4
 }
 
 public static class Priklad
@@ -23,10 +23,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Prava p = Prava.Cteni | Prava.Zapis;
-        Console.WriteLine(p);                         // Cteni, Zapis
-        Console.WriteLine(p.HasFlag(Prava.Zapis));    // True
-        p &= ~Prava.Zapis;                            // odebrání příznaku
-        Console.WriteLine(p);                         // Cteni
+        Permissions p = Permissions.Read | Permissions.Write;
+        Console.WriteLine(p);                         // Read, Write
+        Console.WriteLine(p.HasFlag(Permissions.Write));    // True
+        p &= ~Permissions.Write;                            // odebrání příznaku
+        Console.WriteLine(p);                         // Read
     }
 }

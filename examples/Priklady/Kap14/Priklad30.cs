@@ -8,10 +8,10 @@ using System.Runtime.CompilerServices;
 
 namespace Kap14.Priklad30;
 
-class Osoba(string jmeno, int vek)
+class Person(string name, int age)
 {
-    public string Jmeno { get; } = jmeno;
-    public int Vek => vek;
+    public string Name { get; } = name;
+    public int Age => age;
 }
 
 public static class Priklad

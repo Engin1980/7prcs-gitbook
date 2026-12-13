@@ -14,10 +14,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string jmeno = "Eva";
+        string name = "Eva";
         string json = $$"""
             {
-                "jmeno": "{{jmeno}}",
+                "name": "{{name}}",
                 "aktivni": true
             }
             """;

@@ -14,15 +14,15 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int[] teploty = new int[5];                  // pět nul
-        int[] cisla = { 3, 1, 4, 1, 5 };             // inicializace hodnotami
+        int[] temperatures = new int[5];                  // pět nul
+        int[] numbers = { 3, 1, 4, 1, 5 };             // inicializace hodnotami
 
-        cisla[0] = 10;
-        Console.WriteLine(cisla.Length);             // 5
-        Console.WriteLine(cisla[^1]);                // 5, poslední prvek
+        numbers[0] = 10;
+        Console.WriteLine(numbers.Length);             // 5
+        Console.WriteLine(numbers[^1]);                // 5, poslední prvek
 
-        Array.Sort(cisla);
-        Console.WriteLine(string.Join(",", cisla));  // 1,1,4,5,10
-        // cisla[5] = 0;   // IndexOutOfRangeException
+        Array.Sort(numbers);
+        Console.WriteLine(string.Join(",", numbers));  // 1,1,4,5,10
+        // numbers[5] = 0;   // IndexOutOfRangeException
     }
 }

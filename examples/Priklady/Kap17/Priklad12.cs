@@ -14,7 +14,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static async IAsyncEnumerable<int> GenerujAsync()
+        static async IAsyncEnumerable<int> GenerateAsync()
         {
             for (int i = 1; i <= 3; i++)
             {
@@ -23,9 +23,9 @@ public static class Priklad
             }
         }
 
-        await foreach (int cislo in GenerujAsync())
+        await foreach (int number in GenerateAsync())
         {
-            Console.WriteLine(cislo);   // 1, 2, 3 s odstupem 300 ms
+            Console.WriteLine(number);   // 1, 2, 3 s odstupem 300 ms
         }
     }
 }

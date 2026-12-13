@@ -14,20 +14,20 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static void Zdvojnasob(ref int x) => x *= 2;
+        static void DoubleIt(ref int x) => x *= 2;
 
-        static bool ZkusDelit(int a, int b, out int vysledek)
+        static bool TryDivide(int a, int b, out int result)
         {
-            if (b == 0) { vysledek = 0; return false; }
-            vysledek = a / b;
+            if (b == 0) { result = 0; return false; }
+            result = a / b;
             return true;
         }
 
         int n = 5;
-        Zdvojnasob(ref n);
+        DoubleIt(ref n);
         Console.WriteLine(n);                       // 10
 
-        if (ZkusDelit(10, 2, out int podil))
-            Console.WriteLine(podil);               // 5
+        if (TryDivide(10, 2, out int quotient))
+            Console.WriteLine(quotient);               // 5
     }
 }

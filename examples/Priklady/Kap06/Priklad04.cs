@@ -5,7 +5,7 @@ using System.Text;
 using System.Diagnostics;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
-using Kap06.Priklad01;   // Osoba z dřívější ukázky
+using Kap06.Priklad01;   // Person z dřívější ukázky
 
 namespace Kap06.Priklad04;
 
@@ -15,15 +15,15 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var a = new Osoba { Jmeno = "Eva", Vek = 31 };   // objekt z předchozí ukázky (po změně na 31)
+        var a = new Person { Name = "Eva", Age = 31 };   // objekt z předchozí ukázky (po změně na 31)
 
-        static void Zestarni(Osoba o)
+        static void AgeUp(Person o)
         {
-            o.Vek++;                          // změna objektu se projeví venku
-            o = new Osoba { Vek = 99 };       // změna lokálního odkazu se nepromítne
+            o.Age++;                          // změna objektu se projeví venku
+            o = new Person { Age = 99 };       // změna lokálního odkazu se nepromítne
         }
 
-        Zestarni(a);
-        Console.WriteLine(a.Vek);   // 32
+        AgeUp(a);
+        Console.WriteLine(a.Age);   // 32
     }
 }

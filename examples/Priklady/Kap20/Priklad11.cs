@@ -9,29 +9,29 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var akce = new List<Action>();
+        var action = new List<Action>();
 
         for (int i = 0; i < 3; i++)
         {
-            akce.Add(() => Console.Write(i + " "));
+            action.Add(() => Console.Write(i + " "));
         }
-        foreach (var a in akce) a();     // 3 3 3
+        foreach (var a in action) a();     // 3 3 3
         Console.WriteLine();
 
-        akce.Clear();
+        action.Clear();
         for (int i = 0; i < 3; i++)
         {
-            int kopie = i;               // nová proměnná pro každý průchod
-            akce.Add(() => Console.Write(kopie + " "));
+            int copy = i;               // nová proměnná pro každý průchod
+            action.Add(() => Console.Write(copy + " "));
         }
-        foreach (var a in akce) a();     // 0 1 2
+        foreach (var a in action) a();     // 0 1 2
         Console.WriteLine();
 
-        akce.Clear();
+        action.Clear();
         foreach (var c in new[] { 10, 20, 30 })
         {
-            akce.Add(() => Console.Write(c + " "));
+            action.Add(() => Console.Write(c + " "));
         }
-        foreach (var a in akce) a();     // 10 20 30
+        foreach (var a in action) a();     // 10 20 30
     }
 }

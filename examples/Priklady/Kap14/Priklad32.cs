@@ -16,8 +16,8 @@ public static class Priklad
     {
         File.WriteAllText("data.txt", "první řádek");
 
-        using var soubor = new StreamReader("data.txt");
-        Console.WriteLine(soubor.ReadLine());
+        using var file = new StreamReader("data.txt");
+        Console.WriteLine(file.ReadLine());
         // soubor se uvolní na konci metody
     }
 }

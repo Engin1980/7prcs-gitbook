@@ -8,10 +8,10 @@ using System.Runtime.CompilerServices;
 
 namespace Kap07.Priklad01;
 
-public record Osoba
+public record Person
 {
-    public string Jmeno { get; init; } = "";
-    public int Vek { get; init; }
+    public string Name { get; init; } = "";
+    public int Age { get; init; }
 }
 
 public static class Priklad
@@ -20,11 +20,11 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var a = new Osoba { Jmeno = "Eva", Vek = 30 };
-        var b = new Osoba { Jmeno = "Eva", Vek = 30 };
+        var a = new Person { Name = "Eva", Age = 30 };
+        var b = new Person { Name = "Eva", Age = 30 };
 
         Console.WriteLine(a == b);                 // True, rovnost podle hodnot
         Console.WriteLine(ReferenceEquals(a, b));  // False, jde o dva objekty
-        Console.WriteLine(a);                      // Osoba { Jmeno = Eva, Vek = 30 }
+        Console.WriteLine(a);                      // Person { Name = Eva, Age = 30 }
     }
 }

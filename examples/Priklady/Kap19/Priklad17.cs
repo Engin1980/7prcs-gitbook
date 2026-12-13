@@ -14,10 +14,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        using var sledovac = new FileSystemWatcher("data", "*.txt");
-        sledovac.Created += (s, e) => Console.WriteLine($"Nový soubor: {e.Name}");
-        sledovac.Changed += (s, e) => Console.WriteLine($"Změněn: {e.Name}");
-        sledovac.EnableRaisingEvents = true;
+        using var watcher = new FileSystemWatcher("data", "*.txt");
+        watcher.Created += (s, e) => Console.WriteLine($"Nový soubor: {e.Name}");
+        watcher.Changed += (s, e) => Console.WriteLine($"Změněn: {e.Name}");
+        watcher.EnableRaisingEvents = true;
 
         Console.ReadLine();    // program běží, dokud nestiskneme Enter
     }

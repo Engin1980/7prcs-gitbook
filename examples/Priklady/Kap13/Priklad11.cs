@@ -16,7 +16,7 @@ public static class Priklad
     {
         File.WriteAllText("data.txt", "první řádek");
 
-        using var soubor = new StreamReader("data.txt");   // soubor se uzavře i při výjimce
-        string? radek = soubor.ReadLine();
+        using var file = new StreamReader("data.txt");   // soubor se uzavře i při výjimce
+        string? line = file.ReadLine();
     }
 }

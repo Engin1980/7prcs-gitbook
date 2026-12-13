@@ -15,9 +15,9 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var ucet = new Ucet("Eva", 1000m);
-        ucet.Vloz(250m);   // z předchozí ukázky
+        var account = new Account("Eva", 1000m);
+        account.Deposit(250m);   // z předchozí ukázky
 
-        Console.WriteLine(ucet);   // Eva: 1250 Kč
+        Console.WriteLine(account);   // Eva: 1250 Kč
     }
 }

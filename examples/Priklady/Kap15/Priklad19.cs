@@ -14,10 +14,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var cisla = new List<int> { 1, 2, 3 };
+        var numbers = new List<int> { 1, 2, 3 };
 
-        var snimek = cisla.Where(c => c > 1).ToList();   // vyhodnoceno hned
-        cisla.Add(20);
-        Console.WriteLine(snimek.Count);                 // beze změny
+        var snapshot = numbers.Where(c => c > 1).ToList();   // vyhodnoceno hned
+        numbers.Add(20);
+        Console.WriteLine(snapshot.Count);                 // beze změny
     }
 }

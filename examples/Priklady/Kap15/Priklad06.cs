@@ -14,23 +14,23 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var vek = new Dictionary<string, int>
+        var age = new Dictionary<string, int>
         {
             ["Eva"] = 30,
             ["Jan"] = 25
         };
 
-        vek["Petr"] = 41;                       // přidání nebo přepsání
-        Console.WriteLine(vek["Eva"]);          // 30
+        age["Petr"] = 41;                       // přidání nebo přepsání
+        Console.WriteLine(age["Eva"]);          // 30
 
-        if (vek.TryGetValue("Anna", out int hodnota))
-            Console.WriteLine(hodnota);
+        if (age.TryGetValue("Anna", out int value))
+            Console.WriteLine(value);
         else
             Console.WriteLine("Anna není ve slovníku.");
 
-        foreach (KeyValuePair<string, int> dvojice in vek)
+        foreach (KeyValuePair<string, int> pair in age)
         {
-            Console.WriteLine($"{dvojice.Key}: {dvojice.Value}");
+            Console.WriteLine($"{pair.Key}: {pair.Value}");
         }
     }
 }

@@ -8,15 +8,15 @@ using System.Runtime.CompilerServices;
 
 namespace Kap10.Priklad07;
 
-class Osoba
+class Person
 {
-    public string Jmeno { get; }
+    public string Name { get; }
 
-    public Osoba() : this("Neznámý") { }          // řetězení konstruktorů
-    public Osoba(string jmeno) { Jmeno = jmeno; }
+    public Person() : this("Neznámý") { }          // řetězení konstruktorů
+    public Person(string name) { Name = name; }
 }
 
-sealed class Student : Osoba { }
+sealed class Student : Person { }
 
 public static class Priklad
 {

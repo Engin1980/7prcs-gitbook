@@ -8,18 +8,18 @@ using System.Runtime.CompilerServices;
 
 namespace Kap04.Priklad17;
 
-class Bod
+class Point
 {
     public int X { get; }
     public int Y { get; }
 
-    public Bod(int x, int y)
+    public Point(int x, int y)
     {
         X = x;
         Y = y;
     }
 
-    public Bod PosunoutX(int dx) => new Bod(X + dx, Y);   // vrací nový objekt
+    public Point ShiftX(int dx) => new Point(X + dx, Y);   // vrací nový objekt
 }
 
 public static class Priklad

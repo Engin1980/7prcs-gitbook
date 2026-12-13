@@ -14,10 +14,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var datum = new DateTime(2025, 1, 31);
+        var date = new DateTime(2025, 1, 31);
 
-        Console.WriteLine(datum.AddDays(7));      // 7.2.2025
-        Console.WriteLine(datum.AddMonths(1));    // 28.2.2025, nejbližší platný den
-        Console.WriteLine(datum.AddYears(-1));    // 31.1.2024
+        Console.WriteLine(date.AddDays(7));      // 7.2.2025
+        Console.WriteLine(date.AddMonths(1));    // 28.2.2025, nejbližší platný den
+        Console.WriteLine(date.AddYears(-1));    // 31.1.2024
     }
 }

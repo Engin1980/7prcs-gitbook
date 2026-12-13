@@ -2,7 +2,7 @@
 
 > Rozšiřující část je nepovinná a slouží pouze jako další informační zdroj pro studenty.
 
-Tato část navazuje na [základní část](./) a není nezbytným minimem. Ukážeme si moderní zápis kolekcí, rozdíl mezi `IEnumerable` a `IQueryable`, odložené vyhodnocení LINQ dotazů a další užitečné operace, například seskupování, spojování a ploché mapování. Ukázky používají `studenti` ze základní části a předpokládají `using System.Linq;`.
+Tato část navazuje na [základní část](./) a není nezbytným minimem. Ukážeme si moderní zápis kolekcí, rozdíl mezi `IEnumerable` a `IQueryable`, odložené vyhodnocení LINQ dotazů a další užitečné operace, například seskupování, spojování a ploché mapování. Ukázky používají `students` ze základní části a předpokládají `using System.Linq;`.
 
 ## Inicializace kolekcí a collection expressions
 
@@ -11,9 +11,9 @@ Tato část navazuje na [základní část](./) a není nezbytným minimem. Uká
 ```csharp
 int[] a = [1, 2, 3];
 List<int> b = [4, 5];
-List<int> spojene = [..a, ..b, 6];     // 1, 2, 3, 4, 5, 6
+List<int> joined = [..a, ..b, 6];     // 1, 2, 3, 4, 5, 6
 
-Console.WriteLine(string.Join(",", spojene));
+Console.WriteLine(string.Join(",", joined));
 ```
 
 Pokud je typ znám z kontextu (levá strana), zápis je velmi stručný. Prázdnou kolekci zapíšeme jako `[]`.
@@ -31,11 +31,11 @@ Zápis dotazů je u obou stejný, a proto je důležité vědět, o který typ j
 LINQ dotazy se standardně **nevyhodnocují v okamžiku zápisu**, ale až když výsledek skutečně potřebujeme, tedy při procházení nebo volání metody jako `ToList`. Tomu se říká **odložené vyhodnocení** (_deferred execution_). Dotaz je jen předpis a vykoná se pokaždé znovu.
 
 ```csharp
-var cisla = new List<int> { 1, 2, 3 };
-var vetsi = cisla.Where(c => c > 1);     // zatím se nic nevyhodnotilo
+var numbers = new List<int> { 1, 2, 3 };
+var greater = numbers.Where(c => c > 1);     // zatím se nic nevyhodnotilo
 
-cisla.Add(10);                           // změníme zdroj
-Console.WriteLine(string.Join(",", vetsi));   // 2,3,10, dotaz se vyhodnotil až teď
+numbers.Add(10);                           // změníme zdroj
+Console.WriteLine(string.Join(",", greater));   // 2,3,10, dotaz se vyhodnotil až teď
 ```
 
 Výsledek obsahuje i prvek přidaný po zápisu dotazu, protože dotaz se spustil teprve při výpisu. Pokud je dotaz náročný a výsledek potřebujeme opakovaně, je lepší jej uložit.
@@ -45,9 +45,9 @@ Výsledek obsahuje i prvek přidaný po zápisu dotazu, protože dotaz se spusti
 Metody **`ToList`**, **`ToArray`**, **`ToDictionary`** a agregační metody (`Count`, `Sum`…) dotaz vyhodnotí **ihned** a vrátí hotový výsledek. Takový výsledek se už při změně zdroje nemění.
 
 ```csharp
-var snimek = cisla.Where(c => c > 1).ToList();   // vyhodnoceno hned
-cisla.Add(20);
-Console.WriteLine(snimek.Count);                 // beze změny
+var snapshot = numbers.Where(c => c > 1).ToList();   // vyhodnoceno hned
+numbers.Add(20);
+Console.WriteLine(snapshot.Count);                 // beze změny
 ```
 
 Okamžité vyhodnocení použijeme, když potřebujeme zafixovat stav, nebo abychom se vyhnuli opakovanému provádění náročného dotazu.
@@ -59,10 +59,10 @@ Okamžité vyhodnocení použijeme, když potřebujeme zafixovat stav, nebo abyc
 Metoda **`GroupBy`** rozdělí prvky do skupin podle klíče. Každá skupina má vlastnost `Key` a lze ji procházet.
 
 ```csharp
-var podleVeku = studenti.GroupBy(s => s.Vek);
-foreach (var skupina in podleVeku)
+var byAge = students.GroupBy(s => s.Age);
+foreach (var ageGroup in byAge)
 {
-    Console.WriteLine($"{skupina.Key}: {string.Join(", ", skupina.Select(s => s.Jmeno))}");
+    Console.WriteLine($"{ageGroup.Key}: {string.Join(", ", ageGroup.Select(s => s.Name))}");
 }
 // 20: Eva, Anna
 // 22: Jan
@@ -72,15 +72,15 @@ foreach (var skupina in podleVeku)
 Metoda **`Join`** spojí dvě kolekce podle shodných klíčů, podobně jako SQL `JOIN`.
 
 ```csharp
-var predmety = new[] { ("Eva", "Matematika"), ("Jan", "Fyzika") };
+var subjects = new[] { ("Eva", "Matematika"), ("Jan", "Fyzika") };
 
-var spojeni = studenti.Join(
-    predmety,
-    s => s.Jmeno,                 // klíč z první kolekce
+var connection = students.Join(
+    subjects,
+    s => s.Name,                 // klíč z první kolekce
     p => p.Item1,                 // klíč z druhé kolekce
-    (s, p) => $"{s.Jmeno}: {p.Item2}");
+    (s, p) => $"{s.Name}: {p.Item2}");
 
-Console.WriteLine(string.Join("; ", spojeni));   // Eva: Matematika; Jan: Fyzika
+Console.WriteLine(string.Join("; ", connection));   // Eva: Matematika; Jan: Fyzika
 ```
 
 ### Any, All a Contains
@@ -88,9 +88,9 @@ Console.WriteLine(string.Join("; ", spojeni));   // Eva: Matematika; Jan: Fyzika
 Metody **`Any`** (existuje alespoň jeden), **`All`** (splňují všechny) a **`Contains`** (obsahuje prvek) vrací `bool` a hodí se pro kontroly bez ručního cyklu.
 
 ```csharp
-Console.WriteLine(studenti.Any(s => s.Prumer < 1.2));    // True
-Console.WriteLine(studenti.All(s => s.Vek >= 20));       // True
-Console.WriteLine(studenti.Any());                       // True, kolekce není prázdná
+Console.WriteLine(students.Any(s => s.Average < 1.2));    // True
+Console.WriteLine(students.All(s => s.Age >= 20));       // True
+Console.WriteLine(students.Any());                       // True, kolekce není prázdná
 ```
 
 Zápis `Any()` je pro kontrolu neprázdné kolekce lepší než `Count() > 0`, protože se ukončí po prvním nalezeném prvku.
@@ -100,14 +100,14 @@ Zápis `Any()` je pro kontrolu neprázdné kolekce lepší než `Count() > 0`, p
 **`SelectMany`** projde každý prvek, získá z něj kolekci a výsledky „zploští“ do jedné posloupnosti. Použijeme ji u vnořených kolekcí.
 
 ```csharp
-var tridy = new List<List<string>>
+var classes = new List<List<string>>
 {
     new() { "Eva", "Jan" },
     new() { "Petr" }
 };
 
-var vsichni = tridy.SelectMany(t => t);
-Console.WriteLine(string.Join(", ", vsichni));   // Eva, Jan, Petr
+var everyone = classes.SelectMany(t => t);
+Console.WriteLine(string.Join(", ", everyone));   // Eva, Jan, Petr
 ```
 
 Kdybychom použili `Select`, dostali bychom seznam seznamů, zatímco `SelectMany` vrací jednu plochou posloupnost.
@@ -117,11 +117,11 @@ Kdybychom použili `Select`, dostali bychom seznam seznamů, zatímco `SelectMan
 **`Distinct`** odstraní duplicitní prvky. **`DistinctBy`** je odstraní podle zadaného klíče a ponechá první prvek s daným klíčem.
 
 ```csharp
-var cisla2 = new[] { 1, 2, 2, 3, 3, 3 };
-Console.WriteLine(string.Join(",", cisla2.Distinct()));       // 1,2,3
+var numbers2 = new[] { 1, 2, 2, 3, 3, 3 };
+Console.WriteLine(string.Join(",", numbers2.Distinct()));       // 1,2,3
 
-var jedenZKazdeho = studenti.DistinctBy(s => s.Vek);
-Console.WriteLine(jedenZKazdeho.Count());                     // 3
+var oneOfEach = students.DistinctBy(s => s.Age);
+Console.WriteLine(oneOfEach.Count());                     // 3
 ```
 
 ### ThenBy a vícenásobné řazení
@@ -129,12 +129,12 @@ Console.WriteLine(jedenZKazdeho.Count());                     // 3
 Prvním kritériem řazení je `OrderBy`, další kritéria přidává **`ThenBy`** (a `ThenByDescending`). Pokud bychom místo toho opět použili `OrderBy`, předchozí řazení by se přepsalo.
 
 ```csharp
-var serazeni = studenti
-    .OrderBy(s => s.Vek)
-    .ThenByDescending(s => s.Prumer)
-    .Select(s => s.Jmeno);
+var sorted = students
+    .OrderBy(s => s.Age)
+    .ThenByDescending(s => s.Average)
+    .Select(s => s.Name);
 
-Console.WriteLine(string.Join(", ", serazeni));   // Eva, Anna, Petr, Jan
+Console.WriteLine(string.Join(", ", sorted));   // Eva, Anna, Petr, Jan
 ```
 
 ## Anonymní typy
@@ -142,10 +142,10 @@ Console.WriteLine(string.Join(", ", serazeni));   // Eva, Anna, Petr, Jan
 **Anonymní typ** je typ bez názvu, který vytvoříme zápisem `new { ... }` a který kompilátor odvodí z uvedených vlastností. Používá se v dotazech, které vybírají jen některé vlastnosti, a odkazujeme se na něj pomocí `var`.
 
 ```csharp
-var vyber = studenti.Select(s => new { s.Jmeno, Dospely = s.Vek >= 21 });
-foreach (var v in vyber)
+var selection = students.Select(s => new { s.Name, Adult = s.Age >= 21 });
+foreach (var v in selection)
 {
-    Console.WriteLine($"{v.Jmeno}: {v.Dospely}");
+    Console.WriteLine($"{v.Name}: {v.Adult}");
 }
 ```
 

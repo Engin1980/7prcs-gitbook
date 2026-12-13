@@ -14,7 +14,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string cesta = @"C:\Data\soubor.txt";
+        string path = @"C:\Data\soubor.txt";
 
         string json = """
             {

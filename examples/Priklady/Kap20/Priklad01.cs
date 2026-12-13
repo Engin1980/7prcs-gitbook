@@ -9,8 +9,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        Func<int, int> zdvojnasob = x => x * 2;
+        Func<int, int> doubleIt = x => x * 2;
 
-        Console.WriteLine(zdvojnasob(5));   // 10
+        Console.WriteLine(doubleIt(5));   // 10
     }
 }

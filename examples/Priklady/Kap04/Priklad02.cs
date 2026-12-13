@@ -14,10 +14,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int pocet;                  // deklarace
-        pocet = 3;                  // inicializace
-        double cena = 12.5;         // deklarace s inicializací
-        var jmeno = "Eva";          // typ string odvozen z hodnoty
+        int count;                  // deklarace
+        count = 3;                  // inicializace
+        double price = 12.5;         // deklarace s inicializací
+        var name = "Eva";          // typ string odvozen z hodnoty
         int x = 1, y = 2;           // více proměnných najednou
         // var neznamy;             // chyba kompilace, typ nelze odvodit
     }

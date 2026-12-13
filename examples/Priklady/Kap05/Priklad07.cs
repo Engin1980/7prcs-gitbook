@@ -14,9 +14,9 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        int[] cisla = { 1, 2, 3, 4, 5 };
-        Span<int> vyrez = cisla.AsSpan(1, 3);   // pohled na prvky 2, 3, 4
-        vyrez[0] = 20;
-        Console.WriteLine(cisla[1]);            // 20, Span nekopíruje data
+        int[] numbers = { 1, 2, 3, 4, 5 };
+        Span<int> slice = numbers.AsSpan(1, 3);   // pohled na prvky 2, 3, 4
+        slice[0] = 20;
+        Console.WriteLine(numbers[1]);            // 20, Span nekopíruje data
     }
 }

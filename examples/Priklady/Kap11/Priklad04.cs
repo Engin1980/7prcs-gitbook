@@ -8,14 +8,14 @@ using System.Runtime.CompilerServices;
 
 namespace Kap11.Priklad04;
 
-interface IPlaticiNaVysku { void Leti(); }
+interface IFlyer { void Fly(); }
 
-interface IVyrobce { string Znacka { get; } }
+interface IManufacturer { string Brand { get; } }
 
-class Dron : IPlaticiNaVysku, IVyrobce
+class Drone : IFlyer, IManufacturer
 {
-    public string Znacka => "DJI";
-    public void Leti() => Console.WriteLine("Dron letí.");
+    public string Brand => "DJI";
+    public void Fly() => Console.WriteLine("Dron letí.");
 }
 
 public static class Priklad

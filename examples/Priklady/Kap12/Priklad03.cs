@@ -8,11 +8,11 @@ using System.Runtime.CompilerServices;
 
 namespace Kap12.Priklad03;
 
-class Kalkulacka
+class Calculator
 {
-    public int Secti(int a, int b) => a + b;
-    public double Secti(double a, double b) => a + b;
-    public int Secti(int a, int b, int c) => a + b + c;
+    public int AddUp(int a, int b) => a + b;
+    public double AddUp(double a, double b) => a + b;
+    public int AddUp(int a, int b, int c) => a + b + c;
 }
 
 public static class Priklad
@@ -21,9 +21,9 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var k = new Kalkulacka();
-        Console.WriteLine(k.Secti(1, 2));        // 3, vybrána verze s int
-        Console.WriteLine(k.Secti(1.5, 2.5));    // 4, verze s double
-        Console.WriteLine(k.Secti(1, 2, 3));     // 6, verze se třemi parametry
+        var k = new Calculator();
+        Console.WriteLine(k.AddUp(1, 2));        // 3, vybrána verze s int
+        Console.WriteLine(k.AddUp(1.5, 2.5));    // 4, verze s double
+        Console.WriteLine(k.AddUp(1, 2, 3));     // 6, verze se třemi parametry
     }
 }

@@ -8,10 +8,10 @@ using System.Runtime.CompilerServices;
 
 namespace Kap06.Priklad08;
 
-class Adresa
+class Address
 {
-    public string Ulice { get; init; } = "";
-    public string Mesto { get; init; } = "";
+    public string Street { get; init; } = "";
+    public string City { get; init; } = "";
 }
 
 public static class Priklad
@@ -20,7 +20,7 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        var a = new Adresa { Ulice = "Hlavní 1", Mesto = "Ostrava" };
-        // a.Mesto = "Praha";   // chyba kompilace, hodnotu nelze po vytvoření změnit
+        var a = new Address { Street = "Hlavní 1", City = "Ostrava" };
+        // a.City = "Praha";   // chyba kompilace, hodnotu nelze po vytvoření změnit
     }
 }

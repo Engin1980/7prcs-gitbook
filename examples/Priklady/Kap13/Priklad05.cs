@@ -8,26 +8,26 @@ using System.Runtime.CompilerServices;
 
 namespace Kap13.Priklad05;
 
-class NedostatekProstredkuException : Exception
+class InsufficientFundsException : Exception
 {
-    public decimal Chybi { get; }
+    public decimal Missing { get; }
 
-    public NedostatekProstredkuException(decimal chybi)
-        : base($"Na účtu chybí {chybi} Kč.")
+    public InsufficientFundsException(decimal missing)
+        : base($"Na účtu chybí {missing} Kč.")
     {
-        Chybi = chybi;
+        Missing = missing;
     }
 }
 
-class Ucet
+class Account
 {
-    public decimal Zustatek { get; private set; } = 500;
+    public decimal Balance { get; private set; } = 500;
 
-    public void Vyber(decimal castka)
+    public void Withdraw(decimal amount)
     {
-        if (castka > Zustatek)
-            throw new NedostatekProstredkuException(castka - Zustatek);
-        Zustatek -= castka;
+        if (amount > Balance)
+            throw new InsufficientFundsException(amount - Balance);
+        Balance -= amount;
     }
 }
 
@@ -39,9 +39,9 @@ public static class Priklad
     {
         try
         {
-            new Ucet().Vyber(800);
+            new Account().Withdraw(800);
         }
-        catch (NedostatekProstredkuException ex)
+        catch (InsufficientFundsException ex)
         {
             Console.WriteLine(ex.Message);   // Na účtu chybí 300 Kč.
         }

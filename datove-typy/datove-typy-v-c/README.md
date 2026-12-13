@@ -19,13 +19,13 @@ int b = a;      // kopie hodnoty
 b = 10;
 Console.WriteLine(a);   // 5, proměnná a se nezměnila
 
-int[] pole1 = { 1, 2, 3 };
-int[] pole2 = pole1;    // kopie odkazu, ne dat
-pole2[0] = 99;
-Console.WriteLine(pole1[0]);   // 99, obě proměnné ukazují na stejné pole
+int[] array1 = { 1, 2, 3 };
+int[] array2 = array1;    // kopie odkazu, ne dat
+array2[0] = 99;
+Console.WriteLine(array1[0]);   // 99, obě proměnné ukazují na stejné pole
 ```
 
-V prvním případě změna `b` neovlivní `a`. Ve druhém případě jsou `pole1` i `pole2` dva odkazy na jediné pole, a proto se změna prvku projeví v obou. Tomuto rozdílu se podrobně věnují následující dvě kapitoly o hodnotových a referenčních typech.
+V prvním případě změna `b` neovlivní `a`. Ve druhém případě jsou `array1` i `array2` dva odkazy na jediné pole, a proto se změna prvku projeví v obou. Tomuto rozdílu se podrobně věnují následující dvě kapitoly o hodnotových a referenčních typech.
 
 ```mermaid
 flowchart LR
@@ -36,8 +36,8 @@ flowchart LR
     end
     subgraph R["Referenční typ"]
         direction TB
-        C["pole1 (odkaz)"] --> O["Objekt v paměti: 1, 2, 3"]
-        D["pole2 (odkaz)"] --> O
+        C["array1 (odkaz)"] --> O["Objekt v paměti: 1, 2, 3"]
+        D["array2 (odkaz)"] --> O
     end
 ```
 
@@ -54,15 +54,15 @@ Doporučujeme v nastavení VS změnit barvu, kterou se název typu zobrazuje v e
 **Deklarace** proměnné určuje její typ a název, **inicializace** jí přiřazuje první hodnotu. Obě operace lze spojit. Lokální proměnná musí být před použitím inicializována, jinak kompilátor ohlásí chybu. Typ proměnné může kompilátor odvodit z přiřazené hodnoty pomocí klíčového slova `var`, ale typ proměnné se přitom nemění: jde o stále stejně silně typovanou proměnnou.
 
 ```csharp
-int pocet;                  // deklarace
-pocet = 3;                  // inicializace
-double cena = 12.5;         // deklarace s inicializací
-var jmeno = "Eva";          // typ string odvozen z hodnoty
+int count;                  // deklarace
+count = 3;                  // inicializace
+double price = 12.5;         // deklarace s inicializací
+var name = "Eva";          // typ string odvozen z hodnoty
 int x = 1, y = 2;           // více proměnných najednou
 // var neznamy;             // chyba kompilace, typ nelze odvodit
 ```
 
-Klíčové slovo `var` používáme tam, kde je typ zřejmý z pravé strany přiřazení, například `var seznam = new List<string>();`. Pokud typ zřejmý není, je lepší jej uvést výslovně.
+Klíčové slovo `var` používáme tam, kde je typ zřejmý z pravé strany přiřazení, například `var list = new List<string>();`. Pokud typ zřejmý není, je lepší jej uvést výslovně.
 
 ## Základní datové typy
 
@@ -109,16 +109,16 @@ Typ **`char`** uchovává jeden znak v kódování UTF-16 (16 bitů). Literál z
 
 ### Datový typ enum
 
-**Výčtový typ** (`enum`) je sada pojmenovaných celočíselných konstant. Zlepšuje čitelnost a bezpečnost, protože místo čísla 2 zapíšeme `Den.Streda`.
+**Výčtový typ** (`enum`) je sada pojmenovaných celočíselných konstant. Zlepšuje čitelnost a bezpečnost, protože místo čísla 2 zapíšeme `Day.Wednesday`.
 
 ```csharp
-enum Den { Pondeli, Utery, Streda, Ctvrtek, Patek, Sobota, Nedele }
+enum Day { Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday }
 
-Den dnes = Den.Streda;
-Console.WriteLine(dnes);          // Streda
-Console.WriteLine((int)dnes);     // 2
+Day today = Day.Wednesday;
+Console.WriteLine(today);          // Wednesday
+Console.WriteLine((int)today);     // 2
 
-if (dnes == Den.Sobota || dnes == Den.Nedele)
+if (today == Day.Saturday || today == Day.Sunday)
 {
     Console.WriteLine("Víkend");
 }
@@ -131,17 +131,17 @@ Standardně se hodnoty číslují od nuly, ale lze je určit ručně.
 Pokud chceme číslování přizpůsobit, zapíšeme hodnotu za název. Další hodnoty bez zápisu pak pokračují od předchozí. Český týden začíná pondělím, proto je přirozené začít jedničkou:
 
 ```csharp
-enum Den { Pondeli = 1, Utery, Streda, Ctvrtek, Patek, Sobota, Nedele }
+enum Day { Monday = 1, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday }
 
-Den dnes = Den.Streda;
-Console.WriteLine(dnes);          // Streda
-Console.WriteLine((int)dnes);     // 3, Pondeli = 1, Utery = 2, Streda = 3
+Day today = Day.Wednesday;
+Console.WriteLine(today);          // Wednesday
+Console.WriteLine((int)today);     // 3, Monday = 1, Tuesday = 2, Wednesday = 3
 
-Den zCisla = (Den)5;
-Console.WriteLine(zCisla);        // Patek
+Day fromNumber = (Day)5;
+Console.WriteLine(fromNumber);        // Friday
 ```
 
-Název se vypisuje stále stejně, mění se jen číselná hodnota. Číslo `5` lze přetypovat zpět na `Den`, takže dostaneme `Patek`. Hodnoty nemusí jít po sobě ani být souvislé (`Maly = 10, Velky = 100`), jen musí být v rámci jednoho výčtu jednoznačné.
+Název se vypisuje stále stejně, mění se jen číselná hodnota. Číslo `5` lze přetypovat zpět na `Day`, takže dostaneme `Friday`. Hodnoty nemusí jít po sobě ani být souvislé (`Small = 10, Large = 100`), jen musí být v rámci jednoho výčtu jednoznačné.
 
 Pokud chceme, můžeme každé položce enum přiřadit vlastní číslo; čísla by však v rámci enum typu měla být unikátní.
 
@@ -150,9 +150,9 @@ Pokud chceme, můžeme každé položce enum přiřadit vlastní číslo; čísl
 Každý typ má omezený rozsah. Pokud výpočet přesáhne rozsah celočíselného typu, dojde k **přetečení** (_overflow_), které se standardně neohlásí a hodnota se „převine“ na opačný konec rozsahu. Proto je při práci s velkými čísly důležité zvolit dostatečně velký typ. Typy s desetinnou čárkou mají omezenou **přesnost**, tedy počet platných číslic, a chyby zaokrouhlení se mohou při opakovaných výpočtech sčítat.
 
 ```csharp
-int velke = int.MaxValue;
-velke++;
-Console.WriteLine(velke);   // -2147483648, přetečení bez ohlášení chyby
+int large = int.MaxValue;
+large++;
+Console.WriteLine(large);   // -2147483648, přetečení bez ohlášení chyby
 ```
 
 Způsob, jak si přetečení nechat ohlásit, je popsáno v [datove-typy-v-c-rozsireni.md](datove-typy-v-c-rozsireni.md "mention").
@@ -164,13 +164,13 @@ Způsob, jak si přetečení nechat ohlásit, je popsáno v [datove-typy-v-c-roz
 **Implicitní konverze** proběhne automaticky, pokud nemůže dojít ke ztrátě informace, například z `int` na `long` nebo z `int` na `double`. **Explicitní konverze** (přetypování, _cast_) je nutná tam, kde by ztráta nastat mohla, a zapisujeme ji typem v závorkách. Při převodu na menší typ se může hodnota zkrátit nebo se ztratí desetinná část.
 
 ```csharp
-int cele = 42;
-long dlouhe = cele;          // implicitní, bez ztráty
-double desetinne = cele;     // implicitní
+int whole = 42;
+long longValue = whole;          // implicitní, bez ztráty
+double fractional = whole;     // implicitní
 
 double pi = 3.99;
-int zkracene = (int)pi;      // explicitní, desetinná část se odřízne
-Console.WriteLine(zkracene); // 3
+int shortened = (int)pi;      // explicitní, desetinná část se odřízne
+Console.WriteLine(shortened); // 3
 
 // int chyba = pi;           // chyba kompilace, nutné přetypování
 ```
@@ -182,34 +182,34 @@ Přetypování `(int)3.99` číslo **nezaokrouhluje**, ale odřízne desetinnou 
 Vlastní typ, nejčastěji třída, se skládá z **členů**. Zapouzdření (_encapsulation_) znamená, že vnitřní data typu skrýváme a zpřístupňujeme je řízeným způsobem pomocí metod a vlastností. Tím chráníme objekt před nesprávným použitím a můžeme později změnit vnitřní implementaci beze změny kódu, který třídu používá. Na následujícím příkladu postupně vysvětlíme jednotlivé druhy členů.
 
 ```csharp
-class Ucet
+class Account
 {
-    private decimal zustatek;                    // pole
+    private decimal balance;                    // pole
 
-    public string Majitel { get; set; }          // vlastnost
+    public string Owner { get; set; }          // vlastnost
 
-    public Ucet(string majitel, decimal pocatek) // konstruktor
+    public Account(string owner, decimal initial) // konstruktor
     {
-        Majitel = majitel;
-        zustatek = pocatek;
+        Owner = owner;
+        balance = initial;
     }
 
-    public void Vloz(decimal castka)             // metoda
+    public void Deposit(decimal amount)             // metoda
     {
-        if (castka > 0) zustatek += castka;
+        if (amount > 0) balance += amount;
     }
 
-    public decimal Zustatek => zustatek;         // vlastnost jen pro čtení
+    public decimal Balance => balance;         // vlastnost jen pro čtení
 
     public override string ToString() {
-     return $"{Majitel}: {zustatek} Kč";
+     return $"{Owner}: {balance} Kč";
     }
 }
 ```
 
 ### Pole
 
-**Pole** (_field_) je proměnná deklarovaná přímo uvnitř třídy, která uchovává stav objektu. V našem příkladu je to `zustatek`. Pole obvykle deklarujeme jako `private`, takže zvenčí není dostupné a přístup k němu zajišťují vlastnosti a metody.
+**Pole** (_field_) je proměnná deklarovaná přímo uvnitř třídy, která uchovává stav objektu. V našem příkladu je to `balance`. Pole obvykle deklarujeme jako `private`, takže zvenčí není dostupné a přístup k němu zajišťují vlastnosti a metody.
 
 {% hint style="warning" %}
 Pozor na odlišení pojmů pole:
@@ -223,49 +223,49 @@ Pozor na odlišení pojmů pole:
 **Vlastnost** (_property_) je člen, který z vnějšku vypadá jako pole, ale uvnitř obsahuje kód pro čtení (`get`) a zápis (`set`). Ve světě Javy jim odpovídají dvojice metod `getX` a `setX`, v C# mají vlastní syntaxi. Zápis `{ get; set; }` je tzv. automatická vlastnost, u které kompilátor sám vytvoří skryté pole. Vlastnost lze doplnit o kontrolu hodnoty a lze také omezit přístup, například `{ get; private set; }`, nebo ji učinit pouze pro čtení.
 
 ```csharp
-class Osoba
+class Person
 {
-    private int vek;
+    private int age;
 
-    public int Vek
+    public int Age
     {
-        get { return vek; }
+        get { return age; }
         set
         {
             if (value < 0) throw new ArgumentException("Věk nesmí být záporný.");
-            vek = value;
+            age = value;
         }
     }
 }
 ```
 
-Uvnitř `set` představuje `value` přiřazovanou hodnotu. Kód, který třídu používá, píše prostě `osoba.Vek = 20;` a validace proběhne automaticky.
+Uvnitř `set` představuje `value` přiřazovanou hodnotu. Kód, který třídu používá, píše prostě `person.Age = 20;` a validace proběhne automaticky.
 
-Vlastnost v této podobě, s vlastním polem a úplným tělem `get` i `set`, je nejobecnější zápis. Pole `vek` je soukromé, takže jediná cesta k hodnotě vede přes vlastnost. `get` hodnotu vrací, `set` ji kontroluje a ukládá. Často ovšem žádnou kontrolu nepotřebujeme a vlastnost pouze zpřístupňuje uloženou hodnotu. Potom zápis zkrátíme na **automaticky implementovanou vlastnost**, u které kompilátor vytvoří skryté pole sám:
+Vlastnost v této podobě, s vlastním polem a úplným tělem `get` i `set`, je nejobecnější zápis. Pole `age` je soukromé, takže jediná cesta k hodnotě vede přes vlastnost. `get` hodnotu vrací, `set` ji kontroluje a ukládá. Často ovšem žádnou kontrolu nepotřebujeme a vlastnost pouze zpřístupňuje uloženou hodnotu. Potom zápis zkrátíme na **automaticky implementovanou vlastnost**, u které kompilátor vytvoří skryté pole sám:
 
 ```csharp
-class Osoba
+class Person
 {
-    public string Jmeno { get; set; } = "";    // skryté pole vytvoří kompilátor
-    public int Vek { get; set; }
+    public string Name { get; set; } = "";    // skryté pole vytvoří kompilátor
+    public int Age { get; set; }
 }
 ```
 
 Pokud nechceme, aby šla vlastnost zvenčí nastavit, vynecháme `set`. Vlastnost pak lze naplnit jen při deklaraci nebo v konstruktoru. Opačný případ, vlastnost jen pro zápis, se používá výjimečně: vynecháme `get` a čtení není možné. Vlastnost jen pro čtení může být také **vypočtená**, tedy bez vlastního pole:
 
 ```csharp
-class Obdelnik
+class Rectangle
 {
-    public double Sirka { get; }                 // jen pro čtení
-    public double Vyska { get; }
-    public double Obsah => Sirka * Vyska;        // vypočtená, nemá pole
+    public double Width { get; }                 // jen pro čtení
+    public double Height { get; }
+    public double Area => Width * Height;        // vypočtená, nemá pole
 
-    public double Heslo { set { /* uložíme hash */ } }   // jen pro zápis (výjimečné)
+    public double Password { set { /* uložíme hash */ } }   // jen pro zápis (výjimečné)
 
-    public Obdelnik(double sirka, double vyska)
+    public Rectangle(double width, double height)
     {
-        Sirka = sirka;
-        Vyska = vyska;
+        Width = width;
+        Height = height;
     }
 }
 ```
@@ -273,36 +273,36 @@ class Obdelnik
 Přístup lze nastavit také odděleně pro `get` a `set`. Vlastnost je veřejná, ale hodnotu může měnit jen sama třída. Přístupový modifikátor u `get` nebo `set` musí být přísnější než modifikátor celé vlastnosti.
 
 ```csharp
-class Pocitadlo
+class Counter
 {
-    public int Hodnota { get; private set; }    // čtení všude, zápis jen uvnitř třídy
+    public int Value { get; private set; }    // čtení všude, zápis jen uvnitř třídy
 
-    public void Zvys() => Hodnota++;
+    public void Increase() => Value++;
 }
 
-var p = new Pocitadlo();
-p.Zvys();
-Console.WriteLine(p.Hodnota);   // 1
-// p.Hodnota = 5;               // chyba kompilace, set je private
+var p = new Counter();
+p.Increase();
+Console.WriteLine(p.Value);   // 1
+// p.Value = 5;               // chyba kompilace, set je private
 ```
 
 ### Metody
 
-**Metoda** je pojmenovaný blok kódu, který může přijímat parametry a vracet hodnotu. Je to stejný pojem jako v jiných jazycích. Metoda `Vloz` v příkladu nic nevrací (`void`) a upraví stav objektu.
+**Metoda** je pojmenovaný blok kódu, který může přijímat parametry a vracet hodnotu. Je to stejný pojem jako v jiných jazycích. Metoda `Deposit` v příkladu nic nevrací (`void`) a upraví stav objektu.
 
 Stejnou metodu můžeme zapsat dvěma způsoby. Klasický zápis má tělo ve složených závorkách. Pokud tělo tvoří jediný výraz, můžeme použít zkrácený zápis s operátorem `=>` (**člen s výrazovým tělem**), který vypadá jako lambda výraz:
 
 ```csharp
-class Kalkulacka
+class Calculator
 {
     // klasický zápis
-    public int Soucet(int a, int b)
+    public int Sum(int a, int b)
     {
         return a + b;
     }
 
     // stejná metoda zapsaná pomocí =>
-    public int SoucetKratce(int a, int b) => a + b;
+    public int SumShort(int a, int b) => a + b;
 }
 ```
 
@@ -317,9 +317,9 @@ U metod se velmi často používá k zápisu tzv. lambda výrazů. Poznáte je p
 **Konstruktor** je speciální metoda, která se volá při vytvoření objektu operátorem `new` a připravuje jeho počáteční stav. Má stejný název jako třída a nemá návratový typ. Pokud žádný nenapíšeme, kompilátor vytvoří konstruktor bez parametrů. Pokud ale vlastní konstruktor s parametry napíšeme, bezparametrický už se automaticky nevytvoří.
 
 ```csharp
-var ucet = new Ucet("Eva", 1000m);
-ucet.Vloz(250m);
-Console.WriteLine(ucet.Zustatek);   // 1250
+var account = new Account("Eva", 1000m);
+account.Deposit(250m);
+Console.WriteLine(account.Balance);   // 1250
 ```
 
 {% hint style="info" %}
@@ -328,10 +328,10 @@ Konstruktory lze stejně jako klasické metody přetížit. Bude představeno v 
 
 ### Funkce ToString()
 
-Každý typ v C# dědí od typu `object` metodu **`ToString()`**, která vrací textovou podobu objektu. Výchozí implementace vrací pouze název typu, proto ji ve vlastních třídách **přepisujeme** pomocí klíčového slova `override`, jak ukazuje třída `Ucet` výše. `ToString()` se volá automaticky při výpisu objektu a při interpolaci řetězců. Přepisování metod si vysvětlíme podrobněji v kapitole o dědičnosti.
+Každý typ v C# dědí od typu `object` metodu **`ToString()`**, která vrací textovou podobu objektu. Výchozí implementace vrací pouze název typu, proto ji ve vlastních třídách **přepisujeme** pomocí klíčového slova `override`, jak ukazuje třída `Account` výše. `ToString()` se volá automaticky při výpisu objektu a při interpolaci řetězců. Přepisování metod si vysvětlíme podrobněji v kapitole o dědičnosti.
 
 ```csharp
-Console.WriteLine(ucet);   // Eva: 1250 Kč
+Console.WriteLine(account);   // Eva: 1250 Kč
 ```
 
 ### Modifikátory přístupu
@@ -354,14 +354,14 @@ Potomek je třída odvozená dědičností, které se věnuje kapitola [Dědičn
 Člen označený `const` je konstanta s hodnotou známou při překladu a je implicitně statický. Pole označené `readonly` lze přiřadit pouze při deklaraci nebo v konstruktoru, takže se po vytvoření objektu již nemění. Rozdíl je v tom, že hodnota `readonly` pole se může lišit objekt od objektu, zatímco konstanta je společná všem.
 
 ```csharp
-class Kruh
+class Circle
 {
     public const double Pi = 3.14159;    // konstanta
-    public readonly double Polomer;      // nastavitelné jen v konstruktoru
+    public readonly double Radius;      // nastavitelné jen v konstruktoru
 
-    public Kruh(double polomer)
+    public Circle(double radius)
     {
-        Polomer = polomer;
+        Radius = radius;
     }
 }
 ```
@@ -371,15 +371,15 @@ Konstanta se uloží přímo do přeloženého kódu na každé místo, kde ji p
 Kombinace **`static readonly`** se chová podobně jako `const` (hodnota je společná všem objektům a po inicializaci se nemění), ale hodnotu nemusí znát kompilátor. Hodí se tam, kde konstantu použít nelze, například pro objekt nebo hodnotu určenou za běhu. Inicializuje se jednou, při prvním použití třídy.
 
 ```csharp
-class Nastaveni
+class Settings
 {
-    public const int MaxPokusu = 3;                              // hodnota známá při překladu
-    public static readonly DateTime Spusteni = DateTime.Now;     // hodnota určená za běhu
-    public static readonly string[] Dny = { "Po", "Út", "St" };  // objekt nelze dát do const
+    public const int MaxAttempts = 3;                              // hodnota známá při překladu
+    public static readonly DateTime StartedAt = DateTime.Now;     // hodnota určená za běhu
+    public static readonly string[] Days = { "Po", "Út", "St" };  // objekt nelze dát do const
 }
 
-Console.WriteLine(Nastaveni.MaxPokusu);   // 3
-Console.WriteLine(Nastaveni.Spusteni);    // čas prvního použití třídy
+Console.WriteLine(Settings.MaxAttempts);   // 3
+Console.WriteLine(Settings.StartedAt);    // čas prvního použití třídy
 ```
 
 {% hint style="warning" %}
@@ -393,44 +393,44 @@ Console.WriteLine(Nastaveni.Spusteni);    // čas prvního použití třídy
 ```csharp
 class Student
 {
-    public string Jmeno = "";        // instanční člen: každý student má své jméno
-    public static int Pocet;         // statický člen: jediný pro celý program
+    public string Name = "";        // instanční člen: každý student má své jméno
+    public static int Count;         // statický člen: jediný pro celý program
 }
 
-var a = new Student { Jmeno = "Eva" };
-var b = new Student { Jmeno = "Petr" };
-Student.Pocet = 2;                   // přístup přes název typu
+var a = new Student { Name = "Eva" };
+var b = new Student { Name = "Petr" };
+Student.Count = 2;                   // přístup přes název typu
 
-Console.WriteLine(a.Jmeno);          // Eva
-Console.WriteLine(b.Jmeno);          // Petr
-Console.WriteLine(Student.Pocet);    // 2
+Console.WriteLine(a.Name);          // Eva
+Console.WriteLine(b.Name);          // Petr
+Console.WriteLine(Student.Count);    // 2
 ```
 
-Každý objekt má vlastní `Jmeno`, ale `Pocet` existuje jen jednou a čte se přes název třídy `Student`, ne přes proměnnou `a` nebo `b`.
+Každý objekt má vlastní `Name`, ale `Count` existuje jen jednou a čte se přes název třídy `Student`, ne přes proměnnou `a` nebo `b`.
 
 ### Statické metody, vlastnosti a pole
 
 Statický člen používáme pro data a operace, které nejsou vázané na jeden objekt, například pro počítadlo vytvořených instancí nebo pomocné funkce. Statická metoda nemá přístup k instančním členům, protože nemá žádný konkrétní objekt, nad kterým by pracovala. Všechny dosud používané metody typu `Console.WriteLine` nebo `Math.Max` jsou statické.
 
 ```csharp
-class Pocitadlo
+class Counter
 {
-    public static int Vytvoreno { get; private set; }
+    public static int Created { get; private set; }
 
-    public Pocitadlo()
+    public Counter()
     {
-        Vytvoreno++;
+        Created++;
     }
 
-    public static string Popis() => $"Vytvořeno objektů: {Vytvoreno}";
+    public static string Description() => $"Vytvořeno objektů: {Created}";
 }
 
-new Pocitadlo();
-new Pocitadlo();
-Console.WriteLine(Pocitadlo.Popis());   // Vytvořeno objektů: 2
+new Counter();
+new Counter();
+Console.WriteLine(Counter.Description());   // Vytvořeno objektů: 2
 ```
 
-Každé volání konstruktoru zvýší sdílené statické počítadlo. Ke statickým členům přistupujeme zápisem `Pocitadlo.Vytvoreno`.
+Každé volání konstruktoru zvýší sdílené statické počítadlo. Ke statickým členům přistupujeme zápisem `Counter.Created`.
 
 ### Statické třídy a statický konstruktor
 
@@ -439,16 +439,16 @@ Každé volání konstruktoru zvýší sdílené statické počítadlo. Ke stati
 **Statický konstruktor** je konstruktor označený `static`, který nemá parametry ani modifikátor přístupu a běhové prostředí jej zavolá automaticky jedenkrát, před prvním použitím typu. Slouží k inicializaci statických dat.
 
 ```csharp
-static class Matematika
+static class MathHelper
 {
-    public static readonly double[] Mocniny;
+    public static readonly double[] Powers;
 
-    static Matematika() // statický konstruktor
+    static MathHelper() // statický konstruktor
     {
-        Mocniny = new double[] { 1, 2, 4, 8 };
+        Powers = new double[] { 1, 2, 4, 8 };
     }
 
-    public static double Dvojnasobek(double x) => x * 2;
+    public static double Doubled(double x) => x * 2;
 }
 ```
 

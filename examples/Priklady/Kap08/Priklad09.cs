@@ -14,8 +14,8 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        string jmeno = "Eva";
-        int vek = 30;
-        Console.WriteLine($"{jmeno} má {vek} let, za rok {vek + 1}.");
+        string name = "Eva";
+        int age = 30;
+        Console.WriteLine($"{name} má {age} let, za rok {age + 1}.");
     }
 }

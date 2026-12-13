@@ -17,8 +17,8 @@ public static class Priklad
         try
         {
             Console.Write("Zadejte číslo: ");
-            int cislo = int.Parse(Console.ReadLine()!);
-            Console.WriteLine(100 / cislo);
+            int number = int.Parse(Console.ReadLine()!);
+            Console.WriteLine(100 / number);
         }
         catch (FormatException)
         {

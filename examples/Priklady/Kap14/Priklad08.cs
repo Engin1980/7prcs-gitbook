@@ -14,10 +14,10 @@ public static class Priklad
 
     public static async Task Spustit()
     {
-        static void Pozdrav(string jmeno)
+        static void Greeting(string name)
         {
-            if (jmeno == null)
-                throw new ArgumentNullException(nameof(jmeno));   // "jmeno"
+            if (name == null)
+                throw new ArgumentNullException(nameof(name));   // "name"
         }
         Console.WriteLine(nameof(Console.WriteLine));   // WriteLine
     }
