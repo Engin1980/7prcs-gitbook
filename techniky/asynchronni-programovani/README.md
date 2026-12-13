@@ -18,20 +18,32 @@ flowchart LR
     end
 ```
 
+todoai: nejde udělat nějaký jiný diagram, který hezky ukáže, jak se při čekání vlákno začne věnovat jiné práci a pak se zase vrací zpátky?
+
 ## Blokující a neblokující operace
 
-**Blokující** operace zastaví vlákno, které ji volá, dokud neskončí. Typickým příkladem je `Thread.Sleep(5000)`, kdy vlákno nedělá nic. Pokud k tomu dojde na vlákně, které obsluhuje uživatelské rozhraní, okno přestane reagovat. **Neblokující** operace vlákno uvolní, takže může dělat jinou práci, a po dokončení operace se naplánuje pokračování. Rozdíl ukazuje srovnání `Thread.Sleep` a `await Task.Delay`.
+**Blokující** operace je operace, která zastaví vlákno, které ji volá, dokud neskončí. Typickým příkladem je `Thread.Sleep(5000)`, kdy vlákno nedělá nic. Pokud k tomu dojde na vlákně, které obsluhuje uživatelské rozhraní, okno přestane reagovat. **Neblokující** operace vlákno uvolní, takže může dělat jinou práci, a po dokončení operace se naplánuje pokračování. Rozdíl ukazuje srovnání `Thread.Sleep` a `await Task.Delay`.
 
 ```csharp
 Thread.Sleep(2000);          // vlákno stojí 2 sekundy
 await Task.Delay(2000);      // vlákno se uvolní, kód pokračuje za 2 sekundy
 ```
 
+{% hint style="info" %}
+Volání klasických metod, například `person.calculateSalary()` je v základu blokujícím voláním, není-li realizováno pomocí asynchronního mechanismu - viz níže.
+{% endhint %}
+
 ## Princip asynchronního programování v .NET
 
-Asynchronní práce se v .NET opírá o dvě myšlenky. Operace, které čekají na vnější zdroj (síť, disk, databáze), nepotřebují při čekání žádné vlákno, protože čeká operační systém a pošle upozornění, až je hotovo. A samotný program pracuje s objektem **`Task`**, který představuje **slib výsledku v budoucnosti**: úloha, která už třeba běží, ještě neskončila, nebo už skončila a nese výsledek či chybu. Kompilátor přepíše metodu s `await` na stavový automat, který se po dokončení úlohy znovu spustí tam, kde skončil. Díky tomu můžeme psát asynchronní kód lineárně.
+Asynchronní práce se v .NET opírá o dvě myšlenky. Operace, které čekají na vnější zdroj (síť, disk, databáze), nepotřebují při čekání žádné vlákno, protože čeká operační systém a pošle upozornění, až je hotovo.&#x20;
 
-## Klíčová slova async a await
+Samotný program pracuje s objektem **`Task`**, který představuje **slib výsledku v budoucnosti**: úloha, která už třeba běží, ještě neskončila, nebo už skončila a nese výsledek či chybu.&#x20;
+
+Kompilátor přepíše metodu s `await` na stavový automat, který se po dokončení úlohy znovu spustí tam, kde skončil. Díky tomu můžeme psát asynchronní kód lineárně.
+
+todoai: doplň do hintu info krátkou ukázku, jak se to jindy musí dělat jinak, například něco ve stylu rxjs.
+
+### Klíčová slova async a await
 
 Metodu označíme modifikátorem **`async`** a v jejím těle použijeme **`await`** před voláním asynchronní operace. Klíčové slovo `await` říká: „počkej na dokončení úlohy, ale zatím neblokuj vlákno; až bude hotová, pokračuj dalším řádkem“.
 
@@ -48,7 +60,11 @@ static async Task<string> StahniAsync(string adresa)
 
 Kód vypadá jako synchronní: příkazy se provádějí v pořadí a výsledek `await` se uloží do proměnné. Za běhu se ale vlákno při čekání na síť uvolní. Podle konvence názvy asynchronních metod končí příponou `Async`.
 
-## Návratové typy Task a Task\<T\>
+{% hint style="info" %}
+Přípona je důležité, protože obecně programátor, pokud se neseznámí s definicí funkce, nemusí nutně poznat, zda se jedná o funkci synchronní (= blokující) nebo asynchronní (= neblokující).
+{% endhint %}
+
+### Návratové typy Task a Task\<T>
 
 Asynchronní metoda vrací jeden z následujících typů. **`Task`** znamená, že metoda nevrací hodnotu (obdoba `void`), **`Task<T>`** že vrátí hodnotu typu `T`. Uvnitř metody ale používáme běžné `return hodnota;` a kompilátor jej zabalí do `Task<T>`.
 
@@ -68,7 +84,16 @@ static async Task<int> SectiAsync(int a, int b) // s hodnotou
 
 Existuje i `async void`, ale používá se výhradně u obslužných metod událostí, protože jeho výjimky nelze zachytit a nelze na něj počkat. Jinde se mu vyhýbáme.
 
-## Spuštění asynchronní metody
+{% hint style="warning" %}
+Je důležité si uvědomit, že `return xy`, kde `xy` je proměnný v výsledkem, lze použít pouze pokud:
+
+* `xy calculate()` , tj. blokující volání, nebo
+* `async Task<xy> calculateAsync()`, tj. neblokující volání.
+
+Častou chybou je zapomenutí klíčového slova `async` v deklaraci metody, která způsobí, že `return` očekává `Task<XY>` namísto `XY`.
+{% endhint %}
+
+### Spuštění asynchronní metody
 
 Asynchronní metodu **spustíme** prostým zavoláním. Ta začne běžet synchronně až k prvnímu `await`, který nedokončil operaci, a vrátí objekt `Task`. Pokud jej nikam neuložíme ani nepoužijeme `await`, metoda běží „sama“ a my o výsledek či výjimku přijdeme. V konzolové aplikaci můžeme použít `await` přímo na nejvyšší úrovni.
 
@@ -78,9 +103,9 @@ Console.WriteLine("Hlavní program pokračuje.");
 await uloha;                    // nyní počkáme na dokončení
 ```
 
-## Čekání na dokončení asynchronní operace
+### Čekání na dokončení asynchronní operace
 
-Standardním způsobem čekání je `await`, který uvolní vlákno a vrátí výsledek úlohy. Alternativou je `task.Result` nebo `task.Wait()`, které vlákno **zablokují** a v aplikacích s grafickým rozhraním mohou způsobit uváznutí (*deadlock*). Proto se jim vyhýbáme.
+Standardním způsobem čekání je `await`, který uvolní vlákno a vrátí výsledek úlohy. Alternativou je `task.Result` nebo `task.Wait()`, které vlákno **zablokují** a v aplikacích s grafickým rozhraním mohou způsobit uváznutí (_deadlock_). Proto se jim vyhýbáme.
 
 ```csharp
 int soucet = await SectiAsync(2, 3);
@@ -120,6 +145,10 @@ Task<int> prvni = await Task.WhenAny(t1, t2);   // první dokončená úloha
 
 Sekvenční varianta čeká na každou operaci zvlášť, souběžná je zahájí obě a čeká na delší z nich. Souběžné spuštění je výrazně rychlejší, pokud jsou operace na sobě nezávislé.
 
+{% hint style="info" %}
+Pozor, že ošetření výjimky se pro každou z výše uvedených metod liší a bude ukázáno dále.
+{% endhint %}
+
 ## CancellationToken a rušení operací
 
 Dlouho trvající operaci chceme někdy předčasně ukončit, například když uživatel klikne na „Zrušit“. K tomu slouží **`CancellationToken`**. Zdroj tokenu (`CancellationTokenSource`) vydá token a příkazem `Cancel()` jej zruší. Asynchronní metoda token přijme jako parametr, předává jej dále a při zrušení se vyvolá `OperationCanceledException`.
@@ -150,6 +179,10 @@ catch (OperationCanceledException)
 
 Program provede několik kroků, po 1,2 s dojde ke zrušení a vyvolá se `OperationCanceledException`, kterou zachytíme. Rušení je **kooperativní**: operace sama musí token sledovat a ukončit se.
 
+{% hint style="warning" %}
+Všimněte si, že asynchronní metoda musí **sama** kontrolovat, zda je požadováno zrušení přes `CancellationToken` a případné přerušení výpočtu realizovat. Nejedná se o automatický mechanismus a pokud bude asynchronní funkce stav tokenu ignorovat, k žádnému přerušení nedojde.
+{% endhint %}
+
 ## Zpracování výjimek v asynchronních metodách
 
 Výjimka vzniklá v asynchronní metodě se uloží do objektu `Task` a vyvolá se až při `await`. Zachytíme ji proto obyčejným `try`/`catch` okolo `await`, tak jako u synchronního kódu.
@@ -173,6 +206,8 @@ catch (InvalidOperationException ex)
 
 Pokud čekáme pomocí `Task.WhenAll` a selže více úloh, `await` vyvolá první z výjimek a všechny ostatní jsou dostupné ve vlastnosti `Exception` úlohy.
 
+todoai: doplň jako pododdíly do tohoto podrobnější rozpis jak čekat a získávat výjimky při WhenAll a WhenAny.
+
 ## Asynchronní metody v .NET knihovnách
 
 Většina knihovních operací, které čekají na vnější zdroj, má asynchronní variantu s příponou `Async`: `HttpClient.GetStringAsync`, `File.ReadAllTextAsync`, `StreamReader.ReadLineAsync` nebo `DbContext.SaveChangesAsync` v Entity Frameworku. Pokud existují, používáme je místo synchronních verzí.
@@ -186,7 +221,16 @@ Uživatelská rozhraní využívají asynchronní metody tak, že obslužná met
 
 ## Best practices při návrhu asynchronních metod
 
-Několik zásad se vyplatí dodržovat. Asynchronní metodu pojmenujeme s příponou `Async` a vrací `Task` nebo `Task<T>`, ne `void`. Používáme `await` a nikoli `.Result` nebo `.Wait()`. Asynchronní kód je „nakažlivý“: pokud jedna metoda volá asynchronní, bývá sama asynchronní, a to až po vstupní bod. U dlouho trvajících operací nabídneme parametr `CancellationToken`. Nezávislé úlohy spouštíme souběžně pomocí `Task.WhenAll`. Také nepoužíváme `async`, pokud metoda nic neočekává: pro výsledek, který již známe, stačí `Task.FromResult(hodnota)`. Dále pozor na to, že `async` nezrychluje výpočet. Pomáhá, když program **čeká** na vnější zdroj, nikoli když **počítá**.
+Několik zásad se vyplatí dodržovat:
+
+* Asynchronní metodu pojmenujeme s příponou `Async` a vrací `Task` nebo `Task<T>`, ne `void`. Používáme `await` a nikoli `.Result` nebo `.Wait()`.&#x20;
+* Asynchronní kód je „nakažlivý“: pokud jedna metoda volá asynchronní, bývá sama asynchronní, a to až po vstupní bod.&#x20;
+* U dlouho trvajících operací nabídneme parametr `CancellationToken`.&#x20;
+* Nezávislé úlohy spouštíme souběžně pomocí `Task.WhenAll`.&#x20;
+* Také nepoužíváme `async`, pokud metoda nic neočekává: pro výsledek, který již známe, stačí `Task.FromResult(hodnota)`.&#x20;
+* `async` nezrychluje výpočet. Pomáhá, když program **čeká** na vnější zdroj, nikoli když **počítá**.
+
+todoai: ověř to s tím nezrychlením výpočtu. já měl za to, že když spustím 4 výpočetně náročné úlohy a mám 4 jádra, tak to poběží paralelně a jsem rychlejší. případně oprav a klidně popiš podrobněji s tím, že parallení zpracování má svoje úskalí a překračuje rozsah této opory (žádné vysvětlování `lock`).
 
 ## Shrnutí
 
